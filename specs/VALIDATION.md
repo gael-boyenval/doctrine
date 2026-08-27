@@ -1,6 +1,6 @@
 # Spec validation — ready-to-build gate
 
-Status: **v0.1 build-ready — slice 1 implemented** (chair declared; Opus PASS-with-notes; critical fixes applied).
+Status: **v0.1 build-ready — slice 2 implemented** (Lueur validation requested). Chair declared; Opus PASS-with-notes; critical fixes applied.
 
 ## Ready-to-build definition
 
@@ -40,8 +40,8 @@ Specs are build-ready when:
 1. `@doctrine/witness` package scaffold: CLI shell + `merge-config` + `render` — **done**
 2. `finding-model` types + legacy alias mapper — **done**
 3. `orient` + `explain` + `rules --pack` (no parsers — proves session protocol) — **done**
-4. Pilot #1: depcruise parser + `core-structure` pack (Lueur)
-5. Pilot #2: custom adapters + `doc-sync` pack (Murrmure)
+4. Pilot #1: depcruise parser + `core-structure` pack (Lueur) — **done** (slice 2). **Lueur validation requested** — exit witness: `witness gate --pack core-structure --section dependency-graph` clean on Lueur main.
+5. Pilot #2: custom adapters + `doc-sync` pack (Murrmure) — next (slice 3)
 
 ## Open items (non-blockers)
 

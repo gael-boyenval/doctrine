@@ -22,6 +22,8 @@ export interface Finding {
   replay?: ReplayEvidence;
   contrast?: { expected: string; actual: string };
   whyUri?: string;
+  /** Manifest section id that produced this finding (may differ from ruleId). */
+  section?: string;
 }
 
 export interface Scope {
@@ -53,6 +55,8 @@ export interface WitnessRun {
     humanCap: number;
     humanTruncated: number;
     stale: string[];
+    /** Gate human stderr excludes review-only warns; JSON keeps full findings. */
+    humanFindings?: Finding[];
     frontier?: FrontierSlice[];
   };
   legacyStdout?: { format: string; lines: string[] };
@@ -82,6 +86,14 @@ export interface ManifestInvariant {
   enforced_by?: string;
 }
 
+export interface ManifestLayer {
+  id: string;
+  path: string;
+  purpose?: string;
+  may_import?: string[];
+  mayImport?: string[];
+}
+
 export interface Manifest {
   profile?: string;
   packPins?: PackPin[];
@@ -89,6 +101,7 @@ export interface Manifest {
   paths?: Record<string, string>;
   adapters?: ManifestAdapter[];
   sections?: Record<string, number>;
+  layers?: ManifestLayer[];
   version?: string;
   root?: string;
   invariants?: ManifestInvariant[];
@@ -101,6 +114,24 @@ export interface PackSectionBinding {
   parser?: string;
   adapterId?: string;
   composite?: string;
+  /** Review-only sections stay off `witness gate` (warns surface on `check`). */
+  reviewOnly?: boolean;
+}
+
+export interface DepcruiseForbiddenRule {
+  name: string;
+  comment?: string;
+  severity: "error" | "warn" | "info";
+  from: Record<string, unknown>;
+  to: Record<string, unknown>;
+}
+
+export interface DepcruiseConfig {
+  forbidden: DepcruiseForbiddenRule[];
+  options: {
+    doNotFollow: { path: string };
+    exclude?: { path: string };
+  };
 }
 
 export interface PackRule {
@@ -141,6 +172,7 @@ export interface MergedConfig {
   packs: PackDefinition[];
   adapters: ManifestAdapter[];
   paths: Record<string, string>;
+  layers: ManifestLayer[];
 }
 
 export const EXPLAIN_KINDS = ["skill", "fixture", "live-browser"] as const;

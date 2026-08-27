@@ -2,7 +2,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parse as parseYaml } from "yaml";
 import { loadAllPacks, loadPack } from "./packs.js";
-import type { Manifest, MergedConfig, PackDefinition, PackPin } from "./types.js";
+import type {
+  DepcruiseConfig,
+  Manifest,
+  ManifestLayer,
+  MergedConfig,
+  PackDefinition,
+  PackPin,
+} from "./types.js";
 
 export function manifestPath(cwd: string): string {
   return join(cwd, "manifest.yaml");
@@ -66,5 +73,54 @@ export function mergeConfig(cwd: string): MergedConfig {
     packs: resolvePinnedPacks(packPins),
     adapters: Array.isArray(manifest.adapters) ? manifest.adapters : [],
     paths: manifest.paths ?? {},
+    layers: Array.isArray(manifest.layers) ? manifest.layers : [],
+  };
+}
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function layerPathPattern(layerPath: string): string {
+  if (layerPath.startsWith("^")) return layerPath;
+  return `^${escapeRegex(layerPath)}`;
+}
+
+function layerMayImport(layer: ManifestLayer): string[] {
+  return layer.may_import ?? layer.mayImport ?? [];
+}
+
+/** Build a single depcruise config from manifest.layers (Memory-style). */
+export function buildDepcruiseConfig(layers: ManifestLayer[]): DepcruiseConfig {
+  const forbidden: DepcruiseConfig["forbidden"] = [
+    {
+      name: "no-circular",
+      comment: "Cycles break the layer table — mapped to dependency-graph",
+      severity: "error",
+      from: {},
+      to: { circular: true },
+    },
+  ];
+
+  for (const layer of layers) {
+    if (!layer?.id || !layer.path) continue;
+    const allowed = new Set([layer.id, ...layerMayImport(layer)]);
+    const blocked = layers.filter((other) => other?.id && other.path && !allowed.has(other.id));
+    if (!blocked.length) continue;
+    forbidden.push({
+      name: `path-policy--${layer.id}`,
+      comment: layer.purpose ?? `layer ${layer.id} may not import ${blocked.map((item) => item.id).join(", ")}`,
+      severity: "error",
+      from: { path: layerPathPattern(layer.path) },
+      to: { path: blocked.map((item) => layerPathPattern(item.path)).join("|") },
+    });
+  }
+
+  return {
+    forbidden,
+    options: {
+      doNotFollow: { path: "node_modules" },
+      exclude: { path: "node_modules" },
+    },
   };
 }

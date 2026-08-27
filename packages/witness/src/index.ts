@@ -1,14 +1,24 @@
 export { explainRule, formatExplainHuman, formatRulesList, listPackRules } from "./explain.js";
-export { GATE_STUB_MESSAGE, runGateStub } from "./gate.js";
-export { assertNoLegacyKeys, LEGACY_ALIASES, mapLegacyFinding } from "./legacy.js";
-export { loadManifest, mergeConfig } from "./merge-config.js";
+export {
+  CompositeNotImplementedError,
+  GATE_STUB_MESSAGE,
+  ParserNotImplementedError,
+  runCheck,
+  runGate,
+  runGateStub,
+} from "./gate.js";
+export { assertL2Complete, assertNoLegacyKeys, LEGACY_ALIASES, mapLegacyFinding } from "./legacy.js";
+export { buildDepcruiseConfig, loadManifest, mergeConfig } from "./merge-config.js";
 export { buildOrient, formatOrientHuman } from "./orient.js";
 export { findRuleInPacks, loadAllPacks, loadPack } from "./packs.js";
+export { parseDepcruiseJson, runDepcruise } from "./parsers/depcruise.js";
 export { buildWitnessRun, formatL2Card, HUMAN_CAP, renderHumanCards } from "./render.js";
 export type {
+  DepcruiseConfig,
   Finding,
   FrontierSlice,
   Manifest,
+  ManifestLayer,
   MergedConfig,
   OrientResult,
   PackDefinition,

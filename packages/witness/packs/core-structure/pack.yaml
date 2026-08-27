@@ -5,12 +5,13 @@ tierDefault: 0
 dependsOn: []
 failOnWarn: false
 
-# Section → parser/adapter bindings. Parsers land in slice 2 (pilot #1).
+# Section → parser/adapter bindings (slice 2: parsers/depcruise + review-only kit-foreign-use).
 sections:
   dependency-graph:
     parser: parsers/depcruise
   kit-foreign-use:
     composite: kit-foreign-use
+    reviewOnly: true
   path-policy:
     parser: parsers/depcruise
   capability-door-oracles:

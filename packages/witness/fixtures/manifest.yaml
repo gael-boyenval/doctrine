@@ -5,6 +5,15 @@ packPins:
 tierRoster: [0]
 paths: {}
 adapters: []
+layers:
+  - id: apps
+    path: apps
+    purpose: product surfaces
+    may_import: [packages]
+  - id: packages
+    path: packages
+    purpose: shared libraries
+    may_import: []
 sections:
   dependency-graph: 0
   path-policy: 0

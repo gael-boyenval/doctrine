@@ -1,0 +1,68 @@
+{
+  "modules": [
+    {
+      "source": "apps/web/src/index.ts",
+      "dependencies": [
+        {
+          "resolved": "packages/internal/src/secret.ts",
+          "module": "../packages/internal/src/secret",
+          "valid": false,
+          "circular": false,
+          "rules": [{ "severity": "error", "name": "path-policy--apps" }]
+        }
+      ]
+    },
+    {
+      "source": "packages/a/src/index.ts",
+      "dependencies": [
+        {
+          "resolved": "packages/b/src/index.ts",
+          "module": "../b/src/index",
+          "valid": false,
+          "circular": true,
+          "rules": [{ "severity": "error", "name": "no-circular" }]
+        }
+      ]
+    },
+    {
+      "source": "apps/web/src/kit-use.ts",
+      "dependencies": [
+        {
+          "resolved": "packages/other-kit/src/index.ts",
+          "module": "../packages/other-kit",
+          "valid": false,
+          "circular": false,
+          "rules": [{ "severity": "warn", "name": "kit-foreign-use" }]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "violations": [
+      {
+        "type": "dependency",
+        "from": "apps/web/src/index.ts",
+        "to": "packages/internal/src/secret.ts",
+        "rule": { "severity": "error", "name": "path-policy--apps" }
+      },
+      {
+        "type": "cycle",
+        "from": "packages/a/src/index.ts",
+        "to": "packages/b/src/index.ts",
+        "cycle": ["packages/a/src/index.ts", "packages/b/src/index.ts"],
+        "rule": { "severity": "error", "name": "no-circular" }
+      },
+      {
+        "type": "dependency",
+        "from": "apps/web/src/kit-use.ts",
+        "to": "packages/other-kit/src/index.ts",
+        "rule": { "severity": "warn", "name": "kit-foreign-use" }
+      }
+    ],
+    "error": 2,
+    "warn": 1,
+    "info": 0,
+    "totalCruised": 4,
+    "totalDependenciesCruised": 3
+  }
+}

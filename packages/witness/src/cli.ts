@@ -3,14 +3,19 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 import { explainRule, formatExplainHuman, formatRulesList } from "./explain.js";
-import { GATE_STUB_MESSAGE, runGateStub } from "./gate.js";
+import {
+  CompositeNotImplementedError,
+  ParserNotImplementedError,
+  runCheck,
+  runGate,
+} from "./gate.js";
 import { mergeConfig } from "./merge-config.js";
 import { buildOrient, formatOrientHuman } from "./orient.js";
 import { loadPack } from "./packs.js";
 import { renderHumanCards } from "./render.js";
 import type { Scope, WitnessRun } from "./types.js";
 
-const USAGE = `witness — doctrine check surfaces (slice 1)
+const USAGE = `witness — doctrine check surfaces (slice 2)
 
   witness orient [--json <path>]
   witness explain <ruleId>
@@ -18,6 +23,7 @@ const USAGE = `witness — doctrine check surfaces (slice 1)
   witness pack <id> --list
   witness dossier <ruleId> [--path <glob>]
   witness gate [scope flags] [--json <path>]
+  witness check [scope flags] [--json <path>]
 
 Scope flags: --pack --rule --path --section --since --tier-max
 `;
@@ -163,11 +169,14 @@ function runPack(positional: string[], flags: Flags): number {
   return runRules([], { pack: packId });
 }
 
-function runGate(argv: string[], flags: Flags): number {
+function runGateOrCheck(argv: string[], flags: Flags, audience: "gate" | "review"): number {
   const config = loadConfig();
-  const run = runGateStub(config, ["witness", ...argv].join(" "), scopeFromFlags(flags));
-  process.stderr.write(`gate: ${run.status} — ${GATE_STUB_MESSAGE}\n`);
-  const { text } = renderHumanCards(run.findings);
+  const command = ["witness", ...argv].join(" ");
+  const scope = scopeFromFlags(flags);
+  const run = audience === "review" ? runCheck(config, command, scope) : runGate(config, command, scope);
+  const label = audience === "review" ? "check" : "gate";
+  process.stderr.write(`${label}: ${run.status}\n`);
+  const { text } = renderHumanCards(run.session?.humanFindings ?? run.findings);
   if (text) process.stderr.write(`${text}\n`);
   const jsonPath = requireJsonPath(flags);
   if (jsonPath) writeJson(jsonPath, run);
@@ -195,7 +204,9 @@ export function main(argv = process.argv.slice(2)): number {
       case "pack":
         return runPack(positional, flags);
       case "gate":
-        return runGate(argv, flags);
+        return runGateOrCheck(argv, flags, "gate");
+      case "check":
+        return runGateOrCheck(argv, flags, "review");
       default:
         process.stderr.write(`unknown command: ${command}\n${USAGE}`);
         return 1;
@@ -203,6 +214,9 @@ export function main(argv = process.argv.slice(2)): number {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     process.stderr.write(`${message}\n`);
+    if (error instanceof ParserNotImplementedError || error instanceof CompositeNotImplementedError) {
+      return 2;
+    }
     return 1;
   }
 }

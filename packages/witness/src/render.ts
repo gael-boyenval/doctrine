@@ -38,21 +38,23 @@ export function buildWitnessRun(input: {
   findings: Finding[];
   scope?: Scope;
   stale?: string[];
+  humanFindings?: Finding[];
 }): WitnessRun {
-  const { findings } = input;
-  const humanTruncated = Math.max(0, findings.length - HUMAN_CAP);
+  const humanFindings = input.humanFindings ?? input.findings;
+  const humanTruncated = Math.max(0, humanFindings.length - HUMAN_CAP);
   return {
     witness: input.witness ?? "orchestrator",
     command: input.command,
     profile: input.profile,
     status: input.status,
-    findingCount: findings.length,
-    findings,
+    findingCount: input.findings.length,
+    findings: input.findings,
     session: {
       scope: input.scope ?? {},
       humanCap: HUMAN_CAP,
       humanTruncated,
       stale: input.stale ?? [],
+      humanFindings,
     },
   };
 }
