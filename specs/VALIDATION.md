@@ -1,6 +1,6 @@
 # Spec validation — ready-to-build gate
 
-Status: **slice 3 scaffold accepted** — developer PASS-with-notes; cutover blocked on slice 3.1 (`--json` on donor scripts).
+Status: **slice 3.1 implemented** (murrmure donor `--json` on check scripts); developer re-validation requested.
 
 ## Ready-to-build definition
 
@@ -43,7 +43,7 @@ Specs are build-ready when:
 4. Pilot #1: depcruise parser + `core-structure` pack (Lueur) — **done** (slice 2).
 5. Pilot #1b (slice 2.1): Lueur cutover parity — **done + signed** (green parity, L2 red-edge, `scan_roots` perf).
 6. Pilot #2: custom adapters + `doc-sync` pack (Murrmure) — **done** (slice 3). **Developer validation:** scaffold ✓ (`explain`, pack map); cutover **not** signed — slice 3.1.
-7. Pilot #2b (slice 3.1): murrmure `--json` on `check-known-gaps` / `check-doc-tracker` / `check-fdk-docs` + clean-main parity re-run.
+7. Pilot #2b (slice 3.1): murrmure `--json` on check scripts — **done** (agentStudio `scripts/lib/witness-findings.mjs` + three adapters). **Developer re-validation requested.**
 
 ## Slice 2.1 — resolved (Lueur sign-off)
 
@@ -51,15 +51,9 @@ All blockers closed on pilot mount. Donor follow-up before root `manifest.yaml` 
 
 **Non-blocker (2.2):** per-rule `ruleId` mapping (`import-cycle`, `path-role-marker`) vs pack-level ids — smell + trace sufficient for cutover.
 
-## Slice 3.1 blockers (Murrmure cutover — from parallel-run)
+## Slice 3.1 — implemented (awaiting developer sign-off)
 
-| Script | Gap | Slice 3.1 fix |
-|--------|-----|---------------|
-| `check-known-gaps.mjs` | no `--json`; gate errors on stderr-only | JSON findings array (L2 fields or `ruleId`+`file`+`smell`) |
-| `check-doc-tracker.mjs` | no `--json`; warn path untested | same + `severity: warn`; witness `failOnWarn:false` re-test |
-| `check-fdk-docs.mjs` | stdout not JSON on green | `--json` empty array on pass |
-
-Donor pattern: thin CLI wrapper (cf. Lueur `path-census-cli.mjs`). Witness contract unchanged (`parsers/custom-adapter`).
+`--json` findings on `check-known-gaps.mjs`, `check-doc-tracker.mjs`, `check-fdk-docs.mjs` (shared `scripts/lib/witness-findings.mjs`). Re-run green-main parity + L2 red-edge + tracker warn path.
 
 ## Open items (non-blockers)
 

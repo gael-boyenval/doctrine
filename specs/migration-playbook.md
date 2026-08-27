@@ -31,9 +31,9 @@ Rollout order from donor repos to `@doctrine/witness` packs. No code in this pha
 - Parallel dual-run: `pnpm check:docs-proof` (and per-script `check-*.mjs`) alongside `witness gate --pack doc-sync` until findings match
 - Exit witness: murrmure manifest pin + doc-sync gate clean; desk `doc-sync` rules feed shared pack
 
-#### 2b. Murrmure — slice 3.1 (cutover parity)
+#### 2b. Murrmure — slice 3.1 (cutover parity) — **built; validation pending**
 
-- Add `--json` findings output to three tier-0 check scripts (or CLI wrappers)
+- Add `--json` findings output to three tier-0 check scripts (or CLI wrappers) — **done** (`witness-findings.mjs`)
 - Re-run green-main parity + L2 cards on red edge (known-gaps drift case)
 - Re-test tracker warn vs gate status (`failOnWarn: false`)
 - Exit witness: parallel-run finding parity signed by developer seat
