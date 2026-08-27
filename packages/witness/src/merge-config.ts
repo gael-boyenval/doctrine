@@ -6,6 +6,7 @@ import type {
   DepcruiseConfig,
   Manifest,
   ManifestLayer,
+  ManifestPaths,
   MergedConfig,
   PackDefinition,
   PackPin,
@@ -75,6 +76,54 @@ export function mergeConfig(cwd: string): MergedConfig {
     paths: manifest.paths ?? {},
     layers: Array.isArray(manifest.layers) ? manifest.layers : [],
   };
+}
+
+export type DepcruiseConfigSource =
+  | { kind: "file"; path: string }
+  | { kind: "inline"; config: DepcruiseConfig };
+
+/** Resolve depcruise config: donor file wins over manifest.layers builder. */
+export function resolveDepcruiseConfig(config: MergedConfig): DepcruiseConfigSource {
+  const ref = config.paths.depcruise_config;
+  if (typeof ref === "string" && ref.trim()) {
+    const path = join(config.cwd, ref);
+    if (existsSync(path)) return { kind: "file", path };
+    throw new Error(`manifest.paths.depcruise_config not found: ${ref}`);
+  }
+  return { kind: "inline", config: buildDepcruiseConfig(config.layers) };
+}
+
+/** Cruise targets: scope --path overrides manifest.paths.scan_roots, else `.`. */
+export function resolveDepcruiseTargets(config: MergedConfig, scopePath?: string): string[] {
+  if (scopePath?.trim()) {
+    if (scopePath.includes("*")) {
+      return [scopePath.split("*")[0]!.replace(/\/$/, "") || "."];
+    }
+    return [scopePath];
+  }
+
+  const roots = config.paths.scan_roots;
+  if (Array.isArray(roots) && roots.length) {
+    return roots.map((entry) => String(entry));
+  }
+  if (typeof roots === "string" && roots.trim()) {
+    return roots.split(/\s+/).filter(Boolean);
+  }
+  return ["."];
+}
+
+/** Script path for path-policy census (manifest.paths.path_census or matching adapter). */
+export function resolvePathCensusScript(config: MergedConfig): string | null {
+  const direct = config.paths.path_census;
+  if (typeof direct === "string" && direct.trim()) return direct;
+
+  const adapter = config.adapters.find(
+    (entry) =>
+      entry.parser === "parsers/path-census" ||
+      entry.adapterId === "adapter.path-census" ||
+      entry.ruleIds?.includes("path-policy"),
+  );
+  return adapter?.script ?? null;
 }
 
 function escapeRegex(value: string): string {

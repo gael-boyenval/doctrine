@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { assertL2Complete } from "../src/legacy.js";
-import { buildDepcruiseConfig, mergeConfig } from "../src/merge-config.js";
+import { buildDepcruiseConfig, mergeConfig, resolveDepcruiseConfig, resolveDepcruiseTargets } from "../src/merge-config.js";
 import { loadPack } from "../src/packs.js";
 import { parseDepcruiseJson } from "../src/parsers/depcruise.js";
 import { formatL2Card } from "../src/render.js";
@@ -94,5 +94,22 @@ describe("merge-config layers → depcruise", () => {
     const blocked = depcruise.forbidden.find((rule) => rule.name === "path-policy--packages");
     expect(blocked?.from).toEqual({ path: "^packages" });
     expect(blocked?.to).toEqual({ path: "^apps" });
+  });
+
+  it("uses manifest.paths.scan_roots when --path is omitted", () => {
+    const config = mergeConfig(fixturesDir);
+    expect(resolveDepcruiseTargets(config)).toEqual(["packages", "apps"]);
+    expect(resolveDepcruiseTargets(config, "src/**")).toEqual(["src"]);
+  });
+
+  it("prefers donor depcruise config file when mounted", () => {
+    const config = mergeConfig(fixturesDir);
+    const donor = join(fixturesDir, "depcruise", "donor.config.cjs");
+    config.paths.depcruise_config = "depcruise/donor.config.cjs";
+    const resolved = resolveDepcruiseConfig(config);
+    expect(resolved.kind).toBe("file");
+    if (resolved.kind === "file") {
+      expect(resolved.path).toBe(donor);
+    }
   });
 });

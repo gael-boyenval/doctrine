@@ -3,7 +3,9 @@ packPins:
   - id: core-structure
     version: 0.1.0
 tierRoster: [0]
-paths: {}
+paths:
+  path_census: scripts/path-census-stub.mjs
+  scan_roots: [packages, apps]
 adapters: []
 layers:
   - id: apps

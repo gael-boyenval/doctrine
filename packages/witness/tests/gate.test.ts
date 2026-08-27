@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { CompositeNotImplementedError, ParserNotImplementedError, runCheck, runGate } from "../src/gate.js";
-import { mergeConfig } from "../src/merge-config.js";
+import { CompositeNotImplementedError, ParserNotImplementedError, runGate } from "../src/gate.js";
+import { mergeConfig, resolveDepcruiseTargets, resolveDepcruiseConfig } from "../src/merge-config.js";
 import { formatL2Card, renderHumanCards } from "../src/render.js";
 
 const fixturesDir = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures");
@@ -51,15 +51,22 @@ describe("witness gate (core-structure)", () => {
     expect(run.findingCount).toBe(0);
   });
 
-  it("scopes --pack core-structure --section path-policy to that parser mapping", () => {
+  it("scopes --pack core-structure --section path-policy to path-census", () => {
     const run = runGate(
       config(),
       "witness gate --pack core-structure --section path-policy",
       { pack: "core-structure", section: "path-policy" },
-      { depcruiseJson: violations },
+      { pathCensusJson: JSON.parse(readFileSync(join(fixturesDir, "path-census", "violations.json"), "utf8")) },
     );
 
     expect(run.findings.map((finding) => finding.ruleId)).toEqual(["path-policy"]);
+    expect(run.findings[0]!.adapterId).toBe("parsers/path-census");
+    expect(run.status).toBe("fail");
+  });
+
+  it("runs path-policy via fixture script when path_census is mounted", () => {
+    const run = runGate(config(), "witness gate --section path-policy", { section: "path-policy" });
+    expect(run.findings).toHaveLength(1);
     expect(run.status).toBe("fail");
   });
 
@@ -74,6 +81,7 @@ describe("witness gate (core-structure)", () => {
   it("records stale sections when running an unscoped pack gate", () => {
     const run = runGate(config(), "witness gate --pack core-structure", { pack: "core-structure" }, {
       depcruiseJson: empty,
+      pathCensusJson: [],
     });
 
     expect(run.status).toBe("pass");

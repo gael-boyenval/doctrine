@@ -1,0 +1,8 @@
+[
+  {
+    "rule": "path-role-marker",
+    "from": "src/shared/foo/bar/",
+    "to": "kit-private-dir-not-parts",
+    "severity": "error"
+  }
+]

@@ -15,8 +15,16 @@ Rollout order from donor repos to `@doctrine/witness` packs. No code in this pha
 
 - Donor: 14-section census, depcruise layers, knip, rev-dep, path policy
 - Prove: orchestrator + depcruise parser + composite rules + section scoping
-- Exit witness: `witness gate --pack core-structure --section dependency-graph` clean on Lueur main
+- Exit witness: `witness gate --pack core-structure --section dependency-graph` clean on Lueur main — **met** (slice 2 scaffold; see slice 2.1 for cutover)
 - Note: `architecture.cjs` becomes generated view from manifest
+
+#### 1b. Lueur — slice 2.1 (cutover parity)
+
+- Mount Lueur `.dependency-cruiser.cjs` (or manifest-generated equivalent)
+- Split `path-policy` → `parsers/path-census` (not depcruise)
+- Add `manifest.paths.scan_roots` (e.g. `src`, `agent`, `scripts`, `e2e`)
+- Re-validate L2 cards on a known failing edge
+- Exit witness: parallel-run finding parity (not just exit code) on red + green
 
 ### 2. Murrmure + desk — `doc-sync` (pilot #2)
 

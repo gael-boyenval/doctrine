@@ -94,11 +94,21 @@ export interface ManifestLayer {
   mayImport?: string[];
 }
 
+export interface ManifestPaths {
+  /** Default depcruise cruise roots when --path is omitted (e.g. Lueur: src, agent, scripts, e2e). */
+  scan_roots?: string[] | string;
+  /** Repo-local depcruise config (e.g. `.dependency-cruiser.cjs`) — overrides buildDepcruiseConfig. */
+  depcruise_config?: string;
+  /** Repo script for path-policy census (e.g. `architecture/path-census.mjs`). */
+  path_census?: string;
+  [key: string]: unknown;
+}
+
 export interface Manifest {
   profile?: string;
   packPins?: PackPin[];
   tierRoster?: number[];
-  paths?: Record<string, string>;
+  paths?: ManifestPaths;
   adapters?: ManifestAdapter[];
   sections?: Record<string, number>;
   layers?: ManifestLayer[];
@@ -171,7 +181,7 @@ export interface MergedConfig {
   tierRoster: number[];
   packs: PackDefinition[];
   adapters: ManifestAdapter[];
-  paths: Record<string, string>;
+  paths: ManifestPaths;
   layers: ManifestLayer[];
 }
 

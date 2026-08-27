@@ -4,8 +4,8 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { assertL2Complete } from "../legacy.js";
-import { buildDepcruiseConfig } from "../merge-config.js";
-import type { DepcruiseConfig, Finding, ManifestLayer, PackDefinition, PackRule, Scope } from "../types.js";
+import type { DepcruiseConfigSource } from "../merge-config.js";
+import type { Finding, PackDefinition, PackRule, Scope } from "../types.js";
 
 export interface DepcruiseViolation {
   type?: string;
@@ -173,9 +173,8 @@ function resolveDepcruiseCli(cwd: string): string | null {
 /** One strict depcruise invocation. Tests inject JSON instead of calling this. */
 export function runDepcruise(opts: {
   cwd: string;
-  layers: ManifestLayer[];
-  path?: string;
-  config?: DepcruiseConfig;
+  targets: string[];
+  configResolved: DepcruiseConfigSource;
 }): unknown {
   const cli = resolveDepcruiseCli(opts.cwd);
   if (!cli) {
@@ -184,21 +183,25 @@ export function runDepcruise(opts: {
     );
   }
 
-  const config = opts.config ?? buildDepcruiseConfig(opts.layers);
-  const dir = mkdtempSync(join(tmpdir(), "witness-depcruise-"));
-  const configPath = join(dir, "depcruise.config.cjs");
-  writeFileSync(configPath, `module.exports = ${JSON.stringify(config, null, 2)};\n`);
+  const targets = opts.targets.length ? opts.targets : ["."];
+  let configPath = "";
+  let tempDir: string | null = null;
+
+  if (opts.configResolved.kind === "file") {
+    configPath = opts.configResolved.path;
+  } else {
+    tempDir = mkdtempSync(join(tmpdir(), "witness-depcruise-"));
+    configPath = join(tempDir, "depcruise.config.cjs");
+    writeFileSync(
+      configPath,
+      `module.exports = ${JSON.stringify(opts.configResolved.config, null, 2)};\n`,
+    );
+  }
 
   try {
-    const target =
-      opts.path && !opts.path.includes("*")
-        ? opts.path
-        : opts.path?.includes("*")
-          ? opts.path.split("*")[0]!.replace(/\/$/, "") || "."
-          : ".";
     const argv = cli.endsWith(".js")
-      ? [cli, "--output-type", "json", "--config", configPath, target]
-      : ["--output-type", "json", "--config", configPath, target];
+      ? [cli, "--output-type", "json", "--config", configPath, ...targets]
+      : ["--output-type", "json", "--config", configPath, ...targets];
     const file = cli.endsWith(".js") ? process.execPath : cli;
     const stdout = execFileSync(file, argv, {
       cwd: opts.cwd,
@@ -213,6 +216,6 @@ export function runDepcruise(opts: {
     }
     throw error instanceof Error ? error : new Error(String(error));
   } finally {
-    rmSync(dir, { recursive: true, force: true });
+    if (tempDir) rmSync(tempDir, { recursive: true, force: true });
   }
 }

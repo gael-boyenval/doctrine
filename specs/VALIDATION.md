@@ -1,6 +1,6 @@
 # Spec validation — ready-to-build gate
 
-Status: **v0.1 build-ready — slice 2 implemented** (Lueur validation requested). Chair declared; Opus PASS-with-notes; critical fixes applied.
+Status: **slice 2.1 implemented** — Lueur cutover parity hooks landed; re-validation requested.
 
 ## Ready-to-build definition
 
@@ -28,7 +28,7 @@ Specs are build-ready when:
 
 | Seat | Review focus | Sign-off |
 |------|--------------|----------|
-| **Lueur** | `core-structure` pack, 14-section roster, L2 card, `structure:*` aliases | **PASS-with-notes** (notes incorporated) |
+| **Lueur** | `core-structure` pack, 14-section roster, L2 card, `structure:*` aliases | **PASS-with-notes** (specs); **PASS-with-notes** (slice 2 code — exit witness ✓, cutover slice 2.1) |
 | **Murrmure developer** | `doc-sync`/`hygiene` adapters, pre-gate explain, MCP sibling | **PASS-with-notes** (notes incorporated) |
 | **Memory** | manifest v1 superset, inline `why` + `whyUri`, eval one-score | **PASS-with-notes** (notes incorporated) |
 | **G-workspace** | `profile-honesty`, `witness rules --pack`, tier labels | **PASS-with-notes** (notes incorporated) |
@@ -40,8 +40,18 @@ Specs are build-ready when:
 1. `@doctrine/witness` package scaffold: CLI shell + `merge-config` + `render` — **done**
 2. `finding-model` types + legacy alias mapper — **done**
 3. `orient` + `explain` + `rules --pack` (no parsers — proves session protocol) — **done**
-4. Pilot #1: depcruise parser + `core-structure` pack (Lueur) — **done** (slice 2). **Lueur validation requested** — exit witness: `witness gate --pack core-structure --section dependency-graph` clean on Lueur main.
-5. Pilot #2: custom adapters + `doc-sync` pack (Murrmure) — next (slice 3)
+4. Pilot #1: depcruise parser + `core-structure` pack (Lueur) — **done** (slice 2). **Lueur validation:** exit witness ✓ on main (`dependency-graph`, `path-policy`, `explain`); parallel-run cutover **not** signed — see slice 2.1 blockers below.
+5. Pilot #1b (slice 2.1): Lueur parser parity — **done** (mount `paths.depcruise_config`, `paths.scan_roots`, `parsers/path-census` for `path-policy`). **Lueur re-validation requested** — finding parity + L2-on-fail on red edge.
+6. Pilot #2: custom adapters + `doc-sync` pack (Murrmure) — next (slice 3)
+
+## Slice 2.1 blockers (Lueur cutover — from parallel-run)
+
+| # | Gap | Slice 2.1 fix |
+|---|-----|---------------|
+| 1 | Parser parity — witness `buildDepcruiseConfig(layers)` vs Lueur `.dependency-cruiser.cjs` (doors, kit rules, cross-feature bans) | Mount donor depcruise config or generate layers from architecture |
+| 2 | `path-policy` carrier — Lueur uses `path-census.mjs`; witness binds to depcruise | Add `parsers/path-census` adapter; rebind `path-policy` section |
+| 3 | Scan roots — Lueur cruises `src agent scripts e2e`; witness defaults to `.` (slow on main) | `manifest.paths.scan_roots[]` or argv parity |
+| 4 | L2 on fail — untested on clean main | Re-validate on known red edge after #1 lands |
 
 ## Open items (non-blockers)
 

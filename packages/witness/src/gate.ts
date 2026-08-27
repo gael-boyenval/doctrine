@@ -1,12 +1,21 @@
-import { buildDepcruiseConfig } from "./merge-config.js";
+import {
+  resolveDepcruiseConfig,
+  resolveDepcruiseTargets,
+  resolvePathCensusScript,
+} from "./merge-config.js";
 import { loadAllPacks, loadPack } from "./packs.js";
 import { parseDepcruiseJson, runDepcruise } from "./parsers/depcruise.js";
+import { parsePathCensusJson, PATH_CENSUS_PARSER, runPathCensus } from "./parsers/path-census.js";
 import { buildWitnessRun } from "./render.js";
 import type { Finding, MergedConfig, PackDefinition, PackSectionBinding, Scope, WitnessRun } from "./types.js";
 
 export const GATE_STUB_MESSAGE = "no parsers yet";
 
-const UNIMPLEMENTED_PARSERS = new Set(["parsers/knip", "parsers/vitest", "parsers/rev-dep"]);
+const UNIMPLEMENTED_PARSERS = new Set([
+  "parsers/knip",
+  "parsers/vitest",
+  "parsers/rev-dep",
+]);
 const DEPCRUISE_PARSER = "parsers/depcruise";
 const KIT_FOREIGN_COMPOSITE = "kit-foreign-use";
 
@@ -16,6 +25,8 @@ export interface GateOptions {
   audience?: GateAudience;
   /** Injected depcruise JSON — tests use fixtures; skips the process spawn. */
   depcruiseJson?: unknown;
+  /** Injected path-census JSON — tests use fixtures; skips the process spawn. */
+  pathCensusJson?: unknown;
 }
 
 export class ParserNotImplementedError extends Error {
@@ -37,6 +48,8 @@ interface WorkItem {
   sectionId: string;
   binding: PackSectionBinding;
 }
+
+const IMPLEMENTED_PARSERS = new Set([DEPCRUISE_PARSER, PATH_CENSUS_PARSER]);
 
 export function runGateStub(
   config: MergedConfig,
@@ -108,6 +121,10 @@ function usesDepcruise(binding: PackSectionBinding): boolean {
   return binding.parser === DEPCRUISE_PARSER;
 }
 
+function usesPathCensus(binding: PackSectionBinding): boolean {
+  return binding.parser === PATH_CENSUS_PARSER;
+}
+
 function pathMatches(file: string, pattern: string): boolean {
   if (!pattern.includes("*")) return file.includes(pattern);
   const prefix = pattern.split("*")[0]!.replace(/\/$/, "");
@@ -146,6 +163,57 @@ function allowedTiers(config: MergedConfig, scope: Scope): Set<number> {
   return new Set(roster.filter((tier) => cap == null || tier <= cap));
 }
 
+function runDepcruiseSection(
+  config: MergedConfig,
+  scope: Scope,
+  items: WorkItem[],
+  options: GateOptions,
+): Finding[] {
+  if (!items.length) return [];
+
+  const pack = items[0]!.pack;
+  const json =
+    options.depcruiseJson ??
+    runDepcruise({
+      cwd: config.cwd,
+      targets: resolveDepcruiseTargets(config, scope.path),
+      configResolved: resolveDepcruiseConfig(config),
+    });
+  const requestedSections = new Set(items.map((item) => item.sectionId));
+  const parsed = parseDepcruiseJson(json, { pack, scope: { ...scope, section: undefined, rule: undefined } });
+  let findings = parsed.filter((finding) => finding.section && requestedSections.has(finding.section));
+  if (scope.rule) findings = findings.filter((finding) => finding.ruleId === scope.rule);
+  return findings;
+}
+
+function runPathCensusSection(
+  config: MergedConfig,
+  scope: Scope,
+  items: WorkItem[],
+  options: GateOptions,
+): Finding[] {
+  if (!items.length) return [];
+
+  const script = resolvePathCensusScript(config);
+  if (!script) {
+    throw new Error("manifest.paths.path_census (or adapter.path-census) required for path-policy");
+  }
+
+  const pack = items[0]!.pack;
+  const json =
+    options.pathCensusJson ??
+    runPathCensus({
+      cwd: config.cwd,
+      script,
+      path: scope.path,
+    });
+  const requestedSections = new Set(items.map((item) => item.sectionId));
+  const parsed = parsePathCensusJson(json, { pack, scope: { ...scope, section: undefined, rule: undefined } });
+  let findings = parsed.filter((finding) => finding.section && requestedSections.has(finding.section));
+  if (scope.rule) findings = findings.filter((finding) => finding.ruleId === scope.rule);
+  return findings;
+}
+
 export function runGate(
   config: MergedConfig,
   command: string,
@@ -160,7 +228,10 @@ export function runGate(
   }
 
   const depcruiseItems = work.filter((item) => usesDepcruise(item.binding));
-  const otherItems = work.filter((item) => !usesDepcruise(item.binding));
+  const censusItems = work.filter((item) => usesPathCensus(item.binding));
+  const otherItems = work.filter(
+    (item) => !usesDepcruise(item.binding) && !usesPathCensus(item.binding),
+  );
   const stale: string[] = [];
 
   for (const item of otherItems) {
@@ -171,7 +242,7 @@ export function runGate(
       stale.push(`section:${item.sectionId}`);
       continue;
     }
-    if (item.binding.parser && item.binding.parser !== DEPCRUISE_PARSER) {
+    if (item.binding.parser && !IMPLEMENTED_PARSERS.has(item.binding.parser)) {
       if (explicitlyRequested(scope)) {
         throw new ParserNotImplementedError(item.binding.parser);
       }
@@ -188,20 +259,17 @@ export function runGate(
 
   let findings: Finding[] = [];
 
-  if (depcruiseItems.length) {
-    const pack = depcruiseItems[0]!.pack;
-    const json =
-      options.depcruiseJson ??
-      runDepcruise({
-        cwd: config.cwd,
-        layers: config.layers,
-        path: scope.path,
-        config: buildDepcruiseConfig(config.layers),
-      });
-    const requestedSections = new Set(depcruiseItems.map((item) => item.sectionId));
-    const parsed = parseDepcruiseJson(json, { pack, scope: { ...scope, section: undefined, rule: undefined } });
-    findings = parsed.filter((finding) => finding.section && requestedSections.has(finding.section));
-    if (scope.rule) findings = findings.filter((finding) => finding.ruleId === scope.rule);
+  try {
+    if (depcruiseItems.length) {
+      findings.push(...runDepcruiseSection(config, scope, depcruiseItems, options));
+    }
+    if (censusItems.length) {
+      findings.push(...runPathCensusSection(config, scope, censusItems, options));
+    }
+  } catch (error) {
+    if (explicitlyRequested(scope)) throw error;
+    const message = error instanceof Error ? error.message : String(error);
+    stale.push(`parser-error:${message}`);
   }
 
   if (scope.path) findings = filterByPath(findings, scope.path);

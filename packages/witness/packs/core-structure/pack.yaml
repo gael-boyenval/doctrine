@@ -13,7 +13,7 @@ sections:
     composite: kit-foreign-use
     reviewOnly: true
   path-policy:
-    parser: parsers/depcruise
+    parser: parsers/path-census
   capability-door-oracles:
     composite: SN-2.9
   kit-product-nouns-content:
@@ -31,15 +31,15 @@ sections:
 
 rules:
   - ruleId: path-policy
-    parser: parsers/depcruise
+    parser: parsers/path-census
     tier: 0
     severity: error
-    claim: Import paths stay inside declared layer and path policy
-    why: Cross-layer imports collapse the dependency graph and make generated architecture views lie.
-    smell: A module imports across a forbidden layer or path boundary.
-    howToFix: Move the import behind the owning layer public surface, or update manifest.layers if the boundary is wrong.
+    claim: Filename and directory roles match declared path policy
+    why: Free naming slots collapse kit areas and hide which surfaces are public vs private.
+    smell: A path violates filename policy or kit directory role rules.
+    howToFix: Rename or relocate to match path census policy, then re-run the scoped gate.
     trace: witness gate --pack core-structure --section path-policy
-    sources: [depcruise]
+    sources: [path-census]
     whyUri: manifest:invariants/INV-ARCH-01
     examples:
       - "apps/* must not import packages/*/src internals"
