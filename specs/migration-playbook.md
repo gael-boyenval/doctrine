@@ -26,13 +26,17 @@ Rollout order from donor repos to `@doctrine/witness` packs. No code in this pha
 - Re-validate L2 cards on a known failing edge
 - Exit witness: parallel-run finding parity (not just exit code) on red + green — **met** (Lueur slice 2.1 sign-off)
 
-### 2. Murrmure + desk — `doc-sync` (pilot #2) — **slice 3 built; validation pending**
+### 2. Murrmure + desk — `doc-sync` (pilot #2) — **slice 3 built; cutover slice 3.1**
 
-- Donor: developer adapter map (`check-known-gaps`, `check-doc-tracker`, `check-fdk-docs`)
-- Desk overlap: `authority-mechanical` shares card emitter — dedupe decision-record validators
-- Prove: composer on tier-0 custom adapters (no depcruise yet)
 - Parallel dual-run: `pnpm check:docs-proof` (and per-script `check-*.mjs`) alongside `witness gate --pack doc-sync` until findings match
 - Exit witness: murrmure manifest pin + doc-sync gate clean; desk `doc-sync` rules feed shared pack
+
+#### 2b. Murrmure — slice 3.1 (cutover parity)
+
+- Add `--json` findings output to three tier-0 check scripts (or CLI wrappers)
+- Re-run green-main parity + L2 cards on red edge (known-gaps drift case)
+- Re-test tracker warn vs gate status (`failOnWarn: false`)
+- Exit witness: parallel-run finding parity signed by developer seat
 
 ### 3. Memory — manifest mount + session-protocol pilot #2
 

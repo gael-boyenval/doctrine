@@ -1,6 +1,6 @@
 # Spec validation — ready-to-build gate
 
-Status: **slice 3 implemented** — `doc-sync` custom adapters; Murrmure developer validation requested.
+Status: **slice 3 scaffold accepted** — developer PASS-with-notes; cutover blocked on slice 3.1 (`--json` on donor scripts).
 
 ## Ready-to-build definition
 
@@ -29,7 +29,7 @@ Specs are build-ready when:
 | Seat | Review focus | Sign-off |
 |------|--------------|----------|
 | **Lueur** | `core-structure` pack, 14-section roster, L2 card, `structure:*` aliases | **PASS cutover** (specs + slice 2 + 2.1 — finding parity, L2 red-edge, perf ✓) |
-| **Murrmure developer** | `doc-sync`/`hygiene` adapters, pre-gate explain, MCP sibling | **PASS-with-notes** (notes incorporated) |
+| **Murrmure developer** | `doc-sync`/`hygiene` adapters, pre-gate explain, MCP sibling | **PASS-with-notes** (specs); **PASS-with-notes** (slice 3 code — explain ✓; cutover slice 3.1) |
 | **Memory** | manifest v1 superset, inline `why` + `whyUri`, eval one-score | **PASS-with-notes** (notes incorporated) |
 | **G-workspace** | `profile-honesty`, `witness rules --pack`, tier labels | **PASS-with-notes** (notes incorporated) |
 | **Ombre** | `replay`/`contrast`, tier-2 opt-in, `bot-extract-contract` | **PASS-with-notes** (notes incorporated) |
@@ -42,13 +42,24 @@ Specs are build-ready when:
 3. `orient` + `explain` + `rules --pack` (no parsers — proves session protocol) — **done**
 4. Pilot #1: depcruise parser + `core-structure` pack (Lueur) — **done** (slice 2).
 5. Pilot #1b (slice 2.1): Lueur cutover parity — **done + signed** (green parity, L2 red-edge, `scan_roots` perf).
-6. Pilot #2: custom adapters + `doc-sync` pack (Murrmure) — **done** (slice 3). **Developer validation requested** — parallel-run vs `check-*.mjs` on murrmure main.
+6. Pilot #2: custom adapters + `doc-sync` pack (Murrmure) — **done** (slice 3). **Developer validation:** scaffold ✓ (`explain`, pack map); cutover **not** signed — slice 3.1.
+7. Pilot #2b (slice 3.1): murrmure `--json` on `check-known-gaps` / `check-doc-tracker` / `check-fdk-docs` + clean-main parity re-run.
 
 ## Slice 2.1 — resolved (Lueur sign-off)
 
 All blockers closed on pilot mount. Donor follow-up before root `manifest.yaml` pin: land `architecture/path-census-cli.mjs` (`--json` wrapper; `.proof/` was validation-only).
 
 **Non-blocker (2.2):** per-rule `ruleId` mapping (`import-cycle`, `path-role-marker`) vs pack-level ids — smell + trace sufficient for cutover.
+
+## Slice 3.1 blockers (Murrmure cutover — from parallel-run)
+
+| Script | Gap | Slice 3.1 fix |
+|--------|-----|---------------|
+| `check-known-gaps.mjs` | no `--json`; gate errors on stderr-only | JSON findings array (L2 fields or `ruleId`+`file`+`smell`) |
+| `check-doc-tracker.mjs` | no `--json`; warn path untested | same + `severity: warn`; witness `failOnWarn:false` re-test |
+| `check-fdk-docs.mjs` | stdout not JSON on green | `--json` empty array on pass |
+
+Donor pattern: thin CLI wrapper (cf. Lueur `path-census-cli.mjs`). Witness contract unchanged (`parsers/custom-adapter`).
 
 ## Open items (non-blockers)
 
