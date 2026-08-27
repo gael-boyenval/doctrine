@@ -1,0 +1,77 @@
+id: core-structure
+version: 0.1.0
+description: depcruise, knip, rev-dep, path policy, capability oracles
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+# Section → parser/adapter bindings. Parsers land in slice 2 (pilot #1).
+sections:
+  dependency-graph:
+    parser: parsers/depcruise
+  kit-foreign-use:
+    composite: kit-foreign-use
+  path-policy:
+    parser: parsers/depcruise
+  capability-door-oracles:
+    composite: SN-2.9
+  kit-product-nouns-content:
+    composite: kit-product-nouns-content
+  dead-production-surface:
+    parser: parsers/knip
+  capability-registry:
+    composite: capability-registry
+  test-support-tier:
+    composite: test-support-tier
+  coverage:
+    parser: parsers/vitest
+  duplication:
+    parser: parsers/rev-dep
+
+rules:
+  - ruleId: path-policy
+    parser: parsers/depcruise
+    tier: 0
+    severity: error
+    claim: Import paths stay inside declared layer and path policy
+    why: Cross-layer imports collapse the dependency graph and make generated architecture views lie.
+    smell: A module imports across a forbidden layer or path boundary.
+    howToFix: Move the import behind the owning layer public surface, or update manifest.layers if the boundary is wrong.
+    trace: witness gate --pack core-structure --section path-policy
+    sources: [depcruise]
+    whyUri: manifest:invariants/INV-ARCH-01
+    examples:
+      - "apps/* must not import packages/*/src internals"
+
+  - ruleId: dependency-graph
+    parser: parsers/depcruise
+    tier: 0
+    severity: error
+    claim: The dependency graph matches manifest layer edges
+    why: A cycle or undeclared edge means the layer table is no longer the mount authority.
+    smell: depcruise reports a cycle or an edge that is not in manifest.layers.
+    howToFix: Break the cycle or add the missing layer edge in manifest.yaml, then re-run the scoped gate.
+    trace: witness gate --pack core-structure --section dependency-graph
+    sources: [depcruise]
+
+  - ruleId: kit-foreign-use
+    composite: kit-foreign-use
+    tier: 0
+    severity: warn
+    claim: Kits are not imported from foreign product surfaces
+    why: Foreign kit use couples products through an internal kit and hides the real public door.
+    smell: A product module imports a kit that is not in its declared allow-list.
+    howToFix: Depend on the kit public export, or move the shared code to a declared shared layer.
+    trace: witness gate --pack core-structure --section kit-foreign-use
+    sources: [depcruise]
+
+  - ruleId: capability-door-oracles
+    composite: SN-2.9
+    tier: 0
+    severity: error
+    claim: Each capability is entered only through its declared door
+    why: Side-door imports skip the capability oracle and make SN-2.9 unenforceable.
+    smell: A caller reaches capability internals without going through the door module.
+    howToFix: Import the door, or register a new door in the capability registry if this entry is intentional.
+    trace: witness gate --pack core-structure --section capability-door-oracles
+    sources: [depcruise]

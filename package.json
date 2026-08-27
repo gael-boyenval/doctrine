@@ -1,0 +1,13 @@
+{
+  "name": "doctrine",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "test": "pnpm -r --if-present test",
+    "witness": "pnpm --filter @doctrine/witness witness"
+  }
+}

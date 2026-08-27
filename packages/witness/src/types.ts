@@ -1,0 +1,176 @@
+/** Finding model — frozen in specs/finding-model.md */
+
+export interface ReplayEvidence {
+  evalJson?: { error?: string; selector?: string; matched_by?: string };
+  pageUrl?: string;
+  evalScripts?: string[];
+}
+
+export interface Finding {
+  ruleId: string;
+  claim: string;
+  why: string;
+  smell: string;
+  howToFix: string;
+  trace: string;
+  tier: number;
+  severity: "error" | "warn" | "info";
+  sources: string[];
+  adapterId?: string;
+  packId?: string;
+  location?: { file?: string; line?: number; column?: number };
+  replay?: ReplayEvidence;
+  contrast?: { expected: string; actual: string };
+  whyUri?: string;
+}
+
+export interface Scope {
+  pack?: string;
+  rule?: string;
+  path?: string;
+  section?: string;
+  since?: string;
+  tierMax?: number;
+}
+
+export interface FrontierSlice {
+  id: string;
+  headline: string;
+  ruleIds: string[];
+  witness: string;
+  dependsOn?: string[];
+}
+
+export interface WitnessRun {
+  witness: string;
+  command: string;
+  profile: string;
+  status: "pass" | "fail" | "error";
+  findingCount: number;
+  findings: Finding[];
+  session?: {
+    scope: Scope;
+    humanCap: number;
+    humanTruncated: number;
+    stale: string[];
+    frontier?: FrontierSlice[];
+  };
+  legacyStdout?: { format: string; lines: string[] };
+}
+
+export interface PackPin {
+  id: string;
+  version: string;
+}
+
+export interface ManifestAdapter {
+  adapterId: string;
+  script?: string;
+  parser?: string;
+  tier: number;
+  severity?: "error" | "warn" | "info";
+  ruleIds?: string[];
+  pack?: string | null;
+  manifestPaths?: string[];
+  sources?: string[];
+}
+
+export interface ManifestInvariant {
+  id: string;
+  statement: string;
+  note?: string;
+  enforced_by?: string;
+}
+
+export interface Manifest {
+  profile?: string;
+  packPins?: PackPin[];
+  tierRoster?: number[];
+  paths?: Record<string, string>;
+  adapters?: ManifestAdapter[];
+  sections?: Record<string, number>;
+  version?: string;
+  root?: string;
+  invariants?: ManifestInvariant[];
+  doc_tracker_strict?: boolean;
+  extensions?: Record<string, unknown>;
+  [key: string]: unknown;
+}
+
+export interface PackSectionBinding {
+  parser?: string;
+  adapterId?: string;
+  composite?: string;
+}
+
+export interface PackRule {
+  ruleId: string;
+  adapterId?: string;
+  parser?: string;
+  composite?: string;
+  tier?: number;
+  severity?: "error" | "warn" | "info";
+  claim?: string;
+  why?: string;
+  smell?: string;
+  howToFix?: string;
+  trace?: string;
+  whyUri?: string;
+  manifestPaths?: string[];
+  sources?: string[];
+  examples?: string[];
+}
+
+export interface PackDefinition {
+  id: string;
+  version: string;
+  description?: string;
+  tierDefault?: number;
+  dependsOn?: string[];
+  failOnWarn?: boolean;
+  sections?: Record<string, PackSectionBinding>;
+  rules: PackRule[];
+}
+
+export interface MergedConfig {
+  cwd: string;
+  manifest: Manifest;
+  profile: string;
+  packPins: PackPin[];
+  tierRoster: number[];
+  packs: PackDefinition[];
+  adapters: ManifestAdapter[];
+  paths: Record<string, string>;
+}
+
+export const EXPLAIN_KINDS = ["skill", "fixture", "live-browser"] as const;
+export type ExplainKind = (typeof EXPLAIN_KINDS)[number];
+
+export interface OrientCheck {
+  id: string;
+  pack?: string | null;
+  adapter?: string;
+  tier: number;
+  label?: string;
+}
+
+export interface OrientResult {
+  profile: string;
+  packPins: string[];
+  tierRoster: number[];
+  explainKinds: readonly ExplainKind[];
+  scopeFlags: string[];
+  packs: Array<{ id: string; version: string; ruleIds: string[] }>;
+  checks: OrientCheck[];
+}
+
+export const HUMAN_CAP = 5;
+
+export const SCOPE_FLAGS = [
+  "--pack",
+  "--rule",
+  "--path",
+  "--section",
+  "--since",
+  "--tier-max",
+] as const;

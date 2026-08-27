@@ -1,0 +1,17 @@
+profile: murrmure-monorepo
+packPins:
+  - id: core-structure
+    version: 0.1.0
+tierRoster: [0]
+paths: {}
+adapters: []
+sections:
+  dependency-graph: 0
+  path-policy: 0
+  kit-foreign-use: 0
+  capability-door-oracles: 0
+invariants:
+  - id: INV-ARCH-01
+    statement: Import paths stay inside declared layer and path policy
+    note: Canonical pin is rule:core-structure/path-policy
+    enforced_by: rule:core-structure/path-policy
