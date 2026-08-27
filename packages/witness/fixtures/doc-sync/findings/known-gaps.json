@@ -1,0 +1,8 @@
+[
+  {
+    "ruleId": "DOC-SYNC-KNOWN-GAPS",
+    "file": "docs/known-gaps.md",
+    "smell": "Human known-gaps body differs from skills/known-gaps.md",
+    "severity": "error"
+  }
+]

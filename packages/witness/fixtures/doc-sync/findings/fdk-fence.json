@@ -1,0 +1,8 @@
+[
+  {
+    "ruleId": "DOC-SYNC-FDK-ZERO",
+    "file": "apps/docs/tutorials/foo.md",
+    "smell": "FDK fence count disagrees with normative doc",
+    "severity": "error"
+  }
+]

@@ -15,7 +15,7 @@ import { loadPack } from "./packs.js";
 import { renderHumanCards } from "./render.js";
 import type { Scope, WitnessRun } from "./types.js";
 
-const USAGE = `witness — doctrine check surfaces (slice 2)
+const USAGE = `witness — doctrine check surfaces (slice 3)
 
   witness orient [--json <path>]
   witness explain <ruleId>

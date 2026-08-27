@@ -4,6 +4,12 @@ import {
   resolvePathCensusScript,
 } from "./merge-config.js";
 import { loadAllPacks, loadPack } from "./packs.js";
+import {
+  CUSTOM_ADAPTER_PARSER,
+  findManifestAdapter,
+  parseCustomAdapterJson,
+  runCustomAdapter,
+} from "./parsers/custom-adapter.js";
 import { parseDepcruiseJson, runDepcruise } from "./parsers/depcruise.js";
 import { parsePathCensusJson, PATH_CENSUS_PARSER, runPathCensus } from "./parsers/path-census.js";
 import { buildWitnessRun } from "./render.js";
@@ -27,6 +33,8 @@ export interface GateOptions {
   depcruiseJson?: unknown;
   /** Injected path-census JSON — tests use fixtures; skips the process spawn. */
   pathCensusJson?: unknown;
+  /** Per-adapter injected JSON — tests use fixtures; skips script spawn. */
+  adapterJson?: Record<string, unknown>;
 }
 
 export class ParserNotImplementedError extends Error {
@@ -49,7 +57,7 @@ interface WorkItem {
   binding: PackSectionBinding;
 }
 
-const IMPLEMENTED_PARSERS = new Set([DEPCRUISE_PARSER, PATH_CENSUS_PARSER]);
+const IMPLEMENTED_PARSERS = new Set([DEPCRUISE_PARSER, PATH_CENSUS_PARSER, CUSTOM_ADAPTER_PARSER]);
 
 export function runGateStub(
   config: MergedConfig,
@@ -98,6 +106,7 @@ function resolveWork(config: MergedConfig, scope: Scope): WorkItem[] {
           const matches =
             rule.ruleId === sectionId ||
             (rule.parser && rule.parser === binding.parser) ||
+            (rule.adapterId && rule.adapterId === binding.adapterId) ||
             (rule.composite && rule.composite === binding.composite);
           if (!matches) continue;
         }
@@ -123,6 +132,10 @@ function usesDepcruise(binding: PackSectionBinding): boolean {
 
 function usesPathCensus(binding: PackSectionBinding): boolean {
   return binding.parser === PATH_CENSUS_PARSER;
+}
+
+function usesCustomAdapter(binding: PackSectionBinding): boolean {
+  return binding.parser === CUSTOM_ADAPTER_PARSER;
 }
 
 function pathMatches(file: string, pattern: string): boolean {
@@ -214,6 +227,60 @@ function runPathCensusSection(
   return findings;
 }
 
+function runCustomAdapterSections(
+  config: MergedConfig,
+  scope: Scope,
+  items: WorkItem[],
+  options: GateOptions,
+): Finding[] {
+  if (!items.length) return [];
+
+  const strict = config.manifest.doc_tracker_strict === true;
+  const findings: Finding[] = [];
+  const byAdapter = new Map<string, WorkItem[]>();
+
+  for (const item of items) {
+    const adapterId = item.binding.adapterId;
+    if (!adapterId) {
+      throw new Error(`section "${item.sectionId}" uses custom-adapter but has no adapterId`);
+    }
+    const group = byAdapter.get(adapterId) ?? [];
+    group.push(item);
+    byAdapter.set(adapterId, group);
+  }
+
+  for (const [adapterId, group] of byAdapter) {
+    const adapter = findManifestAdapter(config.adapters, adapterId);
+    if (!adapter) {
+      throw new Error(`manifest adapter not registered: ${adapterId}`);
+    }
+
+    const pack = group[0]!.pack;
+    const json =
+      options.adapterJson?.[adapterId] ??
+      runCustomAdapter({
+        cwd: config.cwd,
+        adapter,
+        path: scope.path,
+        strict,
+      });
+
+    const requestedSections = new Set(group.map((item) => item.sectionId));
+    for (const sectionId of requestedSections) {
+      const parsed = parseCustomAdapterJson(json, {
+        pack,
+        adapter,
+        section: sectionId,
+        scope: { ...scope, section: undefined, rule: undefined },
+      });
+      findings.push(...parsed.filter((finding) => finding.section === sectionId));
+    }
+  }
+
+  if (scope.rule) return findings.filter((finding) => finding.ruleId === scope.rule);
+  return findings;
+}
+
 export function runGate(
   config: MergedConfig,
   command: string,
@@ -229,8 +296,12 @@ export function runGate(
 
   const depcruiseItems = work.filter((item) => usesDepcruise(item.binding));
   const censusItems = work.filter((item) => usesPathCensus(item.binding));
+  const customItems = work.filter((item) => usesCustomAdapter(item.binding));
   const otherItems = work.filter(
-    (item) => !usesDepcruise(item.binding) && !usesPathCensus(item.binding),
+    (item) =>
+      !usesDepcruise(item.binding) &&
+      !usesPathCensus(item.binding) &&
+      !usesCustomAdapter(item.binding),
   );
   const stale: string[] = [];
 
@@ -265,6 +336,9 @@ export function runGate(
     }
     if (censusItems.length) {
       findings.push(...runPathCensusSection(config, scope, censusItems, options));
+    }
+    if (customItems.length) {
+      findings.push(...runCustomAdapterSections(config, scope, customItems, options));
     }
   } catch (error) {
     if (explicitlyRequested(scope)) throw error;

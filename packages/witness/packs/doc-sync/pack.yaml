@@ -1,0 +1,52 @@
+id: doc-sync
+version: 0.1.0
+description: Human/skill/doc surface parity (Murrmure pilot #2)
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+sections:
+  known-gaps:
+    parser: parsers/custom-adapter
+    adapterId: adapter.two-file-body-parity
+  tracker-refs:
+    parser: parsers/custom-adapter
+    adapterId: adapter.tracker-path-refs
+  fdk-fence:
+    parser: parsers/custom-adapter
+    adapterId: adapter.tutorial-fence-parity
+
+rules:
+  - ruleId: DOC-SYNC-KNOWN-GAPS
+    adapterId: adapter.two-file-body-parity
+    tier: 0
+    severity: error
+    claim: Known-gaps human doc and skill reference stay byte-identical
+    why: Drift between human guide and agent skill reintroduces silent doc-sync debt.
+    smell: Human known-gaps body differs from the skill reference copy.
+    howToFix: Sync bodies via paired edit; re-run witness --rule DOC-SYNC-KNOWN-GAPS
+    trace: witness gate --pack doc-sync --section known-gaps
+    sources: [text-compare]
+    manifestPaths: [known_gaps_human, known_gaps_skill]
+
+  - ruleId: DOC-SYNC-TRACKER-REF
+    adapterId: adapter.tracker-path-refs
+    tier: 0
+    severity: warn
+    claim: Doc tracker path references match declared surfaces
+    why: Stale tracker refs hide normative drift until a full docs proof run.
+    smell: A tracker entry points at a path that is missing or moved.
+    howToFix: Update tracker refs or restore the doc surface; re-run witness --section tracker-refs
+    trace: witness gate --pack doc-sync --section tracker-refs
+    sources: [glob-scan]
+
+  - ruleId: DOC-SYNC-FDK-ZERO
+    adapterId: adapter.tutorial-fence-parity
+    tier: 0
+    severity: error
+    claim: FDK tutorial fence blocks stay in parity with normative docs
+    why: Fence drift lets tutorials claim behavior the product docs do not support.
+    smell: An FDK fence marker disagrees with the normative doc body.
+    howToFix: Align fence markers with normative docs; re-run witness --section fdk-fence
+    trace: witness gate --pack doc-sync --section fdk-fence
+    sources: [glob-scan]

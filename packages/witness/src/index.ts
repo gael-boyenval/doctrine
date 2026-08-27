@@ -18,6 +18,7 @@ export {
 } from "./merge-config.js";
 export { buildOrient, formatOrientHuman } from "./orient.js";
 export { findRuleInPacks, loadAllPacks, loadPack } from "./packs.js";
+export { parseCustomAdapterJson, CUSTOM_ADAPTER_PARSER, findManifestAdapter, runCustomAdapter } from "./parsers/custom-adapter.js";
 export { parseDepcruiseJson, runDepcruise } from "./parsers/depcruise.js";
 export { parsePathCensusJson, PATH_CENSUS_PARSER, runPathCensus } from "./parsers/path-census.js";
 export { buildWitnessRun, formatL2Card, HUMAN_CAP, renderHumanCards } from "./render.js";

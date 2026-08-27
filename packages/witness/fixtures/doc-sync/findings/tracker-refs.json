@@ -1,0 +1,8 @@
+[
+  {
+    "ruleId": "DOC-SYNC-TRACKER-REF",
+    "file": "apps/docs/tracker.yaml",
+    "smell": "Tracker ref points at missing path apps/docs/old/tutorial.md",
+    "severity": "warn"
+  }
+]

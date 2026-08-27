@@ -24,9 +24,9 @@ Rollout order from donor repos to `@doctrine/witness` packs. No code in this pha
 - Split `path-policy` → `parsers/path-census` (not depcruise)
 - Add `manifest.paths.scan_roots` (e.g. `src`, `agent`, `scripts`, `e2e`)
 - Re-validate L2 cards on a known failing edge
-- Exit witness: parallel-run finding parity (not just exit code) on red + green
+- Exit witness: parallel-run finding parity (not just exit code) on red + green — **met** (Lueur slice 2.1 sign-off)
 
-### 2. Murrmure + desk — `doc-sync` (pilot #2)
+### 2. Murrmure + desk — `doc-sync` (pilot #2) — **slice 3 built; validation pending**
 
 - Donor: developer adapter map (`check-known-gaps`, `check-doc-tracker`, `check-fdk-docs`)
 - Desk overlap: `authority-mechanical` shares card emitter — dedupe decision-record validators
