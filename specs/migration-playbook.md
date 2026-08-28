@@ -52,12 +52,12 @@ Rollout order from donor repos to `@doctrine/witness` packs. No code in this pha
 
 Not in default `tierRoster: [0]`.
 
-### 4. G-workspace — `profile-slots` + `profile-honesty` + `journey-spine` — **scaffold shipped (slice 5)**
+### 4. G-workspace — `profile-slots` + `profile-honesty` + `journey-spine` — **parallel-run signed (slice 5)**
 
 - Donors: `profile-slots-schema.json`, `sample-profile-honesty-report.json`, negatives dir contract
 - Manifest pins **all three packs** separately (not `profile-honesty` as composite umbrella)
 - Prove: JSON schema mount + legacy stderr mapping at parser boundary
-- Exit witness: `pnpm check:profiles` → `witness gate --pack profile-honesty` — **parallel-run pending** (`.proof/witness-pilot-g-workspace.yaml`)
+- Exit witness: `pnpm check:profiles` → `witness gate --pack profile-honesty` — **signed** (`.proof/witness-pilot-g-workspace.yaml`)
 - **Stay tier-1:** `monorepo-affected-tier0` turbo adapter — register in `adapters[]`, exclude from default `tierRoster`
 
 ### 5. Ombre — `bot-space-tier0` — **scaffold shipped (slice 6)**
