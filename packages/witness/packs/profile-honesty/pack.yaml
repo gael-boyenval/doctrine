@@ -1,0 +1,25 @@
+id: profile-honesty
+version: 0.1.0
+description: G-workspace profile shape + honesty negatives (postgres-hosted)
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+sections:
+  profile-honesty:
+    parser: parsers/custom-adapter
+    adapterId: adapter.profile-honesty-check
+
+rules:
+  - ruleId: DE-1.2 / second-dialect
+    adapterId: adapter.profile-honesty-check
+    tier: 0
+    severity: error
+    claim: Single postgresql dialect across ledger
+    why: A second dialect splits the ledger and breaks PGlite/Neon parity.
+    smell: A config or dependency references a non-postgres dialect.
+    howToFix: Keep a single postgresql dialect + drizzle/ ledger.
+    trace: witness gate --pack profile-honesty
+    whyUri: recipe:DE-1.2
+    sources: [profile-honesty]
+    manifestPaths: [profile_negatives]

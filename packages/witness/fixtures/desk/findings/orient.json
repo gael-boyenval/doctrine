@@ -1,0 +1,9 @@
+[
+  {
+    "ruleId": "DESK-ORIENT-SESSIONS",
+    "file": "notes/sessions/nested/report.md",
+    "smell": "sessions/ contains subdirectory nested/",
+    "why": "Nested session dirs break router orient.",
+    "howToFix": "Flatten sessions/ to report files only."
+  }
+]

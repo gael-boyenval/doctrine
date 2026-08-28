@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { assertL2Complete } from "../legacy.js";
+import { assertL2Complete, mapLegacyFinding } from "../legacy.js";
 import type { Finding, ManifestAdapter, PackDefinition, PackRule, Scope } from "../types.js";
 
 export const CUSTOM_ADAPTER_PARSER = "parsers/custom-adapter";
@@ -50,6 +50,14 @@ function scopedTrace(ruleId: string, section: string, file?: string): string {
   return `witness gate --rule ${ruleId} --section ${section}${pathFlag}`;
 }
 
+function normalizeAdapterItem(item: Record<string, unknown>): Record<string, unknown> {
+  if (typeof item.Rule === "string" || typeof item.What === "string") {
+    const mapped = mapLegacyFinding(item);
+    return { ...item, ...mapped };
+  }
+  return item;
+}
+
 function smellFor(item: Record<string, unknown>, rule: PackRule): string {
   if (typeof item.smell === "string" && item.smell.trim()) return item.smell;
   if (typeof item.message === "string" && item.message.trim()) return item.message;
@@ -61,7 +69,8 @@ export function parseCustomAdapterJson(raw: unknown, opts: ParseCustomAdapterOpt
   const findings: Finding[] = [];
   const allowedRuleIds = new Set(opts.adapter.ruleIds ?? []);
 
-  for (const item of collectFindings(raw)) {
+  for (const rawItem of collectFindings(raw)) {
+    const item = normalizeAdapterItem(rawItem);
     const ruleId =
       (typeof item.ruleId === "string" && item.ruleId) ||
       (typeof item.rule === "string" && item.rule) ||
@@ -100,6 +109,12 @@ export function parseCustomAdapterJson(raw: unknown, opts: ParseCustomAdapterOpt
     if (typeof item.whyUri === "string") finding.whyUri = item.whyUri;
     else if (rule.whyUri) finding.whyUri = rule.whyUri;
     if (file) finding.location = { file };
+    if (item.contrast && typeof item.contrast === "object") {
+      finding.contrast = item.contrast as Finding["contrast"];
+    }
+    if (item.replay && typeof item.replay === "object") {
+      finding.replay = item.replay as Finding["replay"];
+    }
     assertL2Complete(finding);
     findings.push(finding);
   }

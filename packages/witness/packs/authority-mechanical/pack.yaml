@@ -1,0 +1,24 @@
+id: authority-mechanical
+version: 0.1.0
+description: ai-kb decision-record mechanical validators (separate from doc-sync)
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+sections:
+  authority:
+    parser: parsers/custom-adapter
+    adapterId: adapter.authority-mechanical
+
+rules:
+  - ruleId: DESK-PD-INDEX
+    adapterId: adapter.authority-mechanical
+    tier: 0
+    severity: error
+    claim: Product-definition index matches decisions/ records
+    why: PD index drift hides missing or orphan decision records.
+    smell: A indexed decision path is missing or fails authority fixture rules.
+    howToFix: Repair decisions/ record or PD index entry; re-run witness --pack authority-mechanical
+    trace: witness gate --pack authority-mechanical
+    sources: [authority-fixture]
+    manifestPaths: [decisions_glob]

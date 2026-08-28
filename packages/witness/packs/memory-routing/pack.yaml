@@ -1,0 +1,23 @@
+id: memory-routing
+version: 0.1.0
+description: ai-kb memory hub path oracle
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+sections:
+  routing:
+    parser: parsers/custom-adapter
+    adapterId: adapter.memory-routing
+
+rules:
+  - ruleId: DESK-ROUTE-HUB
+    adapterId: adapter.memory-routing
+    tier: 0
+    severity: error
+    claim: Memory hub routes reference resolvable note paths
+    why: Broken hub routes send retain/recall to wrong corpora.
+    smell: A hub route target path is missing or outside notes/.
+    howToFix: Fix hub route table or restore target note; re-run witness --pack memory-routing
+    trace: witness gate --pack memory-routing
+    sources: [route-scan]

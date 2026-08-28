@@ -1,0 +1,13 @@
+[
+  {
+    "ruleId": "DE-1.2 / second-dialect",
+    "claim": "DE-1.2 / second-dialect",
+    "smell": "second-dialect.bad.json references a non-postgres dialect",
+    "why": "A second dialect splits the ledger and breaks PGlite/Neon parity.",
+    "howToFix": "Keep a single postgresql dialect + drizzle/ ledger.",
+    "trace": "pnpm check:profiles",
+    "tier": 0,
+    "severity": "error",
+    "sources": ["scripts/_profile-honesty/negatives/second-dialect.bad.json"]
+  }
+]

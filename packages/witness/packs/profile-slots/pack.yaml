@@ -1,0 +1,25 @@
+id: profile-slots
+version: 0.1.0
+description: APP_PROFILE slot table mount (postgres-hosted)
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+sections:
+  profile-slots:
+    parser: parsers/custom-adapter
+    adapterId: adapter.profile-slots-schema
+
+rules:
+  - ruleId: DE-R14 / profile-slot
+    adapterId: adapter.profile-slots-schema
+    tier: 0
+    severity: error
+    claim: PROFILE_SLOTS row matches schema for active APP_PROFILE
+    why: Slot drift lets profiles reach forbidden externals or wrong db backends.
+    smell: Active profile slots fail schema validation.
+    howToFix: Align profiles.ts PROFILE_SLOTS with schemas/profile-slots/v1.
+    trace: witness gate --pack profile-slots
+    whyUri: recipe:DE-R14
+    sources: [json-schema]
+    manifestPaths: [profiles_ts, profile_slots_schema]

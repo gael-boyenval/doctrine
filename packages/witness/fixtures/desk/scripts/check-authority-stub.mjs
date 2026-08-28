@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+const here = dirname(fileURLToPath(import.meta.url));
+const r = spawnSync(process.execPath, [join(here, "emit-findings.mjs"), ...process.argv.slice(2)], {
+  env: { ...process.env, WITNESS_FINDINGS_FILE: "authority.json" },
+  stdio: "inherit",
+});
+process.exit(r.status ?? 1);

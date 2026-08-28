@@ -1,0 +1,10 @@
+[
+  {
+    "ruleId": "TJ-3.3 / fixture-import",
+    "file": "e2e/journeys/smoke/bad-import.ts",
+    "smell": "journey imports @playwright/test directly",
+    "why": "Raw Playwright imports bypass the journey spine contract.",
+    "howToFix": "Import through approved journey helpers only.",
+    "trace": "pnpm test:e2e:shape"
+  }
+]

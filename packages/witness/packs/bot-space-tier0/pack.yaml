@@ -1,0 +1,51 @@
+id: bot-space-tier0
+version: 0.1.0
+description: Ombre bot-space tier-0 static checks (no browser)
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+sections:
+  migration-chain:
+    parser: parsers/custom-adapter
+    adapterId: adapter.migration-chain
+  project-root:
+    parser: parsers/custom-adapter
+    adapterId: adapter.project-root-marker
+  browser-config:
+    parser: parsers/custom-adapter
+    adapterId: adapter.browser-config-sync
+
+rules:
+  - ruleId: BOT-MIGRATION-CHAIN
+    adapterId: adapter.migration-chain
+    tier: 0
+    severity: error
+    claim: Drizzle migration chain is contiguous and applied
+    why: Gaps in the migration ledger break brownfield ratchet proofs.
+    smell: Migration files are missing, duplicated, or out of order.
+    howToFix: Regenerate or repair drizzle/ chain; re-run witness --section migration-chain
+    trace: witness gate --pack bot-space-tier0 --section migration-chain
+    sources: [migration-scan]
+
+  - ruleId: BOT-ROOT-MARKER
+    adapterId: adapter.project-root-marker
+    tier: 0
+    severity: error
+    claim: Project root marker matches repo layout
+    why: Bot-space tooling resolves paths from a single root contract.
+    smell: Root marker file missing or points outside the workspace.
+    howToFix: Restore project root marker per bot-space spec; re-run witness --section project-root
+    trace: witness gate --pack bot-space-tier0 --section project-root
+    sources: [glob-scan]
+
+  - ruleId: BOT-CONFIG-SYNC
+    adapterId: adapter.browser-config-sync
+    tier: 0
+    severity: error
+    claim: Browser config matches committed bot-space profile
+    why: Headed smoke reads stale config when sync drifts from source.
+    smell: Browser profile config disagrees with the declared bot-space manifest.
+    howToFix: Sync browser config from source of truth; re-run witness --section browser-config
+    trace: witness gate --pack bot-space-tier0 --section browser-config
+    sources: [config-diff]

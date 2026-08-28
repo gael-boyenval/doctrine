@@ -1,0 +1,25 @@
+id: journey-spine
+version: 0.1.0
+description: Monorepo journey shape invariants (no browser)
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+sections:
+  journey-shape:
+    parser: parsers/custom-adapter
+    adapterId: adapter.journey-shape-check
+
+rules:
+  - ruleId: TJ-3.3 / fixture-import
+    adapterId: adapter.journey-shape-check
+    tier: 0
+    severity: error
+    claim: Journey specs import only approved fixture helpers
+    why: Raw Playwright or production imports bypass the journey spine contract.
+    smell: A journey file imports a forbidden module path.
+    howToFix: Route imports through approved journey helpers; re-run witness --pack journey-spine
+    trace: witness gate --pack journey-spine
+    whyUri: recipe:TJ-3.3
+    sources: [journey-scan]
+    manifestPaths: [journeys_root]

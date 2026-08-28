@@ -1,0 +1,24 @@
+id: bot-extract-contract
+version: 0.1.0
+description: Ombre offline extract eval contract (tier-1, no headed browser)
+tierDefault: 1
+dependsOn: [bot-space-tier0]
+failOnWarn: false
+
+sections:
+  extract-eval:
+    parser: parsers/custom-adapter
+    adapterId: adapter.bot-extract-eval
+
+rules:
+  - ruleId: BOT-EXTRACT-TAG-PICTURE
+    adapterId: adapter.bot-extract-eval
+    tier: 1
+    severity: error
+    claim: Tag-picture extraction eval matches fixture contract
+    why: Silent eval drift forces headed browser debugging loops.
+    smell: Eval output disagrees with saved fixture contract.
+    howToFix: Patch eval script or fixture; re-run witness --rule BOT-EXTRACT-TAG-PICTURE --path evals/tag-picture.js
+    trace: witness gate --rule BOT-EXTRACT-TAG-PICTURE --section extract-eval
+    sources: [eval-json]
+    whyUri: fixture:bot-extract/tag-picture

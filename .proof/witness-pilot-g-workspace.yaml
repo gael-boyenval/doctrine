@@ -1,0 +1,33 @@
+# G-workspace parallel-run pilot — doctrine witness slices 5–7
+# Merge into G repo when validating; dreamToPrint is reference app.
+profile: postgres-hosted
+packPins:
+  - id: profile-honesty
+    version: 0.1.0
+  - id: profile-slots
+    version: 0.1.0
+  - id: journey-spine
+    version: 0.1.0
+tierRoster: [0]
+paths:
+  profiles_ts: apps/dreamToPrint/src/config/profiles.ts
+  profile_negatives: apps/dreamToPrint/scripts/_profile-honesty/negatives/
+  profile_slots_schema: schemas/profile-slots/v1.json
+  journeys_root: apps/dreamToPrint/e2e/journeys/
+adapters:
+  - adapterId: adapter.profile-honesty-check
+    script: scripts/witness/check-profiles.mjs
+    tier: 0
+    ruleIds: ["DE-1.2 / second-dialect", "DE-1.2 / schema-region"]
+  - adapterId: adapter.profile-slots-schema
+    script: scripts/witness/check-profile-slots.mjs
+    tier: 0
+    ruleIds: ["DE-R14 / profile-slot"]
+  - adapterId: adapter.journey-shape-check
+    script: scripts/witness/check-journeys.mjs
+    tier: 0
+    ruleIds: ["TJ-3.3 / fixture-import"]
+  - adapterId: adapter.monorepo-affected-tier0
+    script: scripts/witness/check-turbo-affected.mjs
+    tier: 1
+    ruleIds: [GW-MONOREPO-AFFECTED]

@@ -1,0 +1,24 @@
+id: catalog-sync
+version: 0.1.0
+description: ai-kb projects.yaml catalog ↔ repo sync
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+sections:
+  catalog:
+    parser: parsers/custom-adapter
+    adapterId: adapter.catalog-sync
+
+rules:
+  - ruleId: DESK-CAT-PROJECTS
+    adapterId: adapter.catalog-sync
+    tier: 0
+    severity: error
+    claim: Catalog projects match on-disk lib paths
+    why: Stale catalog entries misroute agents to missing corpora.
+    smell: projects.yaml references a path that does not exist.
+    howToFix: Update projects.yaml or restore lib path; re-run witness --pack catalog-sync
+    trace: witness gate --pack catalog-sync
+    sources: [yaml-scan]
+    manifestPaths: [catalog_file]

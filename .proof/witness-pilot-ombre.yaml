@@ -1,0 +1,25 @@
+# Ombre parallel-run pilot — doctrine witness slice 6
+profile: bot-space
+packPins:
+  - id: bot-space-tier0
+    version: 0.1.0
+  - id: bot-extract-contract
+    version: 0.1.0
+tierRoster: [0]
+adapters:
+  - adapterId: adapter.migration-chain
+    script: scripts/witness/check-migration-chain.mjs
+    tier: 0
+    ruleIds: [BOT-MIGRATION-CHAIN]
+  - adapterId: adapter.project-root-marker
+    script: scripts/witness/check-project-root.mjs
+    tier: 0
+    ruleIds: [BOT-ROOT-MARKER]
+  - adapterId: adapter.browser-config-sync
+    script: scripts/witness/check-browser-config.mjs
+    tier: 0
+    ruleIds: [BOT-CONFIG-SYNC]
+  - adapterId: adapter.bot-extract-eval
+    script: scripts/witness/check-extract-eval.mjs
+    tier: 1
+    ruleIds: [BOT-EXTRACT-TAG-PICTURE]

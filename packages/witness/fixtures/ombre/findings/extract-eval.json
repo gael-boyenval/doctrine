@@ -1,0 +1,21 @@
+[
+  {
+    "ruleId": "BOT-EXTRACT-TAG-PICTURE",
+    "file": "evals/tag-picture.js",
+    "smell": "profiles[] count 0 — expected tag picture nodes",
+    "why": "Eval contract requires at least one profile picture match.",
+    "howToFix": "Fix selector or fixture HTML; re-run witness --rule BOT-EXTRACT-TAG-PICTURE",
+    "trace": "witness gate --rule BOT-EXTRACT-TAG-PICTURE --path evals/tag-picture.js",
+    "tier": 1,
+    "severity": "error",
+    "contrast": {
+      "expected": "profiles[] count >= 1",
+      "actual": "profiles[] count 0"
+    },
+    "replay": {
+      "evalJson": { "error": "no matches", "selector": "img[data-tag-picture]" },
+      "pageUrl": "fixture:bot-extract/tag-picture.html",
+      "evalScripts": ["evals/tag-picture.js"]
+    }
+  }
+]

@@ -1,0 +1,46 @@
+profile: desk-corpus
+packPins:
+  - id: desk-placement
+    version: 0.1.0
+  - id: router-orient
+    version: 0.1.0
+  - id: catalog-sync
+    version: 0.1.0
+  - id: memory-routing
+    version: 0.1.0
+  - id: authority-mechanical
+    version: 0.1.0
+tierRoster: [0]
+paths:
+  notes_root: notes/
+  canon_root: notes/canon/
+  catalog_file: projects.yaml
+  decisions_glob: notes/decisions/*.md
+  sessions_root: notes/sessions/
+adapters:
+  - adapterId: adapter.desk-placement
+    script: scripts/check-placement-stub.mjs
+    tier: 0
+    ruleIds: [DESK-PLACE-CANON]
+  - adapterId: adapter.router-orient
+    script: scripts/check-orient-stub.mjs
+    tier: 0
+    ruleIds: [DESK-ORIENT-SESSIONS]
+  - adapterId: adapter.catalog-sync
+    script: scripts/check-catalog-stub.mjs
+    tier: 0
+    ruleIds: [DESK-CAT-PROJECTS]
+  - adapterId: adapter.memory-routing
+    script: scripts/check-routing-stub.mjs
+    tier: 0
+    ruleIds: [DESK-ROUTE-HUB]
+  - adapterId: adapter.authority-mechanical
+    script: scripts/check-authority-stub.mjs
+    tier: 0
+    ruleIds: [DESK-PD-INDEX]
+sections:
+  placement: 0
+  orient: 0
+  catalog: 0
+  routing: 0
+  authority: 0

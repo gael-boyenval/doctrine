@@ -1,0 +1,24 @@
+id: router-orient
+version: 0.1.0
+description: ai-kb cold-start orient cards for sessions router
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+sections:
+  orient:
+    parser: parsers/custom-adapter
+    adapterId: adapter.router-orient
+
+rules:
+  - ruleId: DESK-ORIENT-SESSIONS
+    adapterId: adapter.router-orient
+    tier: 0
+    severity: error
+    claim: Sessions root is flat and routable from orient cards
+    why: Nested session dirs break router orient and desk check ladder.
+    smell: sessions/ contains subdirectories or forbidden file types.
+    howToFix: Flatten sessions/ to report files only; re-run witness --pack router-orient
+    trace: witness rules --pack router-orient
+    sources: [glob-scan]
+    manifestPaths: [sessions_root]

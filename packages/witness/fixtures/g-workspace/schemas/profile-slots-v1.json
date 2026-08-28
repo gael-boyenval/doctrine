@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doctrine.murrmure.dev/schemas/profile-slots/v1",
+  "title": "APP_PROFILE slot table (postgres-hosted donor — dreamToPrint)",
+  "description": "Mount payload for profile-slots pack. Source: apps/dreamToPrint/src/config/profiles.ts PROFILE_SLOTS.",
+  "type": "object",
+  "required": ["profile", "slots"],
+  "properties": {
+    "profile": {
+      "type": "string",
+      "enum": ["dev", "agent", "test", "e2e", "ci-parity", "preview", "prod"],
+      "description": "Active APP_PROFILE value"
+    },
+    "slots": {
+      "type": "object",
+      "required": ["db", "externals", "allowRealExternals", "blob", "seed", "resetOnBoot"],
+      "properties": {
+        "db": { "type": "string", "enum": ["pglite-memory", "pglite-file", "neon"] },
+        "externals": { "type": "string", "enum": ["real", "fixture", "off"] },
+        "allowRealExternals": { "type": "boolean" },
+        "blob": { "type": "string", "enum": ["memory", "local-dir", "remote"] },
+        "seed": { "type": "string", "enum": ["none", "named", "named+volume"] },
+        "resetOnBoot": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "profile": "e2e",
+      "slots": {
+        "db": "pglite-file",
+        "externals": "fixture",
+        "allowRealExternals": false,
+        "blob": "local-dir",
+        "seed": "named",
+        "resetOnBoot": true
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Spec validation — ready-to-build gate
 
-Status: **Memory slice 4 parallel-run signed** — slice 5 (G-workspace) queued.
+Status: **Playbook slices 5–7 shipped** — G-workspace, Ombre, desk packs scaffolded; donor parallel-run pending.
 
 ## Ready-to-build definition
 
@@ -44,6 +44,9 @@ Specs are build-ready when:
 5. Pilot #1b (slice 2.1): Lueur cutover parity — **done + signed** (green parity, L2 red-edge, `scan_roots` perf).
 6. Pilot #2: custom adapters + `doc-sync` pack (Murrmure) — **done + signed** (slice 3 + 3.1).
 7. Pilot #3: Memory manifest mount + session-protocol — **done + signed** (slice 4).
+8. Pilot #4: G-workspace `profile-honesty` + `profile-slots` + `journey-spine` — **done** (slice 5 scaffold).
+9. Pilot #5: Ombre `bot-space-tier0` + `bot-extract-contract` — **done** (slice 6 scaffold).
+10. Pilot #6: ai-kb desk placement packs — **done** (slice 7 scaffold).
 
 ## Slice 2.1 — resolved (Lueur sign-off)
 
@@ -60,6 +63,16 @@ Parallel-run on dirty tree: known-gaps L2 fail ✓, tracker warn + gate pass (`f
 Parallel-run on memory repo (`614134f`): tier-0 sections green (bank-scope, lazy-imports, layer-imports); L2 red-edge on `INV-bank-scope` with `whyUri` ✓; default `tierRoster: [0]` excludes tier-1 ✓.
 
 **Non-blocker:** `enforced_by: test:` → `rule:` migration + root manifest pin deferred; tier-1 eval/test-live parity offline (`WITNESS_RUN_TIER1=1`).
+
+## Slices 5–7 — doctrine scaffold (donor parallel-run pending)
+
+| Slice | Packs | Pilot manifest |
+|-------|-------|----------------|
+| 5 G-workspace | `profile-honesty`, `profile-slots`, `journey-spine` | `.proof/witness-pilot-g-workspace.yaml` |
+| 6 Ombre | `bot-space-tier0`, `bot-extract-contract` | `.proof/witness-pilot-ombre.yaml` |
+| 7 Desk | `desk-placement`, `router-orient`, `catalog-sync`, `memory-routing`, `authority-mechanical` | `.proof/witness-pilot-desk.yaml` |
+
+Custom-adapter boundary: legacy `Rule/What/Why/Use/Rerun` mapped at parse; `contrast` + `replay` passthrough for Ombre extract cards.
 
 ## Open items (non-blockers)
 

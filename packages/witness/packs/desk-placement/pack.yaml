@@ -1,0 +1,24 @@
+id: desk-placement
+version: 0.1.0
+description: ai-kb canon/sessions placement (pre-write loop-breaker)
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+sections:
+  placement:
+    parser: parsers/custom-adapter
+    adapterId: adapter.desk-placement
+
+rules:
+  - ruleId: DESK-PLACE-CANON
+    adapterId: adapter.desk-placement
+    tier: 0
+    severity: error
+    claim: Canon files live only under declared notes roots
+    why: Misplaced canon breaks cold-start orient and catalog sync.
+    smell: A canon file sits outside allowed placement roots.
+    howToFix: Move file under notes/canon/ or update placement manifest; re-run witness --pack desk-placement
+    trace: witness rules --pack desk-placement
+    sources: [glob-scan]
+    manifestPaths: [notes_root, canon_root]

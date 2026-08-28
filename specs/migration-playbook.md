@@ -52,25 +52,25 @@ Rollout order from donor repos to `@doctrine/witness` packs. No code in this pha
 
 Not in default `tierRoster: [0]`.
 
-### 4. G-workspace — `profile-slots` + `profile-honesty` + `journey-spine`
+### 4. G-workspace — `profile-slots` + `profile-honesty` + `journey-spine` — **scaffold shipped (slice 5)**
 
 - Donors: `profile-slots-schema.json`, `sample-profile-honesty-report.json`, negatives dir contract
 - Manifest pins **all three packs** separately (not `profile-honesty` as composite umbrella)
 - Prove: JSON schema mount + legacy stderr mapping at parser boundary
-- Exit witness: `pnpm check:profiles` → `witness gate --pack profile-honesty` (per-pack gates also available for `profile-slots`, `journey-spine`)
+- Exit witness: `pnpm check:profiles` → `witness gate --pack profile-honesty` — **parallel-run pending** (`.proof/witness-pilot-g-workspace.yaml`)
 - **Stay tier-1:** `monorepo-affected-tier0` turbo adapter — register in `adapters[]`, exclude from default `tierRoster`
 
-### 5. Ombre — `bot-space-tier0`
+### 5. Ombre — `bot-space-tier0` — **scaffold shipped (slice 6)**
 
 - Donor: migration chain, project-root marker, browser config sync
 - Prove: tier-2 adapter interface; tier-0 rules in pack
-- Exit witness: bot space default gate tier-0 only
+- Exit witness: bot space default gate tier-0 only — **parallel-run pending** (`.proof/witness-pilot-ombre.yaml`)
 
-### 6. ai-kb desk — placement packs
+### 6. ai-kb desk — placement packs — **scaffold shipped (slice 7)**
 
 - Packs: `memory-routing`, `catalog-sync`, `router-orient`, `desk-placement`, `authority-mechanical`
-- After doc-sync composer proven (step 2)
-- **Pre-write loop-breakers:** `witness rules --pack desk-placement` + `witness rules --pack router-orient` before canon/sessions writes (parallel G-workspace `profile-honesty` pattern)
+- **Pre-write loop-breakers:** `witness rules --pack desk-placement` + `witness rules --pack router-orient`
+- Exit witness: `pnpm desk:check` parallel-run — **pending** (`.proof/witness-pilot-desk.yaml`)
 
 **Stay-local (not witness scope):**
 

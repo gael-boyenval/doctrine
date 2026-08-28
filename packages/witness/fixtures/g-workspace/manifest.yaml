@@ -1,0 +1,43 @@
+profile: postgres-hosted
+packPins:
+  - id: profile-honesty
+    version: 0.1.0
+  - id: profile-slots
+    version: 0.1.0
+  - id: journey-spine
+    version: 0.1.0
+tierRoster: [0]
+paths:
+  profiles_ts: src/config/profiles.ts
+  profile_negatives: scripts/_profile-honesty/negatives/
+  profile_slots_schema: schemas/profile-slots-v1.json
+  journeys_root: e2e/journeys/
+adapters:
+  - adapterId: adapter.profile-honesty-check
+    script: scripts/check-profile-honesty-stub.mjs
+    tier: 0
+    severity: error
+    ruleIds: ["DE-1.2 / second-dialect"]
+    sources: [profile-honesty]
+  - adapterId: adapter.profile-slots-schema
+    script: scripts/check-profile-slots-stub.mjs
+    tier: 0
+    severity: error
+    ruleIds: ["DE-R14 / profile-slot"]
+    sources: [json-schema]
+  - adapterId: adapter.journey-shape-check
+    script: scripts/check-journey-shape-stub.mjs
+    tier: 0
+    severity: error
+    ruleIds: ["TJ-3.3 / fixture-import"]
+    sources: [journey-scan]
+  - adapterId: adapter.monorepo-affected-tier0
+    script: scripts/check-turbo-affected-stub.mjs
+    tier: 1
+    severity: error
+    ruleIds: [GW-MONOREPO-AFFECTED]
+    sources: [turbo]
+sections:
+  profile-honesty: 0
+  profile-slots: 0
+  journey-shape: 0
