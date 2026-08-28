@@ -1,6 +1,6 @@
 # Spec validation — ready-to-build gate
 
-Status: **slice 3.1 implemented** (murrmure donor `--json` on check scripts); developer re-validation requested.
+Status: **Murrmure doc-sync cutover signed** — slice 3.1 PASS; slice 4 (Memory mount) queued.
 
 ## Ready-to-build definition
 
@@ -29,7 +29,7 @@ Specs are build-ready when:
 | Seat | Review focus | Sign-off |
 |------|--------------|----------|
 | **Lueur** | `core-structure` pack, 14-section roster, L2 card, `structure:*` aliases | **PASS cutover** (specs + slice 2 + 2.1 — finding parity, L2 red-edge, perf ✓) |
-| **Murrmure developer** | `doc-sync`/`hygiene` adapters, pre-gate explain, MCP sibling | **PASS-with-notes** (specs); **PASS-with-notes** (slice 3 code — explain ✓; cutover slice 3.1) |
+| **Murrmure developer** | `doc-sync`/`hygiene` adapters, pre-gate explain, MCP sibling | **PASS cutover** (specs + slice 3 + 3.1 — L2 cards, tracker warn, `--json` ✓; hygiene deferred) |
 | **Memory** | manifest v1 superset, inline `why` + `whyUri`, eval one-score | **PASS-with-notes** (notes incorporated) |
 | **G-workspace** | `profile-honesty`, `witness rules --pack`, tier labels | **PASS-with-notes** (notes incorporated) |
 | **Ombre** | `replay`/`contrast`, tier-2 opt-in, `bot-extract-contract` | **PASS-with-notes** (notes incorporated) |
@@ -42,8 +42,8 @@ Specs are build-ready when:
 3. `orient` + `explain` + `rules --pack` (no parsers — proves session protocol) — **done**
 4. Pilot #1: depcruise parser + `core-structure` pack (Lueur) — **done** (slice 2).
 5. Pilot #1b (slice 2.1): Lueur cutover parity — **done + signed** (green parity, L2 red-edge, `scan_roots` perf).
-6. Pilot #2: custom adapters + `doc-sync` pack (Murrmure) — **done** (slice 3). **Developer validation:** scaffold ✓ (`explain`, pack map); cutover **not** signed — slice 3.1.
-7. Pilot #2b (slice 3.1): murrmure `--json` on check scripts — **done** (agentStudio `scripts/lib/witness-findings.mjs` + three adapters). **Developer re-validation requested.**
+6. Pilot #2: custom adapters + `doc-sync` pack (Murrmure) — **done + signed** (slice 3 + 3.1).
+7. Pilot #3: Memory manifest mount + session-protocol — **next** (slice 4).
 
 ## Slice 2.1 — resolved (Lueur sign-off)
 
@@ -51,9 +51,9 @@ All blockers closed on pilot mount. Donor follow-up before root `manifest.yaml` 
 
 **Non-blocker (2.2):** per-rule `ruleId` mapping (`import-cycle`, `path-role-marker`) vs pack-level ids — smell + trace sufficient for cutover.
 
-## Slice 3.1 — implemented (awaiting developer sign-off)
+## Slice 3.1 — resolved (developer sign-off)
 
-`--json` findings on `check-known-gaps.mjs`, `check-doc-tracker.mjs`, `check-fdk-docs.mjs` (shared `scripts/lib/witness-findings.mjs`). Re-run green-main parity + L2 red-edge + tracker warn path.
+Parallel-run on dirty tree: known-gaps L2 fail ✓, tracker warn + gate pass (`failOnWarn:false`) ✓, fdk `[]` ✓. Hygiene pack deferred.
 
 ## Open items (non-blockers)
 
