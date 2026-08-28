@@ -60,11 +60,11 @@ Not in default `tierRoster: [0]`.
 - Exit witness: `pnpm check:profiles` → `witness gate --pack profile-honesty` — **signed** (`.proof/witness-pilot-g-workspace.yaml`)
 - **Stay tier-1:** `monorepo-affected-tier0` turbo adapter — register in `adapters[]`, exclude from default `tierRoster`
 
-### 5. Ombre — `bot-space-tier0` — **scaffold shipped (slice 6)**
+### 5. Ombre — `bot-space-tier0` — **parallel-run signed (slice 6)**
 
 - Donor: migration chain, project-root marker, browser config sync
 - Prove: tier-2 adapter interface; tier-0 rules in pack
-- Exit witness: bot space default gate tier-0 only — **parallel-run pending** (`.proof/witness-pilot-ombre.yaml`)
+- Exit witness: bot space default gate tier-0 only — **signed** (`.proof/witness-pilot-ombre.yaml`)
 
 ### 6. ai-kb desk — placement packs — **scaffold shipped (slice 7)**
 
