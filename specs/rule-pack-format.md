@@ -80,6 +80,7 @@ composites:
 | Pack | Donor | Tier | Notes |
 |------|-------|------|-------|
 | `core-structure` | Lueur | 0 | depcruise, knip, rev-dep, path policy, capability oracles |
+| `layer-import-direction` | Memory | 0 | manifest.layers import direction; tier-1 invariant adapters |
 | `doc-sync` | Murrmure | 0 | two-file parity, tracker refs, FDK fence |
 | `hygiene` | Murrmure | 0 | clean-state, removal matrix |
 | `profile-honesty` | G-workspace | 0 | slot table + journey negatives |
@@ -132,6 +133,7 @@ Pack-prefixed `ruleId` values are manifest-stable. Scoped `gate --rule` uses the
 | `authority-mechanical` | `DESK-PD-*`, `DESK-DWL-*`, `DESK-AUTHORITY-FIXTURE` | `DESK-PD-INDEX` |
 | `desk-placement` | `DESK-PLACE-*` | `DESK-PLACE-CANON` |
 | `memory-routing` | `DESK-ROUTE-*` | `DESK-ROUTE-HUB` |
+| `layer-import-direction` | `INV-*`, `MEM-*` | `INV-layer-imports` |
 | `catalog-sync` | `DESK-CAT-*` | `DESK-CAT-PROJECTS` |
 | `router-orient` | `DESK-ORIENT-*` | `DESK-ORIENT-SESSIONS` |
 | murrmure inline | `MRMR-*` | `MRMR-RUN-SCRATCH-ROOT` |

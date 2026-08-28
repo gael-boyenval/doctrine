@@ -1,0 +1,33 @@
+# Memory parallel-run pilot mount — doctrine witness slice 4
+# Copy or merge into memory repo root when validating parity (do not replace specs/architecture/manifest.yaml).
+profile: memory-engine
+version: 1
+root: src
+packPins:
+  - id: layer-import-direction
+    version: 0.1.0
+tierRoster: [0]
+paths:
+  scan_roots: [src]
+# layers, restricted_modules, invariants: keep specs/architecture/manifest.yaml as L1 authority.
+# Pin migration (parallel-run): replace test: enforced_by with rule: pins after parity sign-off:
+#   INV-layer-imports  → rule:layer-import-direction/INV-layer-imports
+#   INV-bank-scope     → rule:layer-import-direction/INV-bank-scope
+#   INV-heavy-deps-load-lazily → rule:layer-import-direction/INV-heavy-deps-load-lazily
+adapters:
+  - adapterId: adapter.bank-scope
+    script: scripts/witness/bank-scope.mjs
+    tier: 1
+    ruleIds: [INV-bank-scope]
+  - adapterId: adapter.lazy-imports
+    script: scripts/witness/lazy-imports.mjs
+    tier: 1
+    ruleIds: [INV-heavy-deps-load-lazily]
+  - adapterId: adapter.eval-retrieve
+    script: scripts/witness/eval-retrieve.mjs
+    tier: 1
+    ruleIds: [MEM-EVAL-RETRIEVE]
+  - adapterId: adapter.test-live
+    script: scripts/witness/test-live.mjs
+    tier: 1
+    ruleIds: [MEM-TEST-LIVE]

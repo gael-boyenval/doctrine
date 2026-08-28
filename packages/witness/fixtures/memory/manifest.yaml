@@ -1,0 +1,63 @@
+profile: memory-engine
+version: 1
+root: src
+packPins:
+  - id: layer-import-direction
+    version: 0.1.0
+tierRoster: [0]
+paths:
+  scan_roots: [src]
+layers:
+  - id: core
+    path: src/core
+    purpose: domain types and port contracts
+    may_import: []
+  - id: engine
+    path: src/engine
+    purpose: retain, recall, reflect orchestration
+    may_import: [core]
+  - id: runtime
+    path: src/runtime
+    purpose: composition root
+    may_import: [core, engine]
+invariants:
+  - id: INV-layer-imports
+    statement: no module imports across an edge this manifest does not declare
+    enforced_by: rule:layer-import-direction/INV-layer-imports
+  - id: INV-bank-scope
+    statement: every store statement touching a bank-scoped table filters by bank_id
+    enforced_by: test:tests/invariants/bank-scope.invariant.test.ts
+  - id: INV-heavy-deps-load-lazily
+    statement: heavy provider packages load only inside dynamic import()
+    enforced_by: test:tests/invariants/lazy-provider-imports.invariant.test.ts
+sections:
+  layer-imports: 0
+  bank-scope: 1
+  lazy-imports: 1
+  eval-retrieve: 1
+  test-live: 1
+adapters:
+  - adapterId: adapter.bank-scope
+    script: scripts/check-bank-scope-stub.mjs
+    tier: 1
+    severity: error
+    ruleIds: [INV-bank-scope]
+    sources: [invariant-test]
+  - adapterId: adapter.lazy-imports
+    script: scripts/check-lazy-imports-stub.mjs
+    tier: 1
+    severity: error
+    ruleIds: [INV-heavy-deps-load-lazily]
+    sources: [invariant-test]
+  - adapterId: adapter.eval-retrieve
+    script: scripts/check-eval-retrieve-stub.mjs
+    tier: 1
+    severity: error
+    ruleIds: [MEM-EVAL-RETRIEVE]
+    sources: [eval]
+  - adapterId: adapter.test-live
+    script: scripts/check-test-live-stub.mjs
+    tier: 1
+    severity: error
+    ruleIds: [MEM-TEST-LIVE]
+    sources: [bun-test]

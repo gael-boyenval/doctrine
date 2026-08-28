@@ -12,6 +12,7 @@ import {
 } from "./parsers/custom-adapter.js";
 import { parseDepcruiseJson, runDepcruise } from "./parsers/depcruise.js";
 import { parsePathCensusJson, PATH_CENSUS_PARSER, runPathCensus } from "./parsers/path-census.js";
+import { enrichFindingsWithManifest } from "./manifest-invariants.js";
 import { buildWitnessRun } from "./render.js";
 import type { Finding, MergedConfig, PackDefinition, PackSectionBinding, Scope, WitnessRun } from "./types.js";
 
@@ -348,8 +349,15 @@ export function runGate(
 
   if (scope.path) findings = filterByPath(findings, scope.path);
 
+  findings = enrichFindingsWithManifest(findings, config.manifest);
+
   const tiers = allowedTiers(config, scope);
-  findings = findings.filter((finding) => tiers.has(finding.tier));
+  const tierMax = scope.tierMax;
+  if (!explicitlyRequested(scope)) {
+    findings = findings.filter((finding) => tiers.has(finding.tier));
+  } else if (tierMax != null) {
+    findings = findings.filter((finding) => finding.tier <= tierMax);
+  }
 
   const packs = [...new Set(work.map((item) => item.pack))];
   const status =

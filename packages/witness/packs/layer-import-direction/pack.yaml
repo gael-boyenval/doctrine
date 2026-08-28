@@ -1,0 +1,81 @@
+id: layer-import-direction
+version: 0.1.0
+description: Memory manifest mount — layer import direction + tier-1 invariant adapters
+tierDefault: 0
+dependsOn: []
+failOnWarn: false
+
+sections:
+  layer-imports:
+    parser: parsers/depcruise
+  bank-scope:
+    parser: parsers/custom-adapter
+    adapterId: adapter.bank-scope
+  lazy-imports:
+    parser: parsers/custom-adapter
+    adapterId: adapter.lazy-imports
+  eval-retrieve:
+    parser: parsers/custom-adapter
+    adapterId: adapter.eval-retrieve
+  test-live:
+    parser: parsers/custom-adapter
+    adapterId: adapter.test-live
+
+rules:
+  - ruleId: INV-layer-imports
+    parser: parsers/depcruise
+    tier: 0
+    severity: error
+    claim: No module imports across an edge the manifest does not declare
+    why: Layer tables are mount authority; undeclared edges mean prose and code diverged.
+    smell: A source file imports a layer outside its may_import list.
+    howToFix: Break the edge or update manifest.layers may_import, then re-run the scoped gate.
+    trace: witness gate --pack layer-import-direction --section layer-imports
+    sources: [depcruise]
+    whyUri: manifest:invariants/INV-layer-imports
+
+  - ruleId: INV-bank-scope
+    adapterId: adapter.bank-scope
+    tier: 1
+    severity: error
+    claim: Every store statement on bank-scoped tables filters by bank_id
+    why: Hard bank isolation failed upstream when the predicate was a code-review promise.
+    smell: SQL touches a bank-scoped table without a bank_id predicate.
+    howToFix: Add a bank_id predicate or move schema DDL into migrations; re-run witness --section bank-scope
+    trace: witness gate --pack layer-import-direction --section bank-scope
+    sources: [invariant-test]
+    whyUri: manifest:invariants/INV-bank-scope
+
+  - ruleId: INV-heavy-deps-load-lazily
+    adapterId: adapter.lazy-imports
+    tier: 1
+    severity: error
+    claim: Heavy provider packages load only inside dynamic import()
+    why: A profile that does not select an adapter must never resolve fastembed, ai, or transformers.
+    smell: A static import names a heavy provider package outside a dynamic import.
+    howToFix: Move the import behind dynamic import() in the adapter factory; re-run witness --section lazy-imports
+    trace: witness gate --pack layer-import-direction --section lazy-imports
+    sources: [invariant-test]
+    whyUri: manifest:invariants/INV-heavy-deps-load-lazily
+
+  - ruleId: MEM-EVAL-RETRIEVE
+    adapterId: adapter.eval-retrieve
+    tier: 1
+    severity: error
+    claim: Production retrieve eval reports one score and passes gates
+    why: Whole-corpus re-run per fix is too slow; one production probe must gate regressions.
+    smell: Eval retrieve score regressed or gates failed.
+    howToFix: Fix retrieval regression; re-run bun run eval or witness --section eval-retrieve
+    trace: witness gate --pack layer-import-direction --section eval-retrieve
+    sources: [eval]
+
+  - ruleId: MEM-TEST-LIVE
+    adapterId: adapter.test-live
+    tier: 1
+    severity: error
+    claim: Live integration tests pass against real externals
+    why: Fixture-only tests miss profile wiring and external contract drift.
+    smell: test:live failed against serve profile externals.
+    howToFix: Fix integration failure or update contracts; re-run witness --section test-live
+    trace: witness gate --pack layer-import-direction --section test-live
+    sources: [bun-test]

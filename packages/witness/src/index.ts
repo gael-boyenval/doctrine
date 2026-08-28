@@ -16,6 +16,15 @@ export {
   resolveDepcruiseTargets,
   resolvePathCensusScript,
 } from "./merge-config.js";
+export {
+  canonicalEnforcedBy,
+  DEFAULT_TEST_PIN_MAPPINGS,
+  enrichFindingsWithManifest,
+  invariantForRule,
+  legacyTestPins,
+  manifestWhyUri,
+  parseEnforcedBy,
+} from "./manifest-invariants.js";
 export { buildOrient, formatOrientHuman } from "./orient.js";
 export { findRuleInPacks, loadAllPacks, loadPack } from "./packs.js";
 export { parseCustomAdapterJson, CUSTOM_ADAPTER_PARSER, findManifestAdapter, runCustomAdapter } from "./parsers/custom-adapter.js";

@@ -1,0 +1,7 @@
+[
+  {
+    "ruleId": "INV-bank-scope",
+    "file": "src/store/memories.ts",
+    "message": "SELECT id FROM memory_units WHERE created_at > ? — missing bank_id predicate"
+  }
+]

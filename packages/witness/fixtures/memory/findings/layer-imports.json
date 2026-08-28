@@ -1,0 +1,12 @@
+{
+  "summary": {
+    "violations": [
+      {
+        "type": "dependency",
+        "from": "src/engine/recall.ts",
+        "to": "src/runtime/create.ts",
+        "rule": { "severity": "error", "name": "path-policy--engine" }
+      }
+    ]
+  }
+}

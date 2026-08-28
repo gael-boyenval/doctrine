@@ -1,6 +1,6 @@
 # Spec validation — ready-to-build gate
 
-Status: **Murrmure doc-sync cutover signed** — slice 3.1 PASS; slice 4 (Memory mount) queued.
+Status: **Memory slice 4 shipped** — `layer-import-direction` pack + manifest invariant pins; Memory parallel-run pilot manifest in `.proof/`.
 
 ## Ready-to-build definition
 
@@ -43,7 +43,7 @@ Specs are build-ready when:
 4. Pilot #1: depcruise parser + `core-structure` pack (Lueur) — **done** (slice 2).
 5. Pilot #1b (slice 2.1): Lueur cutover parity — **done + signed** (green parity, L2 red-edge, `scan_roots` perf).
 6. Pilot #2: custom adapters + `doc-sync` pack (Murrmure) — **done + signed** (slice 3 + 3.1).
-7. Pilot #3: Memory manifest mount + session-protocol — **next** (slice 4).
+7. Pilot #3: Memory manifest mount + session-protocol — **done** (slice 4 scaffold; Memory seat parallel-run sign-off pending).
 
 ## Slice 2.1 — resolved (Lueur sign-off)
 
@@ -54,6 +54,13 @@ All blockers closed on pilot mount. Donor follow-up before root `manifest.yaml` 
 ## Slice 3.1 — resolved (developer sign-off)
 
 Parallel-run on dirty tree: known-gaps L2 fail ✓, tracker warn + gate pass (`failOnWarn:false`) ✓, fdk `[]` ✓. Hygiene pack deferred.
+
+## Slice 4 — Memory mount (doctrine scaffold)
+
+- `layer-import-direction` pack: `INV-layer-imports` via manifest.layers → depcruise; tier-1 adapters (`bank-scope`, `lazy-imports`, `eval-retrieve`, `test-live`) registered in manifest `adapters[]`
+- `manifest-invariants` helper: `enforced_by` pin parse + `test:` → `rule:` alias map; `whyUri` enrichment on findings
+- Pilot mount: `.proof/witness-pilot-manifest.yaml` for Memory parallel-run
+- **Exit witness (Memory repo):** pin `packPins` + migrate `enforced_by` test pins; parallel-run parity on `.arch.` / `.invariant.` tiers — **pending Memory seat sign-off**
 
 ## Open items (non-blockers)
 

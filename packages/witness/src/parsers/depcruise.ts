@@ -44,6 +44,16 @@ function asSeverity(value: unknown, fallback: Finding["severity"]): Finding["sev
 
 function ruleForName(pack: PackDefinition, name: string, type?: string): { rule: PackRule; section: string } {
   const lower = name.toLowerCase();
+  if (pack.id === "layer-import-direction") {
+    if (
+      lower.startsWith("path-policy") ||
+      type === "cycle" ||
+      lower === "no-circular" ||
+      lower.startsWith("layer-import")
+    ) {
+      return { rule: requireRule(pack, "INV-layer-imports"), section: "layer-imports" };
+    }
+  }
   if (lower === "kit-foreign-use" || lower.startsWith("kit-foreign-use")) {
     return { rule: requireRule(pack, "kit-foreign-use"), section: "kit-foreign-use" };
   }
