@@ -70,7 +70,7 @@ Not in default `tierRoster: [0]`.
 
 - Packs: `memory-routing`, `catalog-sync`, `router-orient`, `desk-placement`, `authority-mechanical`
 - **Pre-write loop-breakers:** `witness rules --pack desk-placement` + `witness rules --pack router-orient`
-- Exit witness: `pnpm desk:check` parallel-run — **pending** (`.proof/witness-pilot-desk.yaml`)
+- Exit witness: `pnpm desk:check` parallel-run — **signed** (`.proof/witness-pilot-desk.yaml`)
 
 **Stay-local (not witness scope):**
 

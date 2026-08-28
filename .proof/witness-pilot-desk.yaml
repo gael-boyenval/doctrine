@@ -16,7 +16,7 @@ paths:
   notes_root: notes/
   canon_root: notes/canon/
   catalog_file: projects.yaml
-  decisions_glob: notes/decisions/*.md
+  decisions_glob: decisions/*.md
   sessions_root: notes/sessions/
 adapters:
   - adapterId: adapter.desk-placement

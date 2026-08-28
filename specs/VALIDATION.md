@@ -1,6 +1,6 @@
 # Spec validation — ready-to-build gate
 
-Status: **Playbook slices 5–7 shipped** — G-workspace, Ombre, desk packs scaffolded; donor parallel-run pending.
+Status: **Playbook migration scaffold complete** — slice 7 desk parallel-run signed; G + Ombre donor cutovers pending.
 
 ## Ready-to-build definition
 
@@ -33,7 +33,7 @@ Specs are build-ready when:
 | **Memory** | manifest v1 superset, inline `why` + `whyUri`, eval one-score | **PASS cutover** (slice 4 — green parity tier-0, L2 red-edge bank-scope ✓; `test:` pin migration + tier-1 eval deferred) |
 | **G-workspace** | `profile-honesty`, `witness rules --pack`, tier labels | **PASS-with-notes** (notes incorporated) |
 | **Ombre** | `replay`/`contrast`, tier-2 opt-in, `bot-extract-contract` | **PASS-with-notes** (notes incorporated) |
-| **Desk (ai-kb)** | `authority-mechanical` dedupe, placement packs | **PASS-with-notes** (notes incorporated) |
+| **Desk (ai-kb)** | `authority-mechanical` dedupe, placement packs | **PASS cutover** (slice 7 — green 5-pack, pre-write rules, sessions L2 red-edge ✓; umbrella ruleIds deferred) |
 
 ## Build sequence (post sign-off)
 
@@ -46,7 +46,7 @@ Specs are build-ready when:
 7. Pilot #3: Memory manifest mount + session-protocol — **done + signed** (slice 4).
 8. Pilot #4: G-workspace `profile-honesty` + `profile-slots` + `journey-spine` — **done** (slice 5 scaffold).
 9. Pilot #5: Ombre `bot-space-tier0` + `bot-extract-contract` — **done** (slice 6 scaffold).
-10. Pilot #6: ai-kb desk placement packs — **done** (slice 7 scaffold).
+10. Pilot #6: ai-kb desk placement packs — **done + signed** (slice 7).
 
 ## Slice 2.1 — resolved (Lueur sign-off)
 
@@ -64,13 +64,18 @@ Parallel-run on memory repo (`614134f`): tier-0 sections green (bank-scope, lazy
 
 **Non-blocker:** `enforced_by: test:` → `rule:` migration + root manifest pin deferred; tier-1 eval/test-live parity offline (`WITNESS_RUN_TIER1=1`).
 
-## Slices 5–7 — doctrine scaffold (donor parallel-run pending)
+## Slice 7 — resolved (Desk sign-off)
+
+Parallel-run on ai-kb: 5 packs green; `witness rules --pack desk-placement` pre-write ✓; sessions nested dir red-edge (`DESK-ORIENT-SESSIONS` ↔ legacy `DESK-SESSIONS-FLAT`) L2-complete ✓.
+
+**Non-blocker:** umbrella ruleIds per pack (granular `DESK-*` 1:1 deferred); `DESK-SCRIPT-SYNTAX` + opensrc stay-local; root pin + native `--json` on `check.mjs` gates cutover.
+
+## Slices 5–6 — donor parallel-run pending
 
 | Slice | Packs | Pilot manifest |
 |-------|-------|----------------|
 | 5 G-workspace | `profile-honesty`, `profile-slots`, `journey-spine` | `.proof/witness-pilot-g-workspace.yaml` |
 | 6 Ombre | `bot-space-tier0`, `bot-extract-contract` | `.proof/witness-pilot-ombre.yaml` |
-| 7 Desk | `desk-placement`, `router-orient`, `catalog-sync`, `memory-routing`, `authority-mechanical` | `.proof/witness-pilot-desk.yaml` |
 
 Custom-adapter boundary: legacy `Rule/What/Why/Use/Rerun` mapped at parse; `contrast` + `replay` passthrough for Ombre extract cards.
 
