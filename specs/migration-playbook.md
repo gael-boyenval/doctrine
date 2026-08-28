@@ -39,7 +39,7 @@ Rollout order from donor repos to `@doctrine/witness` packs. No code in this pha
 - Donor: manifest v1 shape (do not fork) — use Memory `manifest.yaml` as reference L1
 - Session-protocol pilot #2 (after Lueur `core-structure` lands): alias `bun test .arch.` / `.invariant.` → scoped `witness gate`; orient via AGENTS.md + manifest pins
 - Prove: invariant registry `enforced_by` → `rule:<pack>/<id>` pins; human stderr cap + uncapped JSON
-- Exit witness: Memory repo pins doctrine packs; legacy test tiers aliased not replaced until mounted — **parallel-run pending**
+- Exit witness: Memory repo pins doctrine packs; legacy test tiers aliased not replaced until mounted — **parallel-run signed**; root pin + `rule:` migration deferred
 
 **Tier-1 `adapters[]` (stay-local, explicit):**
 
