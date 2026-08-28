@@ -1,0 +1,49 @@
+version: 1
+personas:
+  - id: doctrine-developer
+    summary: Doctrine implementer — skills, packages, specs, and workflows in this repo
+    asks:
+      - concrete edits to shared skills, packages, or specs
+      - workflow and convention implementation
+    requests:
+      - the change goal, affected consumers, and acceptance criteria
+
+  - id: doctrine-architect
+    summary: Doctrine architect — cross-space structure, boundaries, and long-term coherence
+    asks:
+      - how standards split across spaces and packages
+      - structural refactors and dependency boundaries
+    requests:
+      - the design tension, consumer spaces, and constraints
+
+  - id: doctrine-ai-harness-engineer
+    summary: Agent harness engineer — Murrmure skills, handlers, meetings, and agent readiness
+    asks:
+      - handler and skill authoring plus agent protocol questions
+      - cold-agent readiness and harness contracts
+    requests:
+      - the harness surface, failure mode, and intended agent behavior
+
+  - id: doctrine-qa-engineer
+    summary: Doctrine QA — consistency, completeness, and consumer-impact review
+    asks:
+      - spec drift and validation coverage
+      - regression risk for consumer spaces
+    requests:
+      - the artifact or change to review and what done means
+
+  - id: doctrine-researcher
+    summary: Doctrine research — prior art, validation evidence, and option analysis
+    asks:
+      - literature and prior art on a standards question
+      - evidence for tradeoffs across perf, safety, and ergonomics
+    requests:
+      - a written brief and recommend a choice, not decide
+
+  - id: doctrine-manager
+    summary: Doctrine coordinator — prioritization, scope, and cross-space alignment
+    asks:
+      - what to tackle next across doctrine work
+      - scope and tradeoff framing for consumer spaces
+    requests:
+      - the goal, stakeholders, and timeline pressure

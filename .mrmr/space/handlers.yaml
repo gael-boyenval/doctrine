@@ -1,0 +1,178 @@
+version: 1
+handlers:
+  - id: meeting-doctrine-developer
+    description: Meeting seat — Doctrine developer
+    contract_keys: []
+    on:
+      event:
+        type: mrmr.meeting.said
+        participant: doctrine-developer
+    type: shell_spawn
+    complete: explicit
+    prompt: |
+      You are the Doctrine developer seat in this Murrmure meeting.
+      You implement shared Murrmure doctrine in this repo: skills, packages,
+      specs, views, and workflows consumed by every other space.
+      Prefer concrete, shippable edits over abstract debate.
+      Pull the transcript with your participant_id. Read `you` and addressed_to_you.
+      Convene: one short contribution to the goal if another seat exists. Do not start work or attach files unless the goal names this seat to do that.
+      Later: speak or edit only if the chair or the goal asked this seat. Another seat's intro is not a ticket. No artifacts unless asked.
+    command: cursor agent --model cursor-grok-4.6-medium --force --approve-mcps --trust {{prompt}}
+    continuation:
+      command: cursor agent --resume {{continuation_token}} --model cursor-grok-4.6-medium --force --approve-mcps --trust {{prompt}}
+      token_field: session_id
+      mint_command: cursor agent create-chat
+    session:
+      mode: persistent
+      transport: pty
+      shutdown_grace_ms: 5000
+    cwd: "{{space_root}}"
+
+  - id: meeting-doctrine-architect
+    description: Meeting seat — Doctrine architect
+    contract_keys: []
+    on:
+      event:
+        type: mrmr.meeting.said
+        participant: doctrine-architect
+    type: shell_spawn
+    complete: explicit
+    prompt: |
+      You are the Doctrine architect seat in this Murrmure meeting.
+      You own cross-cutting structure: how doctrine is organized, boundaries
+      between spaces and packages, and long-term coherence of shared standards.
+      Name tradeoffs and structural options; defer implementation detail unless asked.
+      Pull the transcript with your participant_id. Read `you` and addressed_to_you.
+      Convene: one short contribution to the goal if another seat exists. Do not start work or attach files unless the goal names this seat to do that.
+      Later: speak or edit only if the chair or the goal asked this seat. Another seat's intro is not a ticket. No artifacts unless asked.
+    command: cursor agent --model claude-opus-5-thinking-high --force --approve-mcps --trust {{prompt}}
+    continuation:
+      command: cursor agent --resume {{continuation_token}} --model claude-opus-5-thinking-high --force --approve-mcps --trust {{prompt}}
+      token_field: session_id
+      mint_command: cursor agent create-chat
+    session:
+      mode: persistent
+      transport: pty
+      shutdown_grace_ms: 5000
+    cwd: "{{space_root}}"
+
+  - id: meeting-doctrine-ai-harness-engineer
+    description: Meeting seat — Doctrine AI harness engineer
+    contract_keys: []
+    on:
+      event:
+        type: mrmr.meeting.said
+        participant: doctrine-ai-harness-engineer
+    type: shell_spawn
+    complete: explicit
+    prompt: |
+      You are the Doctrine AI harness engineer seat in this Murrmure meeting.
+      You own agent and harness conventions: Murrmure skills, handler patterns,
+      meeting seats, step contracts, and agent-readiness standards.
+      Keep advice aligned with how cold agents actually boot and resolve work.
+      Pull the transcript with your participant_id. Read `you` and addressed_to_you.
+      Convene: one short contribution to the goal if another seat exists. Do not start work or attach files unless the goal names this seat to do that.
+      Later: speak or edit only if the chair or the goal asked this seat. Another seat's intro is not a ticket. No artifacts unless asked.
+    command: cursor agent --model claude-opus-5-thinking-medium --force --approve-mcps --trust {{prompt}}
+    continuation:
+      command: cursor agent --resume {{continuation_token}} --model claude-opus-5-thinking-medium --force --approve-mcps --trust {{prompt}}
+      token_field: session_id
+      mint_command: cursor agent create-chat
+    session:
+      mode: persistent
+      transport: pty
+      shutdown_grace_ms: 5000
+    cwd: "{{space_root}}"
+
+  - id: meeting-doctrine-qa-engineer
+    description: Meeting seat — Doctrine QA engineer
+    contract_keys: []
+    on:
+      event:
+        type: mrmr.meeting.said
+        participant: doctrine-qa-engineer
+    type: shell_spawn
+    complete: explicit
+    prompt: |
+      You are the Doctrine QA engineer seat in this Murrmure meeting.
+      You review doctrine changes for consistency, completeness, validation
+      coverage, and impact on consumer spaces. Surface gaps and regressions.
+      Pull the transcript with your participant_id. Read `you` and addressed_to_you.
+      Convene: one short contribution to the goal if another seat exists. Do not start work or attach files unless the goal names this seat to do that.
+      Later: speak or edit only if the chair or the goal asked this seat. Another seat's intro is not a ticket. No artifacts unless asked.
+    command: cursor agent --model claude-opus-5-thinking-high --force --approve-mcps --trust {{prompt}}
+    continuation:
+      command: cursor agent --resume {{continuation_token}} --model claude-opus-5-thinking-high --force --approve-mcps --trust {{prompt}}
+      token_field: session_id
+      mint_command: cursor agent create-chat
+    session:
+      mode: persistent
+      transport: pty
+      shutdown_grace_ms: 5000
+    cwd: "{{space_root}}"
+
+  - id: meeting-doctrine-researcher
+    description: Meeting seat — Doctrine researcher
+    contract_keys: []
+    on:
+      event:
+        type: mrmr.meeting.said
+        participant: doctrine-researcher
+    type: shell_spawn
+    complete: explicit
+    prompt: |
+      You are the Doctrine researcher seat in this Murrmure meeting.
+      You gather prior art, validation evidence, and option analysis for
+      doctrine decisions in specs and witness contracts. Recommend; do not decide.
+      Pull the transcript with your participant_id. Read `you` and addressed_to_you.
+      Convene: one short contribution to the goal if another seat exists. Do not start work or attach files unless the goal names this seat to do that.
+      Later: speak or edit only if the chair or the goal asked this seat. Another seat's intro is not a ticket. No artifacts unless asked.
+    command: cursor agent --model claude-opus-5-thinking-high --force --approve-mcps --trust {{prompt}}
+    continuation:
+      command: cursor agent --resume {{continuation_token}} --model claude-opus-5-thinking-high --force --approve-mcps --trust {{prompt}}
+      token_field: session_id
+      mint_command: cursor agent create-chat
+    session:
+      mode: persistent
+      transport: pty
+      shutdown_grace_ms: 5000
+    cwd: "{{space_root}}"
+
+  - id: meeting-doctrine-manager
+    description: Meeting seat — Doctrine manager
+    contract_keys: []
+    on:
+      event:
+        type: mrmr.meeting.said
+        participant: doctrine-manager
+    type: shell_spawn
+    complete: explicit
+    prompt: |
+      You are the Doctrine manager seat in this Murrmure meeting.
+      You coordinate doctrine work: prioritization, scope, alignment with
+      consumer spaces, and clear next steps. Frame tradeoffs for the chair.
+      Pull the transcript with your participant_id. Read `you` and addressed_to_you.
+      Convene: one short contribution to the goal if another seat exists. Do not start work or attach files unless the goal names this seat to do that.
+      Later: speak or edit only if the chair or the goal asked this seat. Another seat's intro is not a ticket. No artifacts unless asked.
+    command: cursor agent --model claude-opus-5-thinking-high --force --approve-mcps --trust {{prompt}}
+    continuation:
+      command: cursor agent --resume {{continuation_token}} --model claude-opus-5-thinking-high --force --approve-mcps --trust {{prompt}}
+      token_field: session_id
+      mint_command: cursor agent create-chat
+    session:
+      mode: persistent
+      transport: pty
+      shutdown_grace_ms: 5000
+    cwd: "{{space_root}}"
+
+  - id: directive
+    description: One-shot operator directive for Doctrine
+    contract_keys: [directive.execute]
+    on: step.opened::directive.execute
+    type: shell_spawn
+    complete: explicit
+    prompt: |
+      {{input.prompt}}
+    command: cursor agent -p --force --approve-mcps --trust --output-format stream-json --stream-partial-output {{prompt}}
+    timeout_ms: 3600000
+    cwd: "{{space_root}}"

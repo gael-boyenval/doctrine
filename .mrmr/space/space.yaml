@@ -1,0 +1,12 @@
+apiVersion: murrmure.space/v1
+slug: doctrine
+name: Doctrine
+description: >-
+  Shared Murrmure contract repo: coding principles, engineering practice, agent
+  conventions, reusable skills, packages, views, and workflows consumed by every
+  other space. For engineers and agents maintaining cross-cutting standards—not
+  product code, domain apps, or one-off project work (those live in their own
+  spaces).
+link:
+  space_id: spc_01M0S6ZG5RXJ2T43SNC8S92JS2
+  host: MacBook-Pro-4.local
