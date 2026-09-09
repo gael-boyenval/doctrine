@@ -1,6 +1,6 @@
 # Doctrine
 
-Shared Murrmure doctrine: coding principles, engineering practice, AI/agent conventions, tools, packages, views, and workflows used by every other space.
+Shared Murrmure doctrine: coding principles, engineering practice, AI/agent conventions, tools, packages, views, and workflows used by other spaces.
 
 This repo is the source of that shared contract. Shape is still forming — do not invent a full catalog here. Add skills, packages, and docs as they earn a home.
 

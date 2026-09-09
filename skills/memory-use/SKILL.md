@@ -82,7 +82,9 @@ research: docs/auth.md
 
 `bank` is this space's `memory_bank`. Stories use `checkout`.
 
-**Orient.** Cold start. Get a picture, not rows.
+`retain` takes a **passage**, not one sentence. The engine splits it into atoms. Every atom inherits this write's subjects, tags, and context — so the whole passage must belong on those axes. Do not paste a transcript. Do not mix a mission, a bug, and a goal in one write.
+
+**Orient.** Cold start. You need a mental model of the job, not a pile of rows. `reflect` combines identity, product, and goals into one picture so you start on the current work instead of asking “what is this repo.”
 
 ```json
 reflect({
@@ -92,7 +94,7 @@ reflect({
 })
 ```
 
-**Before a change.** About to touch payments. Combined model, then act.
+**Before a change.** About to move payments. `reflect` folds architecture, placement, and history: where it lives, what we already refused. You act from that stance. `recall` here would dump paths and old decisions without saying what to do.
 
 ```json
 reflect({
@@ -102,7 +104,7 @@ reflect({
 })
 ```
 
-**Hunt, then trail.** Need the path. Rows first; if empty, explore, then leave the answer.
+**Hunt, then trail.** You need the actual location. `recall` is right: you want rows, not a summary. Empty means go get it (explore), then `retain` a passage the extractor can split — here vs there, what lives in the tree, what not to add.
 
 ```json
 recall({
@@ -117,18 +119,53 @@ Empty. After exploration:
 ```json
 retain({
   "bank": "checkout",
-  "content": "Card charges live in billing/ in this space. Payment webhooks live in the ledger space, not here.",
+  "content": "Card charges live in this space under billing/: authorize, capture, and refund all go through that package. HTTP handlers are in billing/api. Payment-provider webhooks are not this space's job — they belong to the ledger space. Do not add webhook routes here. Refunds that need ledger state call ledger over the internal API; they do not reach into ledger's tree.",
   "context": "finding: while locating payments",
   "subjects": ["architecture", "placement"]
 })
 ```
 
-**Research, then model.** Look it up. Cite the source. Later, combine sources into a picture. Do not retain the reflect prose.
+Why this is a good write: several facts (tree, handlers, other space, a non-goal), all on architecture+placement. Next cold agent `reflect`s and already has the model. The gap (“I don’t know”) would have been a useless atom.
+
+**Names.** Operator settled what we call people. One passage, ontology+product: entities, labels, what is not in the model. Next agent stops inventing “user” / “shopper” in copy and code.
 
 ```json
 retain({
   "bank": "checkout",
-  "content": "Cookie SameSite defaults to Lax. Cross-site checkout callbacks need SameSite=None; Secure.",
+  "content": "End users of checkout are members, not users or shoppers, in product copy and in code. A member has a cart and places an order. The payment provider is not a member. Coding-agent seats (QA, designer) are not domain entities — they are not part of this ontology.",
+  "context": "decision",
+  "subjects": ["ontology", "product"]
+})
+```
+
+**Goal.** A current stream needs a horizon. `context` carries short vs long. The passage can name what is in and what is out so extraction gets both the aim and the non-scope. Retire when the horizon passes.
+
+```json
+retain({
+  "bank": "checkout",
+  "content": "Short-term: ship guest checkout without account creation by the end of Q4. That is the current stream. The wallet rewrite is a long-term goal and is not this quarter's scope. Do not pull wallet work into Q4 guest checkout.",
+  "context": "goal-short: Q4 guest checkout",
+  "subjects": ["goals", "product"]
+})
+```
+
+**Preference.** How to work with this operator. Not tools, not skills. Retain once so every later chat does not re-learn it.
+
+```json
+retain({
+  "bank": "checkout",
+  "content": "The operator wants a recommendation, not a menu of options. Do not list alternatives unless asked. Think out loud only when a trade-off is real. Prefer a short answer, then the work.",
+  "context": "decision",
+  "subjects": ["preference"]
+})
+```
+
+**Research, then model.** You looked it up. Finding stays in `content`; cite in `context`. Write enough that extraction can split default vs this product's exception. Later `reflect` builds a belief from several sources. Do not retain the reflect prose — that would freeze a stale copy of the model.
+
+```json
+retain({
+  "bank": "checkout",
+  "content": "Set-Cookie SameSite defaults to Lax. Lax sends the cookie on top-level GET navigations, not on cross-site POST. Checkout's PSP callback is a cross-site POST, so Lax drops the session cookie on that request. That callback needs SameSite=None and Secure. Do not set SameSite=None on the first-party session cookie used by checkout pages.",
   "context": "research: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite",
   "subjects": ["research", "architecture"]
 })
@@ -142,7 +179,19 @@ reflect({
 })
 ```
 
-**Clean.** Picture looks stale. Get the row, retire it. If a prior call is dead, retain the reversal.
+**Scoped write.** A flake is for the QA seat on this action, not the whole space. Tags are visibility. The passage is still a real finding, not “I ran the test.”
+
+```json
+retain({
+  "bank": "checkout",
+  "content": "Guest checkout signup flakes when the member already has an email in the PSP test vault: the UI shows success, the order is missing. Re-run is not enough — clear the vault email before the journey. This is not a product copy issue.",
+  "context": "finding: while test-user-journey",
+  "tags": ["persona:qa", "action:test-user-journey"],
+  "subjects": ["product", "process"]
+})
+```
+
+**Clean.** `reflect` on goals looks stale. You cannot retire a summary — `recall` the row, then `retire`. If a prior call is dead, retain a reversal as a passage: what we stopped, why, what to do instead.
 
 ```json
 reflect({
@@ -171,7 +220,7 @@ retire({
 ```json
 retain({
   "bank": "checkout",
-  "content": "We no longer use a separate payment queue. Charges go through billing/ in-process.",
+  "content": "We no longer use a separate payment queue. That path was tried; it added lag and double-charge risk. Charges now go through billing/ in-process. Do not revive the queue worker or enqueue charge jobs.",
   "context": "reversal",
   "subjects": ["history", "architecture"]
 })
@@ -179,7 +228,7 @@ retain({
 
 ### Don't
 
-Gap, not the answer:
+Gap, not the answer. Extraction would store “we don’t know.” Next `reflect` is worse.
 
 ```json
 retain({
@@ -189,7 +238,7 @@ retain({
 })
 ```
 
-Short-lived / mixed write:
+Short-lived mixed with standing facts. Every atom inherits identity+goals+product. The ticket, the mission, and a flake would all rank on all three.
 
 ```json
 retain({
@@ -199,7 +248,7 @@ retain({
 })
 ```
 
-Invented subject; end-user as a tag; research with no cite:
+Invented subject `checkout`; end-user as `persona:shopper` (that is ontology); research with no cite.
 
 ```json
 retain({
@@ -210,7 +259,7 @@ retain({
 })
 ```
 
-Retain of reflect output (stale copy of the model):
+Retain of reflect output. Freezes a summary that will drift. Reflect again next time.
 
 ```json
 retain({
