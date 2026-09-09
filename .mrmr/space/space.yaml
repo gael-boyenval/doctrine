@@ -1,5 +1,6 @@
 apiVersion: murrmure.space/v1
 slug: doctrine
+memory_bank: doctrine
 name: Doctrine
 description: >-
   Shared Murrmure contract repo: coding principles, engineering practice, agent
