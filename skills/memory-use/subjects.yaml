@@ -42,8 +42,16 @@
 - name: ai-harness
   when: >
     How coding agents are set up here: skills, rules, context (what goes in
-    the window), tools, and how work is verified. Not user journeys
-    (product). Not the ship pipeline (process).
+    the window), and tools. Not what proves the work correct (evidence).
+    Not user journeys (product). Not the ship pipeline (process).
+
+- name: evidence
+  when: >
+    What establishes that something holds: tests, evals, benches, fixtures,
+    invariants, and what a given run is allowed to claim. A measured result
+    and the conditions it was measured under. Not the tooling agents are set
+    up with (ai-harness). Not how work ships (process). Not system shape
+    (architecture).
 
 - name: history
   when: >

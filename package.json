@@ -8,6 +8,7 @@
   "scripts": {
     "build": "pnpm -r --if-present build",
     "test": "pnpm -r --if-present test",
+    "skills:check": "node scripts/check-skill-vocabulary.mjs",
     "witness": "pnpm --filter @doctrine/witness witness"
   }
 }

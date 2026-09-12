@@ -2,8 +2,10 @@
 name: memory-use
 description: >-
   Use Murrmure memory tools (retain, recall, reflect, recent, retire) against
-  this space's bank. Use when a Murrmure space has memory_bank, or when retaining
-  or recalling decisions across sessions.
+  this space's bank. Use on a cold start or when orienting in an unfamiliar
+  space, when asking what we already decided, when a decision should survive
+  the session, or when a stored fact is stale, wrong, or superseded.
+version: 0.9.0
 disable-model-invocation: true
 ---
 
@@ -13,11 +15,37 @@ Read `memory_bank` from `.mrmr/space/space.yaml`.
 
 Each `bank` is a separate memory. A call never mixes banks. Default: pass this space's `memory_bank`. Read another bank only when `AGENTS.md` names it. Write to this space's bank unless `AGENTS.md` says otherwise.
 
-Using this bank is part of the job, not a side task. Read, retain, and retire without being asked. Do it as this skill says.
-
 Memory is so a cold agent reaches standing knowledge faster. When you have a question that should already have an answer, read first. If nothing is there, go get it — operator, research, or exploration — then `retain` what you found. Retain the answer, not the gap.
 
 When a retained fact is wrong or superseded, `retire` it. Keep it clean. Keep it current.
+
+## What memory is not
+
+Read this before proposing anything memory "should also" hold.
+
+- **Not access control.** Only `tags` are enforced. `subjects` are a ranking tilt with no enforcement — they cannot hide a fact from anyone. Refuse any request shaped as "put it on a subject so X can't see Y".
+- **Not a log or a task tracker.** A finished ticket, a plan still in motion, session notes — none of it.
+- **Not a transcript store.** A mixed transcript retained as one write is the failure mode, not a shortcut.
+- **Not a document store.** A passage is chunked, extracted, and discarded. You cannot get your text back.
+- **Not a cache of derived output.** Never retain `reflect` prose. It freezes a model that should be recomputed.
+- **Not a replacement for the repo.** Anything re-derivable by reading — paths, command lists, test inventories — goes stale silently and belongs in the code or `AGENTS.md`. Memory holds what reading cannot tell you: why a call went that way, what broke last time, what the default is when the spec is silent.
+- **Not a place for the gap.** Retain the answer you went and got, never "I don't know".
+- **Not cross-space.** No promote, no drop, no read across banks. By design, not omission.
+
+## Ambient duty
+
+Using this bank is part of the job, not a side task. Read, retain, and retire without being asked.
+
+This skill cannot ask that of you on its own: it loads only when named. The duty has to live in a file that is always applied. Put these lines in the space's `AGENTS.md` or an always-applied rule:
+
+```text
+Memory is part of the job. The bank is `memory_bank` in `.mrmr/space/space.yaml`.
+Read memory before deciding something that should already be decided.
+Retain after a decision that should survive the session. Retire what is wrong.
+The `memory-use` skill is the reference for how.
+```
+
+Without that, no agent in the space reaches this file on its own.
 
 ## How to use
 
@@ -29,11 +57,74 @@ When a retained fact is wrong or superseded: `retire` it.
 
 Do not retain information that is too short-lived. Examples: a task just completed, a plan still in motion, session notes.
 
+**One concern per write.** This is a limit, not a preference. Extraction blurs a passage that spans two topics: a write naming two tools and two vocabularies came back as one fact that conflated them, and ranked first on the next read. If your passage needs more than one concern, it is more than one write.
+
+This limit counts concerns, not subjects. **A concern is a topic; a subject is an axis. One topic legitimately sits on several axes.** A single write about where notes get filed is one concern and belongs on both `architecture` and `placement` — narrow passage, stacked label, no conflict. Do not read "one concern per write" as "one subject per write".
+
+### Verify your write
+
+`retain` returns the facts it extracted. Read them. Extraction drops clauses, and it does not drop them predictably — a prohibition can survive while the descriptive half vanishes, or the reverse. The call still returns success.
+
+If something you meant to persist is not in a returned row, rewrite that point as its own plain sentence and retain it again. An instruction that did not survive extraction is not in memory, however well the passage read.
+
+**Name the referent. Never "those two", "that one", "the former", "it".** Extraction resolves a cross-sentence pointer against the wrong noun, and the result is not a gap you can spot — it is a well-formed, confident, false row that then ranks first. One write said a rule held "on those two tools", meaning the two just named; it came back asserting the rule held on two nouns from an earlier sentence. Repeating the noun costs a word. This failure costs a fact you will believe.
+
+One loss is predictable enough to write around: **a prohibition that only mirrors the positive claim beside it gets absorbed into it.** "The rich document goes in canon, the session file is a thin stub. Do not leave the cookbook under `notes/sessions/`." — the second sentence adds no new content, and extraction deduplicates it away. Prohibitions that carry their own content survive. If a rule matters, give it something to say that the sentence before it does not already say.
+
+**Check `ignoredSubjects` on every retain response.** Subject validation is split-brain on partial matches: a list where every name is unknown is rejected loudly, but mix one unknown name with one valid name and the write **succeeds**, narrowed to the valid ones, `status: ok`. The unknown name comes back in `ignoredSubjects` and nowhere else. Reads on that stripped subject then fail, so the row you believed you labelled can never be recalled the way you meant to recall it. A loud failure costs one turn; this costs a bank of mislabelled rows nobody notices until a `reflect` comes back thin.
+
+### Reading defaults that bite
+
+- `recall` with no `factTypes` returns all three kinds. Once consolidation has run, an observation *replaces* the raw facts it stands on where one is in the window — so on a young bank you see raw rows and on a mature one you may not. Do not read a first result as proof of what the bank returns in general.
+- An empty `subjects` or `tags` list is not "no filter". Omit the argument to leave a scope unfiltered; do not pass `[]`.
+- Rows written with no subjects compete normally on every read. An empty result is not proof the bank is empty on that axis.
+
+## Retire
+
+You cannot retire a summary. `reflect` gives prose; `recall` or `recent` give rows with ids. Take the id off the row.
+
+**When the next move is `retire`, ask for the raw rows: `recall` with `factTypes: ["world", "experience"]`.** Left to the default, a consolidated bank can hand you observations standing in place of the facts underneath them, and you will retire the summary layer while what it was built from stays. This does not bite on a young bank, where no observations exist yet — which is exactly why it is easy to miss until the bank matters.
+
+Ids come back as bare identifiers. Do not expect a prefix, and do not assume you have the wrong row because it does not look like the ones in these examples.
+
+**Wrong versus merely old.** Retire when the fact would mislead someone acting on it today: it is false, it was reversed, or its horizon passed. Do not retire a fact for being old, narrow, or awkwardly worded. Age is not a defect — a settled decision from a year ago is still the decision.
+
+**A fact this space did not write.** If it is in this bank, it is this space's to keep clean. Retire it on the same test as any other row. Probe rows, smoke-test rows, and leftovers from another agent's session are retirable without asking.
+
+**Two live facts that contradict.** Do not retain a third fact explaining which one wins — that leaves both wrong rows in place and adds a tiebreaker nobody will read. Decide which is false and retire it. If both are true but of different eras, the superseded one is the one that goes, and its replacement is a `reversal`.
+
+`reason` is read by the next agent that wonders where the fact went. One line, same shape as `context`: a kind, optionally the occasion.
+
+| kind | when |
+|---|---|
+| `wrong` | it was never true |
+| `superseded` | replaced by a later call |
+| `expired` | horizon passed |
+| `short-lived` | should not have been retained |
+
 ## Subjects
 
-Pick `subjects` from [`subjects.yaml`](subjects.yaml) beside this skill. Do not invent names. Prefer more than one subject. A fact usually sits on several axes. Use one name only when it truly fits just one.
+Pick `subjects` from the `subjects` enum on the tool you are calling. That enum is served by the same process that validates the write, so it cannot reject a name it just offered you. Do not invent names. Do not copy the list into anything.
 
-Subjects are a semantic layer, not partitions. They do not create hard boundaries. That is on purpose: they precise a fact, they do not separate it from others.
+[`subjects.yaml`](subjects.yaml) beside this skill is the shared core handbook — one list, the same for every bank. It is what the engine loads, not a list you read to choose from. If it disagrees with the enum, the enum is what will be enforced today; the file is not wrong, it is ahead.
+
+Prefer more than one subject. A fact usually sits on several axes. Use one name only when it truly fits just one.
+
+**The test is the passage, not the count.** Many names on a tightly scoped passage is correct and costs nothing — a single fact really can be `architecture` and `evidence` and `ops` at once. The harm comes from width, not from number: because every atom inherits the whole list, a name that is true of *the passage* but false of *most facts in it* mislabels each one. So before you send the list, ask whether every name on it is true of every fact the passage will produce. If yes, stack freely. If no, the passage is too wide — split the write rather than dropping the name.
+
+That is the same limit as one concern per write, arriving from the other side, and it is why the fix for over-labelling is never "use fewer subjects."
+
+Three names in that enum sit close enough to be confused, so choose them deliberately:
+
+- **`ai-harness`** — how agents are set up to do the work: skills, rules, prompts, the tools they call. Which model a skill invokes is `ai-harness`.
+- **`evidence`** — what proves the work correct: tests, evals, fixtures, gates, measurements. What the eval asserts, and why a gate passes, is `evidence`.
+- **`ops`** — how the thing runs and is operated: deploys, environments, restarts, daemons, credentials, incidents. That a server reads its config once at boot is `ops`.
+
+A fact about the harness *that measures* is `ai-harness` and `evidence` both, and that is a genuine both rather than a hedge. A fact about restarting the process that serves the vocabulary is `ops`, even though the vocabulary is an `ai-harness` concern — the restart is the operable half.
+
+Where a shared handbook is loaded, `subjects` is **required** on `retain` — the same tool name carries a different contract than it does in a space without one. If a write is refused for a missing subject, that is why.
+
+Subjects are a recall tilt, not a wall. They rank; they do not partition, filter, or protect. Two consequences worth holding: a subject cannot keep a fact away from anyone, and every fact from one write carries that write's full subject list — so a broad passage over-labels every atom in it. That is the cost of stacking names on a wide write, and the reason the one-concern-per-write limit is a limit.
 
 ## Tags
 
@@ -70,6 +161,12 @@ One line: **kind**, optionally **what you were in the middle of**. Not the story
 
 Form: `kind` or `kind: short occasion`. Empty is fine, except `research` (source required) and goals (`goal-short` or `goal-long`).
 
+**`research` is one token doing two jobs, and the two are required to appear together.** It is a `context` kind *and* a subject, and the subject's own definition mandates the pairing: a fact of subject `research` must cite its source as `context: "research: <cite>"`. So a correct research write carries the token in both fields at once. That is by design, not by accident, and it is why you cannot resolve the ambiguity by dropping one of them.
+
+`goals` does **not** collide. The subject is `goals`; the context kinds are `goal-short` and `goal-long`. Different tokens, no overlap — it only looks like a collision in a table that lists both vocabularies.
+
+**What makes `research` worth this paragraph is that the two fields are enforced differently.** `subjects` is a validated closed enum: an unknown name fails the read, and an unknown name mixed with a valid one lands `ok` with the unknown one silently stripped. `context` is free text — nothing validates it, ever. So the same token is a hard-enforced axis in one field and unchecked prose in the other, and swapping them raises no error in either direction. Read the field name before the token.
+
 ```text
 goal-short: Q4 checkout
 finding: while test-user-journey
@@ -80,7 +177,7 @@ research: docs/auth.md
 
 ## Examples
 
-`bank` is this space's `memory_bank`. Stories use `checkout`.
+`bank` is this space's `memory_bank`. Stories use `checkout`. The subject names below are the handbook's; check them against the enum on the tool before copying a call verbatim, since the running engine may be serving an older list.
 
 `retain` takes a **passage**, not one sentence. The engine splits it into atoms. Every atom inherits this write's subjects, tags, and context — so the whole passage must belong on those axes. Do not paste a transcript. Do not mix a mission, a bug, and a goal in one write.
 
@@ -212,8 +309,8 @@ recall({
 ```json
 retire({
   "bank": "checkout",
-  "id": "fct_01EXAMPLE",
-  "reason": "Horizon passed. June flags goal is no longer current."
+  "id": "<id from the recall row>",
+  "reason": "expired: June flags horizon passed"
 })
 ```
 
@@ -248,7 +345,7 @@ retain({
 })
 ```
 
-Invented subject `checkout`; end-user as `persona:shopper` (that is ontology); research with no cite.
+Invented subject `checkout` (that is the bank, not a subject); end-user as a tag where it is an `ontology` fact; two unrelated facts in one write. The `research` subject is not the miss here — a subject carries no cite obligation. The miss is that nothing in this write is a sourced finding, so `research` is simply the wrong axis.
 
 ```json
 retain({
