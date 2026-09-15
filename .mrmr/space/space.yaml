@@ -1,6 +1,8 @@
 apiVersion: murrmure.space/v1
 slug: doctrine
 memory_bank: doctrine
+memory_readers:
+  - spc_01M1XGZ08D25FRWATHE3FR6HPB
 name: Doctrine
 description: >-
   Shared Murrmure contract repo: coding principles, engineering practice, agent
