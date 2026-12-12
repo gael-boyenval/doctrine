@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { explainRule, formatExplainHuman, formatRulesList } from "./explain.js";
 import { CompositeNotImplementedError, ParserNotImplementedError, runCheck, runGate, } from "./gate.js";
 import { mergeConfig } from "./merge-config.js";
@@ -208,7 +208,17 @@ export function main(argv = process.argv.slice(2)) {
         return 1;
     }
 }
-const invoked = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
-if (invoked) {
+function invokedAsCli() {
+    const entry = process.argv[1];
+    if (!entry)
+        return false;
+    try {
+        return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(entry);
+    }
+    catch {
+        return false;
+    }
+}
+if (invokedAsCli()) {
     process.exit(main());
 }
