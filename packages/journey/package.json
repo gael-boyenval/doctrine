@@ -1,0 +1,31 @@
+{
+  "name": "@doctrine/journey",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "license": "PROPRIETARY",
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test:unit": "vitest run"
+  },
+  "exports": {
+    ".": "./src/define-journey-config.ts",
+    "./playwright": "./src/playwright/create-journey-test.ts",
+    "./graph": "./src/generators/graph.ts",
+    "./lint": {
+      "types": "./src/lint-check.d.ts",
+      "import": "./src/lint-journey.mjs",
+      "require": "./src/lint-check.cjs",
+      "default": "./src/lint-journey.mjs"
+    }
+  },
+  "peerDependencies": {
+    "@playwright/test": "^1.45.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.0",
+    "@types/node": "^22",
+    "typescript": "^5.9.2",
+    "vitest": "^4.1.0"
+  }
+}

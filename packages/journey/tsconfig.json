@@ -1,0 +1,11 @@
+{
+  "extends": "@doctrine/typescript-config/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["test-utils/negatives"]
+}
