@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 
-import { resolveJourneyId, scanGenericBans, scanHelperNavigation, scanLinkScope, scanPaysFor } from './lint-journey.mjs'
+import { resolveJourneyId, scanGenericBans, scanHelperNavigation, scanLinkScope, scanPaysFor } from './lint-journey.ts'
 
 const dirs: string[] = []
 

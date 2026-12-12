@@ -220,4 +220,4 @@ The linter rejects:
 - A `branchTo` or `continueTo` slug that is not this persona on this device, or a step that journey does not have
 - A `pays-for` id that is not a journey in the set
 
-Prove this package with `node src/lint-journey.mjs --self-test` from the package root. Each ban has a negative in `test-utils/negatives` that must fail that self-test.
+Prove this package with `node dist/lint-journey.js --self-test` from the package root. Each ban has a negative in `test-utils/negatives` that must fail that self-test.

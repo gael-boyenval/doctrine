@@ -2,7 +2,7 @@
 /**
  * Generic journey bans. The host project supplies `rerun`.
  *
- *   node src/lint-journey.mjs --self-test
+ *   node dist/lint-journey.js --self-test
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -19,7 +19,7 @@ const AUTHORED_JOURNEY_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
  * @param {string} authoredId
  * @returns {string}
  */
-export function resolveJourneyId(actor, device, authoredId) {
+export function resolveJourneyId(actor: string, device: string, authoredId: string): string {
   return `${actor}-${device}-${authoredId}`
 }
 
@@ -30,7 +30,13 @@ const NEGATIVE_DIR = path.join(
   'negatives'
 )
 
-/** @typedef {{ rule: string, what: string, why: string, use: string, rerun: string }} Finding */
+export type Finding = {
+  rule: string
+  what: string
+  why: string
+  use: string
+  rerun: string
+}
 
 /**
  * Titles written in the spec. The linter reads the test, not journey.md.
@@ -106,8 +112,7 @@ function matchingParen(source, openIndex) {
  */
 function callArgs(source, callee) {
   const needle = `${callee}(`
-  /** @type {string[]} */
-  const args = []
+  const args: string[] = []
   let from = 0
   while (from < source.length) {
     const at = source.indexOf(needle, from)
@@ -145,8 +150,7 @@ function adjustDepth(depth, ch) {
  * @returns {string[]}
  */
 function splitArgs(args) {
-  /** @type {string[]} */
-  const parts = []
+  const parts: string[] = []
   let depth = 0
   /** @type {string | null} */
   let quote = null
@@ -279,8 +283,7 @@ function functionBody(name, sources) {
 function importedSources(filePath, source) {
   if (!filePath) return []
   const dir = path.dirname(filePath)
-  /** @type {string[]} */
-  const texts = []
+  const texts: string[] = []
   for (const match of source.matchAll(/from\s+['"](\.[^'"]+)['"]/g)) {
     const base = path.resolve(dir, match[1])
     const candidate = [base, `${base}.ts`, `${base}.tsx`, `${base}.mjs`].find((file) =>
@@ -521,8 +524,8 @@ function lintNarrativeSteps({ rel, source, rerun, findings, sources }) {
   }
 }
 
-export function stepShortIds(source) {
-  const ids = []
+export function stepShortIds(source: string): string[] {
+  const ids: string[] = []
   for (const args of callArgs(source, 'journey.step')) {
     const parts = splitArgs(args)
     const objectId = (parts[0] ?? '').match(/\bid\s*:\s*(['"`])([\s\S]*?)\1/)
@@ -537,8 +540,8 @@ export function stepShortIds(source) {
   return ids
 }
 
-export function linkTargets(source, callee) {
-  const found = []
+export function linkTargets(source: string, callee: string): { journey: string; step: string }[] {
+  const found: { journey: string; step: string }[] = []
   for (const args of callArgs(source, callee)) {
     const parts = splitArgs(args).map((part) => stringLiteral(part))
     if (parts[0] && parts[1]) found.push({ journey: parts[0], step: parts[1] })
@@ -546,7 +549,7 @@ export function linkTargets(source, callee) {
   return found
 }
 
-export function branchTargets(source) {
+export function branchTargets(source: string): { journey: string; step: string }[] {
   return [...linkTargets(source, 'branchTo'), ...linkTargets(source, 'continueTo')]
 }
 
@@ -856,7 +859,10 @@ function lintOneLink(ctx, callee) {
  * @param {string} rerun
  * @returns {Finding[]}
  */
-export function scanLinkScope(specs, rerun) {
+export function scanLinkScope(
+  specs: { rel: string; source: string }[],
+  rerun: string,
+): Finding[] {
   /** @type {Map<string, { actor: string, device: string, steps: Set<string> }>} */
   const byFull = new Map()
   /** @type {Map<string, { actor: string, device: string }[]>} */
@@ -876,8 +882,7 @@ export function scanLinkScope(specs, rerun) {
     bySlug.set(slug, list)
   }
 
-  /** @type {Finding[]} */
-  const findings = []
+  const findings: Finding[] = []
   const use = "branchTo('create-print', 'make-project', '…')"
   for (const spec of specs) {
     const actor = authoredValue(spec.source, 'actor')
@@ -936,7 +941,10 @@ export function scanLinkScope(specs, rerun) {
  * @param {string} rerun
  * @returns {Finding[]}
  */
-export function scanPaysFor(specs, rerun) {
+export function scanPaysFor(
+  specs: { rel: string; source: string }[],
+  rerun: string,
+): Finding[] {
   /** @type {Set<string>} */
   const known = new Set()
   for (const spec of specs) {
@@ -947,8 +955,7 @@ export function scanPaysFor(specs, rerun) {
     known.add(resolveJourneyId(actor, device, slug))
   }
 
-  /** @type {Finding[]} */
-  const findings = []
+  const findings: Finding[] = []
   for (const spec of specs) {
     const paysFor = paysForValue(spec.source)
     if (!paysFor || known.has(paysFor)) continue
@@ -968,7 +975,15 @@ export function scanPaysFor(specs, rerun) {
  * @param {{ rel: string, source: string, rerun: string }} input
  * @returns {Finding[]}
  */
-export function scanHelperNavigation({ rel, source, rerun }) {
+export function scanHelperNavigation({
+  rel,
+  source,
+  rerun,
+}: {
+  rel: string
+  source: string
+  rerun: string
+}): Finding[] {
   if (!/\bpage\.goto\s*\(/.test(source) && !/\bpage\.reload\s*\(/.test(source)) return []
   return [
     {
@@ -1123,9 +1138,26 @@ function lintSpecFilename({ rel, filePath, source, rerun, personas, devices, fin
  * @param {{ id: string, viewport?: { width: number, height: number } }[] | undefined} input.devices
  * @returns {Finding[]}
  */
-export function scanGenericBans({ rel, source, rerun, fixtureImport, filePath, appRoot, personas, devices }) {
-  /** @type {Finding[]} */
-  const findings = []
+export function scanGenericBans({
+  rel,
+  source,
+  rerun,
+  fixtureImport,
+  filePath,
+  appRoot,
+  personas,
+  devices,
+}: {
+  rel: string
+  source: string
+  rerun: string
+  fixtureImport: string
+  filePath?: string
+  appRoot?: string
+  personas?: { id: string; file: string }[]
+  devices?: { id: string; viewport?: { width: number; height: number } }[]
+}): Finding[] {
+  const findings: Finding[] = []
   const ctx = { rel, source, rerun, fixtureImport, findings }
   lintSpecFilename({ rel, filePath, source, rerun, personas, devices, findings })
   lintPatternBans(ctx)
@@ -1170,9 +1202,16 @@ export function scanGenericBans({ rel, source, rerun, fixtureImport, filePath, a
  * @param {{ rel: string, source: string, rerun: string }} input
  * @returns {Finding[]}
  */
-export function scanJourneyStandards({ rel, source, rerun }) {
-  /** @type {Finding[]} */
-  const findings = []
+export function scanJourneyStandards({
+  rel,
+  source,
+  rerun,
+}: {
+  rel: string
+  source: string
+  rerun: string
+}): Finding[] {
+  const findings: Finding[] = []
   if (/from\s+['"]@\//.test(source) || /from\s+['"]\.\.\/\.\.\/src\//.test(source)) {
     findings.push({
       rule: 'TJ-3.3 / production-import',
@@ -1228,7 +1267,19 @@ export function scanJourneyStandards({ rel, source, rerun }) {
  * Called from the journey fixture before the test body runs.
  * @param {{ filePath: string, appRoot: string, fixtureImport: string, personas?: { id: string, file: string }[], devices?: { id: string, viewport?: { width: number, height: number } }[] }} input
  */
-export function assertJourneySpec({ filePath, appRoot, fixtureImport, personas, devices }) {
+export function assertJourneySpec({
+  filePath,
+  appRoot,
+  fixtureImport,
+  personas,
+  devices,
+}: {
+  filePath: string
+  appRoot: string
+  fixtureImport: string
+  personas?: { id: string; file: string }[]
+  devices?: { id: string; viewport?: { width: number; height: number } }[]
+}): void {
   const source = readFileSync(filePath, 'utf8')
   const rel = path.basename(filePath)
   const rerun = 'playwright test'
@@ -1250,7 +1301,7 @@ function readExpectRule(source) {
 }
 
 /** @returns {number} */
-export function runGenericSelfTest() {
+export function runGenericSelfTest(): number {
   if (!existsSync(NEGATIVE_DIR)) {
     console.error('Missing test-utils/negatives/ for --self-test')
     return 1
@@ -1303,7 +1354,7 @@ const isMain =
 
 if (isMain) {
   if (!process.argv.includes('--self-test')) {
-    console.error('Usage: node src/lint-journey.mjs --self-test')
+    console.error('Usage: node dist/lint-journey.js --self-test')
     process.exit(1)
   }
   process.exit(runGenericSelfTest())

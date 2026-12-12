@@ -14,7 +14,7 @@
  * `checkpoint` and beat shot as a no-op. The assertions still run.
  */
 
-import { assertJourneySpec } from '@doctrine/journey/lint'
+import { assertJourneySpec } from '../lint-journey.ts'
 import {
   test as base,
   expect,

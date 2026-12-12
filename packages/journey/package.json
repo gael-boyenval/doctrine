@@ -2,21 +2,34 @@
   "name": "@doctrine/journey",
   "version": "0.0.0",
   "type": "module",
-  "private": true,
   "license": "PROPRIETARY",
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
     "check-types": "tsc --noEmit",
     "test:unit": "vitest run"
   },
+  "files": [
+    "dist",
+    "src",
+    "skills",
+    "test-utils"
+  ],
   "exports": {
-    ".": "./src/define-journey-config.ts",
-    "./playwright": "./src/playwright/create-journey-test.ts",
-    "./graph": "./src/generators/graph.ts",
+    ".": {
+      "types": "./dist/define-journey-config.d.ts",
+      "import": "./dist/define-journey-config.js"
+    },
+    "./playwright": {
+      "types": "./dist/playwright/create-journey-test.d.ts",
+      "import": "./dist/playwright/create-journey-test.js"
+    },
+    "./graph": {
+      "types": "./dist/generators/graph.d.ts",
+      "import": "./dist/generators/graph.js"
+    },
     "./lint": {
-      "types": "./src/lint-check.d.ts",
-      "import": "./src/lint-journey.mjs",
-      "require": "./src/lint-check.cjs",
-      "default": "./src/lint-journey.mjs"
+      "types": "./dist/lint-journey.d.ts",
+      "import": "./dist/lint-journey.js"
     }
   },
   "peerDependencies": {
