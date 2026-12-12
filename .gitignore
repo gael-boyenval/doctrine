@@ -1,6 +1,10 @@
 .DS_Store
 node_modules/
+
+# Local build output. Package builds are tracked so a GitHub install can import them.
 dist/
+!packages/*/dist/
+!packages/*/dist/**
 
 # Murrmure — ephemeral apply/run artifacts + local hub credential
 .mrmr.temp/
