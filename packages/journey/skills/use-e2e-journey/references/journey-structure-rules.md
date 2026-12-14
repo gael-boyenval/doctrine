@@ -2,13 +2,15 @@
 
 Use these criteria when designing a journey, translating it into a spec, or reading its capture. The [semantic rules](semantic-rules.md) define what the fields mean. The criteria below concern how their contents fit together over the visit.
 
+Prose examples are the fictional print from the semantic rules: Maya wants a print of her dog for an 11 × 13 cm frame, with a white border, and she worries the border might crop his ears. Those details belong to the example. Use the workshop's own material for the actual design.
+
 ## From the opening need to the outcome
 
 `structure / goal-to-outcome`
 
 Read the opening need and the ending together. Which action, decision or visible trace along the way lets the person say they have made the promised progress? Follow the specific work they came to do. An interruption can belong in the journey. If it displaces that work, establish what the person returns to or what prompts them to change their goal.
 
-For example, “I want to start a writing session” can end when the writer sees the timer running for the chosen chapter. “I want to know where to resume tomorrow” needs a different ending, such as reopening the chapter and finding the line they marked. If both endings fit the workshop notes, ask which one would satisfy the person before drafting the outcome.
+For example, “I want a print that fits the frame I bought” can end when Maya sees the saved print with both ears inside the white border. “I want to know whether this crop will still fit after I order” needs a different ending, such as reopening the saved print and finding the same crop. If both endings fit the workshop notes, ask which one would satisfy the person before drafting the outcome.
 
 ## Representative starting state
 
@@ -16,9 +18,9 @@ For example, “I want to start a writing session” can end when the writer see
 
 Give the person the amount and variety of work they would encounter on this occasion. Include the items they pass over, prior work that still matters, and enough content inside an item to explain what they do with it. For a first-use journey, an empty account can itself be the circumstance that shapes the visit.
 
-For example, imagine a writer planning Thursday. “Send the revised chapter by Friday” competes with “Prepare Monday's talk”. “Outline the ending” is left over from Wednesday with a note: “The station scene still ends twice. Choose which goodbye to keep before sending the draft.” A rehearsal occupies the afternoon. The weekday habit “Read yesterday's pages” is already done. In this setting, the writer can choose the editing work, see why it fits this morning, and decide what to defer. Use the workshop's own examples for the actual design.
+For example, Maya opens a project that already holds the dog portrait, an older crop that cut an ear off, and another photograph she does not want for this frame. The portrait is large enough that the ear problem is visible. She can choose the portrait, see why the older crop failed, and leave the other photograph alone.
 
-**Review.** What does this person choose among? What in the content, history or timing changes their choice? If the journey claims to cover prioritization but its setup leaves only one possible task, restore the competing work. Judge the amount of data against the person's situation and the decision the screen must support.
+**Review.** What does this person choose among? What in the content, history or timing changes their choice? The setup has to contain the alternatives, history, and content the decision depends on. One eligible item cannot show a choice among several. Judge the amount of data against the person's situation and the decision the screen must support.
 
 ## Step boundary
 
@@ -28,22 +30,22 @@ Give a step an intermediate goal the person can recognize as accomplished. Finis
 
 | Scope | In the person's words | Result they can recognize |
 |---|---|---|
-| Journey | I plan my day. | I can come back to my chosen tasks and the time I set aside for them. |
-| Step | I choose what to do today. | Today's list contains the tasks I chose. Now I can decide when to do them. |
-| Sub-step | I gather tasks from my active projects. | My selection is ready to confirm. |
+| Journey | I prepare and save a print of my dog for the frame I bought. | I can reopen the project and find that print, with its white border and the crop I chose. |
+| Step | I fit the photograph into my frame. | I have a layout that keeps the whole face inside the white border. Now I can save it. |
+| Sub-step | I check the tips of his ears against the top border. | I know whether I need to move the photo down. |
 
 Two signs help locate a misplaced boundary:
 
-- **Too fine.** “I open the panel”, “I tick the task” and “I close the panel” only reveal their purpose when read together. Keep those gestures in order within the selection.
-- **Too broad.** Halfway through, the person can say “I've chosen my tasks. Now where can I find time for them?” Choosing the tasks has produced a usable list. Scheduling them deserves its own step.
+- **Too fine.** “I open the size menu”, “I drag the photo” and “I close the menu” only reveal their purpose when read together. Keep those gestures in order within the moment.
+- **Too broad.** Halfway through, the person can say “Both ears are inside the white border. Now I should save this.” Fitting the photograph has produced a layout she can recognize. Saving it deserves its own step.
 
 ## Sub-step density
 
 `structure / density`
 
-A sub-step is a distinct moment that helps explain how the person reaches the step's goal. Keep the gestures, observations and effects in experience order. Several gestures may produce one result. One gesture may have several visible consequences. If a doubt sends the person back to check their first pick, keep the doubt, the return and what they see in the same moment while they are still gathering their selection. Start a new sub-step when the person takes up a distinct task or question within the same goal.
+A sub-step is a distinct moment that helps explain how the person reaches the step's goal. Keep the gestures, observations and effects in experience order. Several gestures may produce one result. One gesture may have several visible consequences. If a doubt sends the person back to check something they already established, keep the doubt, the return and what they see in the same moment, while they are still on that question. Start a new sub-step when the person takes up a distinct question or piece of work within the same goal.
 
-In the contact-sheet example, ticking a photograph, switching albums and checking the selection tray all serve the same immediate task: gathering two photographs for one sheet. Opening print preview answers a new question about how many pages to print. That change of question gives the next sub-step a clear beginning.
+In the print example, dragging the photo, widening the border and checking the ear all serve the same immediate question: whether both ears stay inside the white. Reading the size after that drag answers a new question about whether the print still fits the frame. That change of question gives the next sub-step a clear beginning.
 
 ## Continuity
 
@@ -55,7 +57,7 @@ Read the exit of one moment next to the entry of the next. Can the person reach 
 
 `structure / repetition`
 
-Establish the scene on arrival. Revisit a detail when it changes, answers a live question or helps the person choose. Seeing the Monday thumbnail again after opening Tuesday matters to a photographer who wonders whether the first pick was lost. Keep the doubt in the person's voice and the visible detail that answers it. Repeating the entire Monday album inventory at that point would hide the cue.
+Establish the scene on arrival. Revisit a detail when it changes, answers a live question or helps the person choose. Seeing the ear again after widening the border matters to Maya, who wonders whether the first crop was lost. Keep the doubt in her voice and the visible detail that answers it. Repeating the whole project inventory at that point would hide the cue.
 
 ## Branches and continuations
 

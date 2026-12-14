@@ -4,7 +4,7 @@ Use this interview on its own or as the first workshop in journey design. Open b
 
 ## Prepare the question the team needs answered
 
-Before interviewing, establish which product decision this work should inform. Read the relevant brief, persona, previous research and the screen, capture or spec involved. In the notes, identify what the product evidence establishes, what the owner has reported and which assumption could change the decision. For example, a frequent return to a list could mean the person lost their place, or that their priorities changed. Those explanations would call for different product responses.
+Before interviewing, establish which product decision this work should inform. Read the relevant brief, persona, previous research and the screen, capture or spec involved. In the notes, identify what the product evidence establishes, what the owner has reported and which assumption could change the decision. For example, a repeated return to the same screen could mean the person lost their place, or that they came back to check a result. Those explanations would call for different product responses.
 
 Tell the owner which uncertainty you are exploring and why it matters. Use a short invitation tied to their account. Keep the candidate explanations to yourself while they describe what happened.
 
@@ -14,15 +14,15 @@ Let the owner choose an occasion they remember. Start wherever the memory is cle
 
 Build a short timeline as they talk. At a consequential moment, follow the evidence: what was in front of them, what they expected, what they did next, what else they consulted and what that cost them. Invite them to show a relevant item if it would settle a question of sequence. Preserve the person's own explanation of a hesitation or workaround. Record a proposed feature when it comes up, then return to the episode.
 
-Turn broad categories into examples while the occasion is fresh. If the owner mentions goals and habits, invite them to pick a day they remember: “Which goals were competing for your time that morning?” Follow one habit through that day: “What makes it due? What would you expect to see if you'd already done it?” Use their answers to sketch a [representative starting state](../references/journey-structure-rules.md#representative-starting-state) in the shared notes. If an example is difficult to recall, offer a plausible fictional set for correction. Record which details came from the owner and which are still proposals.
+Turn broad categories into one remembered occasion while it is fresh. If the owner names a kind of work, invite them to pick one time and one item: “What was already there? What did you pass over? What would you expect to see if you had already finished?” Use their answers to sketch a [representative starting state](../references/journey-structure-rules.md#representative-starting-state) in the shared notes. If an example is difficult to recall, offer a plausible fictional set for correction. The print example in the [semantic rules](../references/semantic-rules.md) is one such set: a project that already holds the portrait, an older crop that failed, and another photograph left alone. Record which details came from the owner and which are still proposals.
 
-Look for a comparison that could change your interpretation. If someone repeatedly reopens a list, ask them to recall a similar occasion when returning to the list was useful. What changed between those occasions? A purposeful reprioritization and a frustrating loss of place can look identical in a click trace. Let the account establish which occurred. Inspect the product again if a newly named control or transition matters.
+Look for a comparison that could change your interpretation. If someone repeats a gesture, ask them to recall a similar occasion when that same gesture was useful. What changed between those occasions? Checking a result and losing one's place can look identical in a click trace. Let the account establish which occurred. Inspect the product again if a newly named control or transition matters.
 
 ## Synthesize and choose what is worth designing
 
 Show the short sequence back to the owner. Locate the moment where what they expected diverged from what happened. Distinguish what they experienced from your explanation of its cause. If several difficulties emerged, recommend one to explore first. Explain its consequence, what supports your reading and what evidence would make another moment a better choice. Preserve the other candidates in the notes.
 
-Frame the opportunity in terms that admit different designs. Specify what a person could do or recognize if the situation improved. For example, someone returning from an interruption might be able to resume the task they intended, with the information they need already in view. Whether to restore a screen, show a cue or do something else belongs in design. If two explanations remain plausible, hand forward the uncertainty and how the team could investigate it.
+Frame the opportunity in terms that admit different designs. Specify what a person could do or recognize if the situation improved. For example, someone coming back after an interruption might be able to continue what they intended, with the information they need already in view. Whether to restore a screen, show a cue or do something else belongs in design. If two explanations remain plausible, hand forward the uncertainty and how the team could investigate it.
 
 ## Close with a framing the owner can correct
 

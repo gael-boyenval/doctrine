@@ -16,25 +16,25 @@ Start the notes during discovery. Link the screen sketches from the notes during
 
 ### Keep a chronological workshop log
 
-1. **Append before editing the journey.** At every phase, including review, capture each new detail that could change how someone understands the experience. Give each entry a stable ID, source and wording. During discovery, a topic such as “choosing where to resume” is enough to find it again. Once steps exist, link relevant entries to them. Record details about other moments whenever they arise.
-2. **Preserve the person's reasoning.** Quote the passage in its original language when it explains a fear, expectation, goal or choice. Keep the whole paragraph when the connection depends on several sentences. Retain qualifications that change the meaning. Attribute remarks to their speaker and context. If the owner is puzzled by your question, explain what you were trying to learn and rephrase it in terms of the experience. Log only a substantive correction that follows. For example, “Which story?” calls for a clearer question. “I don't know if yesterday's task still counts toward today” is a doubt about the product worth carrying into the journey.
+1. **Append before editing the journey.** At every phase, including review, capture each new detail that could change how someone understands the experience. Give each entry a stable ID, source and wording. During discovery, a topic such as “whether the wider border crops the ear” is enough to find it again. Once steps exist, link relevant entries to them. Record details about other moments whenever they arise.
+2. **Preserve the person's reasoning.** Quote the passage in its original language when it explains a fear, expectation, goal or choice. Keep the whole paragraph when the connection depends on several sentences. Retain qualifications that change the meaning. Attribute remarks to their speaker and context. If the owner is puzzled by your question, explain what you were trying to learn and rephrase it in terms of the experience. Log only a substantive correction that follows. For example, “Which story?” calls for a clearer question. “I don't know if the tips of his ears are still in the picture” is a doubt about the product worth carrying into the journey.
 3. **Record changes of mind as new entries.** When two statements appear incompatible, append the apparent conflict with both IDs and the precise point of disagreement. Context may resolve it: selecting an item and confirming it can be different moments. If the owner explicitly reverses a decision, append the replacement, the earlier ID, its scope and any reason they gave. Leave earlier entries readable. An unanswered contradiction stays open; a suggestion becomes a decision when the owner accepts it.
 4. **Reconcile before the next question.** Read relevant entries, later corrections and “place later” items. Update every affected passage in the journey with the current understanding. A superseded detail remains traceable in the log. If a previously unplaced detail finds a home, append a short pointer to its destination.
 
-Illustrative log for a photo selection workshop:
+Illustrative log for the fictional print. These details belong to the example.
 
 ```text
-N07 · owner decision · “Save each photo when I tick it.” · 2.A, when the sheet changes
-N08 · owner's account of the photographer · “Hang on, did I just lose Monday's one?” · 2.A, switching albums
-N09 · owner proposal · “Maybe they should stay in the tray until I press Add.” · conflicts with N07 on save timing; open
-N10 · owner decision · “Yes, wait for Add. I want to change my mind while I’m picking.” · accepts N09; supersedes N07 on saving; update 2.A and the outcome
+N07 · owner decision · “Save as soon as the border looks right.” · 2.A, when the border changes
+N08 · owner's account of Maya · “Hang on, did that wider edge just crop the ear?” · 2.A, widening the border
+N09 · owner proposal · “Maybe nothing is kept until she presses Save.” · conflicts with N07 on save timing; open
+N10 · owner decision · “Yes, wait for Save. She needs to see both ears before she keeps it.” · accepts N09; supersedes N07 on saving; update 2.A and the outcome
 ```
 
 ### Keep the person's voice through a rewrite
 
 Before restructuring a step, read its previous wording alongside the relevant log entries. Carry forward the person's own question, motivation, hesitation, relief or reason for acting wherever they expressed it. Preserve their words when moving a passage to its new home. After editing, compare the two versions: can a reader still tell why this person took this particular action at this moment? A missing human detail is a review finding even when every gesture still appears in the right order.
 
-For N08, “Hang on, did I just lose Monday's one?” belongs at the switch to Tuesday. “Selection persists across albums” describes behavior, but would lose the photographer's moment of doubt if used as a replacement. The E2E test can verify the cue that answers the question: the Monday thumbnail is still visible in the tray. Attribute any interpretation to the speaker who supplied it; the assertion establishes what the interface showed.
+For N08, “Hang on, did that wider edge just crop the ear?” belongs at the change to the wider border. “The crop survives a border change” describes behavior, but would lose Maya's moment of doubt if used as a replacement. The E2E test can verify the cue that answers the question: the tip of the left ear is still visible inside the white. Attribute any interpretation to the speaker who supplied it; the assertion establishes what the interface showed.
 
 ### What gets refined
 
@@ -120,7 +120,7 @@ The lead agent saves the complete draft and identifies the starting scene, numbe
 
 | Subagent | Procedure | What a finding looks like |
 |---|---|---|
-| Fidelity to the owner | Trace product-relevant notes into the draft and superseded decisions to their replacements. Compare earlier passages with the rewrite for lost reasoning, especially when a paragraph became a label. Flag workshop misunderstandings attributed to the person using the product, invented feelings and open questions presented as settled. Cite the note IDs and passage. | The draft still checks the selection count, but the photographer's question about losing Monday's photo and the cue that answers it have disappeared. |
+| Fidelity to the owner | Trace product-relevant notes into the draft and superseded decisions to their replacements. Compare earlier passages with the rewrite for lost reasoning, especially when a paragraph became a label. Flag workshop misunderstandings attributed to the person using the product, invented feelings and open questions presented as settled. Cite the note IDs and passage. | The draft still checks the size label, but Maya's question about the cropped ear and the cue that answers it have disappeared. |
 | Field meanings | At journey, step and sub-step scope, check each field against its purpose. `userStory` names what the person does, `goal` the result sought, and `mentalModel` the person's expressed expectations, motivations or questions. Check visible facts, gestures and consequences in their workshop fields. | A button click appears only as a belief in the mental model. Name where the gesture belongs. |
 | Entries and transitions | Replay the chosen path in order. At each entry check where the person is, what is accessible, what they do, and what state they reach. Compare that state with the next entry's starting point. | A gesture uses a button on a different screen and the return to that screen is missing. |
 | Whole use case and data | Starting with the original named items, track quantities, times, ownership and status through each change. Reconcile the outcome with the goal and the visible evidence on the later visit. | Two items were added to an initial three. The outcome shows four with no recorded removal. |
@@ -185,35 +185,33 @@ sees: <visible proof for the same named item or result>
 hands off to: <next journey, if supplied>
 ```
 
-Inside that sequence, use `action` for a gesture, `sees` for something the person notices at that moment, and `effect` for a consequence they can establish from what happened. Each label can recur, including on consecutive lines. Attach a supplied `could have` at its fork. Keep the entries together while they serve the same immediate intention. The next sub-step begins when the person turns to a different question or task.
+Inside that sequence, use `action` for a gesture, `sees` for something the person notices at that moment, and `effect` for a consequence they can establish from what happened. Each label can recur, including on consecutive lines. Attach a supplied `could have` at its fork. Keep the entries together while they serve the same immediate intention. The next sub-step begins when the person turns to a different question or piece of work.
 
-### Worked example — Putting together a contact sheet
+### Worked example — Fitting the print
 
-The photographer is preparing a contact sheet called *Harbor* to take to the printer. It already contains *Breakwater*. Two more photographs belong on it, one from each day of the shoot. Both albums are available in the photo picker. These consecutive sub-steps come from the same visit.
+Maya is preparing a print of her dog for an 11 × 13 cm frame. She wants a white border and worries it might crop his ears. The project already holds that portrait. These details belong to the fictional print in the [semantic rules](../references/semantic-rules.md). These consecutive sub-steps come from the same visit. Saving the layout is a later step.
 
 ```markdown
-#### 2.A · I gather the other two photographs for Harbor
-goal: All three photographs are together on the sheet I will take to the printer.
-mentalModel: I remember which day I took each shot. Can I keep my first pick while I look through the other album?
+#### 2.A · I check the tips of his ears against the top border
+goal: I want to know whether I need to move the photo down before I keep this crop.
+mentalModel: I know the size of my frame. That top edge looks awfully close. Is the tip of his left ear still in there?
 
-- sees: Harbor shows one thumbnail, Breakwater. The photo picker beside it is open to Monday. Low tide is in the first row.
-- action: I tick Low tide.
-- action: I open the Tuesday album.
+- sees: The preview reads 11 × 13 cm. A thin white border is on. The top edge sits just above his ears.
+- action: I look at the left ear against the top border.
+- action: I choose the wider gallery border.
 
-  *Hang on, did I just lose Monday's one?*
+  *Hang on, did that wider edge just crop the ear?*
 
-- sees: The grid now shows Tuesday's photographs. I can still see the Low tide thumbnail in the selection tray above the new grid. I can carry on here.
-- action: I tick Ferry wake.
-- effect: The tray now shows Low tide and Ferry wake together. The button below them reads “Add 2 to Harbor”.
-> could have: I could remove Low tide from the tray here. I keep it because it shows the harbor before the ferry arrived.
-- action: I press “Add 2 to Harbor”.
-- effect: The picker closes. On Harbor, I can read all three captions: Breakwater, Low tide, Ferry wake.
-- effect: The sheet header changes from “1 photo” to “3 photos”. The two picks have joined the photograph that was already there.
+- sees: The white edge is wider. I can still see the tip of his left ear inside it. I can carry on here.
+- action: I drag the photo down a little inside the frame.
+- effect: There's a strip of white above both ears now.
+- sees: Save is still there. The preview has not been kept.
+> could have: I could try a borderless print here, but I want that white edge for my desk frame.
 
-#### 2.B · I check whether the three photographs fit on one printed page
-goal: I know how many pages to ask the printer for.
-mentalModel: All three photographs are on the sheet. I still need to know whether the last one spills onto a second page.
+#### 2.B · I check the frame size still matches
+goal: I know the drag did not change the 11 × 13 cm size.
+mentalModel: Both ears are inside the white. I still need to know the print still fits the frame I bought.
 
-- action: I open Print preview.
-- effect: The page counter reads “1 of 1”, and I can see Ferry wake at the bottom of that page. One page is enough.
+- action: I look at the size under the preview.
+- effect: It still reads 11 × 13 cm, and the strip of white is still above both ears. The frame I bought still fits.
 ```
