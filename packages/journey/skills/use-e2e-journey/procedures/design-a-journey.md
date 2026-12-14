@@ -1,20 +1,23 @@
-Use this when the owner wants to create a user journey, or change one enough that the experience itself moves. Use the journey file as the working draft and the chat for focused review. For a new journey, agree where to keep the draft. For a change, read the existing `journey.md` first, skip its captures, and ask what should be different. Keep the wording of chapters the change leaves alone.
+Use this to design or substantially change a user journey with its owner. Run three workshops in sequence: understand the need in the existing product, explore a concrete design together, then write and review the journey. They can span several conversations or flow into one another. On resuming, pick up the question the previous workshop left open. For a revision, read the existing design and focus discovery on the experience that is changing.
 
-### Two files, one evolving design
+When opening or resuming a workshop, tell the owner what you are trying to learn or decide together and what their reply will be used for. At a transition, say what you understood and what you will now bring them. Scope agreement to the passage or decision just discussed. Agreement with the problem framing is enough to start exploring designs.
 
-Follow the owner's paths or the consuming project's convention. Otherwise start with the following siblings. Reuse an existing design for the same journey; check for a name collision before creating either file. Keep both outside the generated capture directory.
+### Workshop files
+
+Follow the owner's paths or the consuming project's convention. Otherwise start with the following siblings. Reuse an existing design for the same journey; check for a name collision before creating a file. Keep workshop files outside the generated capture directory.
 
 | File | What the lead agent writes |
 |---|---|
 | `.plans/<slug>-journey.notes.md` | Workshop evidence, in the order it arrives. Preserve named items, actual gestures, alternatives, constraints, uncertainty and corrections. Quote exact wording when paraphrasing could change meaning. |
+| `.plans/<slug>-journey.screens.md` | Working ASCII sketches and proposed interactions during screen design. |
 | `.plans/<slug>-journey.md` | The current design in visit order. Refine the same file across passes. Its final accepted version is the deliverable. |
 
-Link both files once. For an existing design, keep the original version available for comparison.
+Start the notes during discovery. Link the screen sketches from the notes during screen design. Create the complete journey draft in the third workshop and link its source notes and sketches. For an existing design, keep the original version available for comparison.
 
 ### Keep a chronological workshop log
 
-1. **Append before editing the journey.** At every phase, including review, capture each new detail that could change how someone understands the experience. Split a reply across entries when its points concern different moments. Give each entry a stable ID, its source, its wording, and the step or field it informs. Use “place later” when the destination is unclear. Context about another step is worth recording as soon as the owner gives it.
-2. **Preserve the voice.** Keep telling phrases verbatim in their original language, including small qualifications such as “I think”, “again” or “just in case”. These can explain why a person pauses or checks something twice. Distinguish the owner's own comment, words they attribute to the person in the journey, and an agent suggestion. Put quotation marks only around words actually supplied.
+1. **Append before editing the journey.** At every phase, including review, capture each new detail that could change how someone understands the experience. Give each entry a stable ID, source and wording. During discovery, a topic such as “choosing where to resume” is enough to find it again. Once steps exist, link relevant entries to them. Record details about other moments whenever they arise.
+2. **Preserve the person's reasoning.** Quote the passage in its original language when it explains a fear, expectation, goal or choice. Keep the whole paragraph when the connection depends on several sentences. Retain qualifications that change the meaning. Attribute remarks to their speaker and context. If the owner is puzzled by your question, explain what you were trying to learn and rephrase it in terms of the experience. Log only a substantive correction that follows. For example, “Which story?” calls for a clearer question. “I don't know if yesterday's task still counts toward today” is a doubt about the product worth carrying into the journey.
 3. **Record changes of mind as new entries.** When two statements appear incompatible, append the apparent conflict with both IDs and the precise point of disagreement. Context may resolve it: selecting an item and confirming it can be different moments. If the owner explicitly reverses a decision, append the replacement, the earlier ID, its scope and any reason they gave. Leave earlier entries readable. An unanswered contradiction stays open; a suggestion becomes a decision when the owner accepts it.
 4. **Reconcile before the next question.** Read relevant entries, later corrections and “place later” items. Update every affected passage in the journey with the current understanding. A superseded detail remains traceable in the log. If a previously unplaced detail finds a home, append a short pointer to its destination.
 
@@ -37,27 +40,39 @@ For N08, “Hang on, did I just lose Monday's one?” belongs at the switch to T
 
 Use the [structure rules](../references/journey-structure-rules.md) when choosing step boundaries, refining the density of a sub-step and checking transitions. For an independent review of an existing document, see the design scope in [review journeys](review-journeys.md).
 
-The **journey** describes the whole visit. A **step** is a numbered part of that visit with a user intention. A **sub-step** is a particular moment inside a step. Within the sub-step, write what the person notices, does, and learns in experience order. The **outcome** records what a later visit proves. Refer to the exact template location in conversation, for example “step 2”, “sub-step 2.B”, or “2.B · goal”. Phase numbers below refer to running the workshop.
+The **journey** describes the whole visit. A **step** is a numbered part of that visit with a user intention. A **sub-step** is a particular moment inside a step. Within the sub-step, write what the person notices, does, and learns in experience order. The **outcome** records what a later visit proves. Refer to the exact template location in conversation, for example “step 2”, “sub-step 2.B”, or “2.B · goal”. Use these labels with the owner once you begin structuring the draft in the third workshop.
 
-## 1. Capture the starting idea
+## Workshop 1 — Understand the need in context
 
-Open with one invitation: “What would you like someone to be able to do?” Start from any goal, problem, or scene already offered. Let the owner speak in any order and record the details they volunteer. Reflect their starting idea in one or two sentences. A single scene is enough for the next pass.
+Run [Frame the problem](frame-the-problem.md). If an earlier session already produced a framing the owner recognizes, resume from its notes. Carry the specific moment worth designing and the unresolved questions into the next workshop.
 
-### At the start of every pass
+## Workshop 2 — Design the screens
+
+Use [Design the screens together](design-the-screens.md) to sketch and revise the flow with the owner. Reuse an existing screen draft when resuming.
+
+## Workshop 3 — Build the full journey and review it
+
+Use the agreed scene to anchor the outline. Work outward to what brought the person there and what they do afterward. Refine the journey at the three levels below. At any level, when a gap concerns current behavior, inspect the product. When it concerns a design choice, bring a reasoned proposal. Ask the owner about the judgment or experience only they can supply.
+
+Read the framing and screen-design decisions together. Use the person's intention to set step boundaries. Name each gesture using the agreed screen label and meaningful target, and carry the selected item into the next state. Embed the relevant ASCII sketch at the moment where it helps the reader follow the choice. Once incorporated, the journey holds the current design for that screen; link the earlier workshop sketch to its location.
+
+If replay exposes a better interaction, redraw or replace that screen in the journey with the owner. Append the reason to the notes and update affected action labels, effects and downstream states. Replay from the last unchanged state through the first place the revised choice matters.
+
+### At the start of each drafting pass
 
 Pick the passage the owner wants to work on. Read it alongside its parent, the relevant notes, later corrections and details set aside for future use. Apply what the notes already settle. Show the resulting passage and invite a reaction. Ask one focused question only if its answer would change the design. If the owner answers a different question, record what they actually said, update the places it affects, and keep the original question open if it still matters. The examples below are prompts to choose from when useful.
 
-## 2. Level 1 — Define the whole journey
+### Level 1 — Define the whole journey
 
 **Write in the file:** the journey header, a short numbered outline of steps, and the intended outcome.
 
-1. Establish who is here, on which device, where they start, what is already present and what brings them here today. Use the notes for named items, times, quantities and status. Mark any proposed starting data as provisional until confirmed.
+1. Establish who is here, on which device, where they start and what brings them here today. Write the [representative starting state](../references/journey-structure-rules.md#representative-starting-state) from the notes and sketches. Include the names, contents, relationships and statuses an author would need to recreate the scene. Distinguish what already exists from what the person creates during the visit. Mark proposed details as provisional until confirmed.
 2. Draft the journey's `userStory`, `goal` and any expressed `mentalModel`. Sketch the observable result that would satisfy the goal, including what a later visit would show. A useful opening when the result is unclear is “What would tell you this visit was worth making?”
 3. Give each known major intention one numbered heading, in visit order. Show the short outline. Save a volunteered gesture in the notes even when its destination is still unclear.
 
 **Ready to zoom in:** someone can tell the story in a few sentences, from the starting situation to the intended result, and point to a step worth exploring. The outline can change as that step takes shape.
 
-## 3. Level 2 — Define one step and its sub-steps
+### Level 2 — Define one step and its sub-steps
 
 **Write in the file:** the selected numbered step's narrative fields and visible entry state, followed by short sub-step titles such as 2.A and 2.B.
 
@@ -67,13 +82,13 @@ Pick the passage the owner wants to work on. Read it alongside its parent, the r
 
 **Ready to zoom in:** the step has a recognizable entry, intention and exit, and the owner can recognize the proposed moments. Select one sub-step for the next pass. Gestures can still be open.
 
-## 4. Level 3 — Replay one sub-step in experience order
+### Level 3 — Replay one sub-step in experience order
 
 **Write in the file:** the sub-step's `userStory`, `goal` and expressed `mentalModel`, followed by the concrete sequence inside it.
 
 1. Begin in the state reached just before this moment. Pull in the notes about the actual control, objects and values used. Record what the person notices when it matters to their next choice. Distinguish the visible cue from the conclusion they draw.
 2. Write gestures, observations, automatic changes and effects in the order experienced. Several gestures can precede a visible result. Keep an alternative at the point where it becomes available. Add a sketch when layout explains what is visible or reachable.
-3. Replay the passage from entry to exit. If the next gesture uses a control on another screen, look for the transition in the notes. When the notes leave it open, ask about that precise jump. Check the names, values and state the following sub-step inherits.
+3. Replay the passage from entry to exit. If the next gesture uses a control on another screen, look for the transition in the notes. If the notes leave a gap, check the existing flow or propose how a new one could work. Bring the owner the choice that still needs their judgment. Check the names, values and state the following sub-step inherits.
 
 **Ready to move on:** the passage can be replayed without supplying an unrecorded gesture, and its visible results support the stated conclusions. Continue with the next sub-step. When a discovery changes a step boundary or the overall goal, update the parent and revisit the affected passages. Continue until the whole path can be replayed.
 
@@ -95,17 +110,17 @@ Check: <concrete question if confirmation is needed>
 
 Move to independent review when the main path can be followed from entry to outcome and every substantive note is accounted for in the design, an open question, or a later decision that supersedes it. The owner can keep shaping the draft throughout.
 
-## 5. Launch four review subagents in parallel
+### Launch four review subagents in parallel
 
-### 5.1 Prepare a single review version
+#### Prepare a single review version
 
 The lead agent saves the complete draft and identifies the starting scene, numbered entries, and outcome in the working file. Give every subagent the same saved text or read-only snapshot. Include the matching notes file with later corrections in order, relevant original conversation excerpts when available, the previous design when revising one, and the [semantic rules](../references/semantic-rules.md) and [structure rules](../references/journey-structure-rules.md). Supply the material directly when the subagent cannot see the conversation or open the file. If part of the source is missing, record the affected scope as unverified. Keep later owner corrections for reconciliation after the reports arrive.
 
-### 5.2 Assign one job to each subagent
+#### Assign one job to each subagent
 
 | Subagent | Procedure | What a finding looks like |
 |---|---|---|
-| Fidelity to the owner | Trace current notes into the draft and superseded decisions to their replacements. Compare the earlier wording and original remarks with revised passages. Flag erased qualifications, lost motives, invented feelings and unresolved contradictions presented as settled. Cite the note IDs and the affected passage. | The draft still checks the selection count, but the photographer's question about losing Monday's photo and the cue that answers it have disappeared. |
+| Fidelity to the owner | Trace product-relevant notes into the draft and superseded decisions to their replacements. Compare earlier passages with the rewrite for lost reasoning, especially when a paragraph became a label. Flag workshop misunderstandings attributed to the person using the product, invented feelings and open questions presented as settled. Cite the note IDs and passage. | The draft still checks the selection count, but the photographer's question about losing Monday's photo and the cue that answers it have disappeared. |
 | Field meanings | At journey, step and sub-step scope, check each field against its purpose. `userStory` names what the person does, `goal` the result sought, and `mentalModel` the person's expressed expectations, motivations or questions. Check visible facts, gestures and consequences in their workshop fields. | A button click appears only as a belief in the mental model. Name where the gesture belongs. |
 | Entries and transitions | Replay the chosen path in order. At each entry check where the person is, what is accessible, what they do, and what state they reach. Compare that state with the next entry's starting point. | A gesture uses a button on a different screen and the return to that screen is missing. |
 | Whole use case and data | Starting with the original named items, track quantities, times, ownership and status through each change. Reconcile the outcome with the goal and the visible evidence on the later visit. | Two items were added to an initial three. The outcome shows four with no recorded removal. |
@@ -122,7 +137,7 @@ Read the complete path once, then check your assigned axis.
 Return the report below. Cite a step, sub-step and field, or an insertion point.
 ```
 
-### 5.3 Collect the reports
+#### Collect the reports
 
 Use one row per finding. A clean report names the scope actually checked. A reviewer who lacks evidence says what was unavailable. The four reports are working material; the journey file holds the design.
 
@@ -133,15 +148,15 @@ Location | Evidence | Discrepancy | Source-backed correction or open question
 <entry and field> | <owner's words, prior state or rule> | <specific mismatch> | <next step>
 ```
 
-### 5.4 Resolve findings in the working file
+#### Resolve findings in the working file
 
 1. Collect all four reports and compare their locations. Merge duplicate reports of the same defect. If a reviewer supplies a proposed correction, check the cited evidence before adopting it.
 2. Apply corrections settled by the source at the exact location in the draft. For an unresolved product choice, show the current field or sub-step and ask the owner the specific question from the report. Record the answer and update every affected entry.
 3. Recheck the edited passage against its source and adjacent states. Incorporate any owner correction received since the review version. Name any unreviewed axis if a subagent could not finish. Proceed to the final replay with the updated file.
 
-## 6. Replay, accept, then consider a split
+### Replay, accept, then consider a split
 
-Review the journey file from start to finish, from the starting scene through every action and effect to the later visit. Follow the choice the person made at each fork and check where the alternatives and any handoff belong. In chat, briefly say whether the sequence reaches the intended result and what the person sees later that proves it. Link to the journey file. Quote only the field, sub-step, or step the owner wants to inspect or needs to decide. Use phase 4 for each affected passage, then replay the revised draft privately and update the result. Ask the owner to accept the whole journey.
+Review the journey file from start to finish, from the starting scene through every action and effect to the later visit. Follow the choice the person made at each fork and check where the alternatives and any handoff belong. In chat, briefly say whether the sequence reaches the intended result and what the person sees later that proves it. Link to the journey file. Quote only the field, sub-step, or step the owner wants to inspect or needs to decide. Replay each affected sub-step with the owner, then reread the revised journey privately and update the result. Ask the owner to accept the whole journey.
 
 Only then, if an intermediate result could stand on its own, show a possible cut and what each journey would hand to the next. The owner decides. If they take the split, give each journey the same shape. A long journey can stay whole.
 

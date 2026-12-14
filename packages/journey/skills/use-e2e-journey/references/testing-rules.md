@@ -125,6 +125,8 @@ await page.getByRole('link', { name: 'New project' }).click()
 
 The name you type is the name the assertion and the shot will show.
 
+Use the host project's fixture or seed mechanism to recreate the design's [starting state](journey-structure-rules.md#representative-starting-state) before entry. Keep the competing items, meaningful descriptions, prior activity and relevant dates consistent across runs. Create through the UI whatever the journey says the person adds. In the capture, check that the reader can see why this particular item was chosen and recognize what changed afterward. For example, when two tasks are visible before creation, a check that *a task exists* could already pass. Verify the newly named task in its intended place.
+
 ```ts
 // bad
 await nameField.fill('test')

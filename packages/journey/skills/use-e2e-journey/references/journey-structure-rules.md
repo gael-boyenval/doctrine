@@ -10,6 +10,16 @@ Read the opening need and the ending together. Which action, decision or visible
 
 For example, “I want to start a writing session” can end when the writer sees the timer running for the chosen chapter. “I want to know where to resume tomorrow” needs a different ending, such as reopening the chapter and finding the line they marked. If both endings fit the workshop notes, ask which one would satisfy the person before drafting the outcome.
 
+## Representative starting state
+
+`structure / representative-data`
+
+Give the person the amount and variety of work they would encounter on this occasion. Include the items they pass over, prior work that still matters, and enough content inside an item to explain what they do with it. For a first-use journey, an empty account can itself be the circumstance that shapes the visit.
+
+For example, imagine a writer planning Thursday. “Send the revised chapter by Friday” competes with “Prepare Monday's talk”. “Outline the ending” is left over from Wednesday with a note: “The station scene still ends twice. Choose which goodbye to keep before sending the draft.” A rehearsal occupies the afternoon. The weekday habit “Read yesterday's pages” is already done. In this setting, the writer can choose the editing work, see why it fits this morning, and decide what to defer. Use the workshop's own examples for the actual design.
+
+**Review.** What does this person choose among? What in the content, history or timing changes their choice? If the journey claims to cover prioritization but its setup leaves only one possible task, restore the competing work. Judge the amount of data against the person's situation and the decision the screen must support.
+
 ## Step boundary
 
 `structure / intention`
