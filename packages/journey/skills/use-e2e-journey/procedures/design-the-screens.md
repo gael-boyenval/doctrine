@@ -1,33 +1,23 @@
 # Design the screens together
 
-Use this workshop to work out how a person moves through a proposed interaction. Read the [framing notes](frame-the-problem.md) or the owner's existing brief. Open with the decision for this session, grounded in the person's concern. Name what they are afraid of losing and what changes around it. For example, with the fictional print from the [semantic rules](../references/semantic-rules.md): “You want to know whether both ears stay inside the white border when you widen it. Let's work out what you'd need to see and what you'd do next.”
+Use this workshop to find the information this person needs, then a layout clear enough to carry into the journey. Read the framing first. It already says the fear, the problem, and what they need to be able to do. This workshop asks what has to be in front of them for that, and draws from the answer. It does not finish the interface. Journey authoring reviews the steps and embeds the ASCII in the journey document.
 
-## 1. Establish where the interaction starts
+## What information they need
 
-Inspect the relevant capture, implementation or spec. Show the owner the relevant part of today's screen, cite the source and say what the person can do there. If the surface is new, identify the starting state as proposed. Populate the ASCII screen with the examples collected in framing. Keep the surrounding choices visible and show a representative description when expanded content affects the layout or decision. Follow the chosen item across sketches. Use the actual device and available space when known.
+Open from the framing. When they feel that, when they have this problem, when they want to be able to do this: what information do they need? One question at a time. Two sentences are enough to recall the stake or to say what you heard. Then wait.
 
-## 2. Bring a proposal the owner can walk through
+Append each reply to `.plans/<slug>-journey.notes.md`. Follow the [chronological log conventions](design-a-journey.md#keep-a-chronological-workshop-log). The notes stay the log.
 
-Start a sibling working file, `.plans/<slug>-journey.screens.md`, or reuse the project's equivalent. Give the flow a heading based on what the person is doing. Draw the relevant states in fenced ASCII. Show the content, hierarchy and exact control labels needed for this decision. A panel opening, a value changing or a return to the same screen can each deserve a sketch.
+An answer names something in the product: a field, an entity, a screen, a rule. Go and see how it actually exists. Read the capture, the spec, or the implementation, and use [Analyze the product](analyze-product.md) when the question is how that behavior works. Log what you find when it changes the picture. Ask the next question from that knowledge. The research does not replace the question, and it does not become a tour.
 
-For example, these two proposed states follow one crop across a border change. They use the fictional print:
+A list of fields is the surface. Stay until you know which information matters at the moment that counts, what is missing today, and what is easy to misread. Why is the habit, as in [Framing](frame-the-problem.md): do not accept the first wording because it was clear. Stop when you could tell someone else what has to be on screen, or when they cannot go further. Leave a gap open. Do not invent the missing information, and do not draw yet.
 
-```text
-Fit the print                         Fit the print
-Border: [Thin v]                      Border: [Gallery v]
-[portrait, ears near the edge]        [portrait, both ears inside]
-11 × 13 cm                            11 × 13 cm
-[Save]                                [Save]
-```
+## Draw until it is good enough
 
-Walk through the change in ordinary language: “I choose a thin white border, then the wider gallery edge. The frame changes. Both ears are still inside the white, and the size still reads 11 × 13 cm.” Explain your recommendation and the trade-off. Here the preview uses space, but lets Maya check the ear without leaving the size she chose. If recognizing the crop requires a closer view, sketch that alternative and let the owner compare.
+Write the schema in `.plans/<slug>-journey.screens.md`. Put on it the information the interview established, in the general layout they would meet it. Use the product's own labels where you have seen them. A moment of the work can deserve its own sketch when the information or the action changes.
 
-## 3. Critique and redraw the same flow
+The drawing is a proposal. Point at what you displayed and ask how it is supposed to work, what happens when they do that, and how it reacts to the cases that matter, including the thing they are afraid of. When the answer names a behavior, look it up before the next question, the same way as in the interview. Revise the schema from what you learn. Log the reason.
 
-Show the active sketch in chat. Ask the owner to try the decision that matters from the state they just reached. In the print example: “The border is wider now. What would let you recognize that both ears are still in?” Follow their reasoning. If they push back, change the sketch and walk through the affected interaction again. Extend the flow to show where the person lands, what carries over and how they know the choice took effect. Include alternative routes when they change a decision in this use case.
+Good enough means someone who was not in the room can see the layout and the information, and can follow what happens for the cases you pressed. An open question can remain, written as open. A finished interface is the wrong bar. Step boundaries, gestures, and the final placement of each sketch are settled when the journey is written.
 
-Replace superseded sketches in the working file. Append consequential changes and their reasons to the same chronological notes used for framing. Keep the person's own words when they explain a fear or preference. Mark open proposals so another session can resume at the decision still in play.
-
-## 4. Hand the chosen flow to journey design
-
-Walk from the entry state to the result using the controls actually drawn. Resolve a missing control, unexplained transition or ambiguous result with the owner, or identify it explicitly as open. For a screen-only request, close with the revised sketches and decisions. For the complete journey, pass the sketches, framing and updated notes to [Design a journey](design-a-journey.md#workshop-3--build-the-full-journey-and-review-it). The walkthrough there can reopen any screen decision.
+Hand the sketches, the framing, and the log to [Design a journey](design-a-journey.md#workshop-3--build-the-full-journey-and-review-it). There the relevant ASCII is embedded at the moment the layout explains the choice, and the steps are reviewed.

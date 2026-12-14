@@ -12,8 +12,8 @@ Pick one procedure. Read the references it names. Stay inside that job.
 | Ask | Procedure |
 |---|---|
 | Set up a project that just installed the package | [procedures/setup.md](procedures/setup.md) |
-| Understand the user, their problem and how the product could help | [procedures/frame-the-problem.md](procedures/frame-the-problem.md) |
-| Sketch and refine screens and interactions for a user journey | [procedures/design-the-screens.md](procedures/design-the-screens.md) |
+| Frame who this is for, their goal, their problem, their fear, and what the interface prevents | [procedures/frame-the-problem.md](procedures/frame-the-problem.md) |
+| Find the information the screens must show, then a layout good enough to carry into the journey | [procedures/design-the-screens.md](procedures/design-the-screens.md) |
 | Define a user journey before any spec | [procedures/design-a-journey.md](procedures/design-a-journey.md) |
 | Change a journey spec | [procedures/journey-authoring.md](procedures/journey-authoring.md) |
 | Review a design document, a journey spec and its evidence, or a complete E2E journey suite | [procedures/review-journeys.md](procedures/review-journeys.md) |

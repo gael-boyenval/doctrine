@@ -1,6 +1,6 @@
 Use this to design or substantially change a user journey with its owner. Run three workshops in sequence: understand the need in the existing product, explore a concrete design together, then write and review the journey. They can span several conversations or flow into one another. On resuming, pick up the question the previous workshop left open. For a revision, read the existing design and focus discovery on the experience that is changing.
 
-When opening or resuming a workshop, tell the owner what you are trying to learn or decide together and what their reply will be used for. At a transition, say what you understood and what you will now bring them. Scope agreement to the passage or decision just discussed. Agreement with the problem framing is enough to start exploring designs.
+When opening or resuming a workshop, tell the owner what you are trying to learn or decide together and what their reply will be used for. At a transition, say what you understood and what you will now bring them. Scope agreement to the passage or decision just discussed. Start screen design from the framing the owner recognizes. A framing written while the interview is still on the surface does not open that workshop.
 
 ### Workshop files
 
@@ -8,11 +8,12 @@ Follow the owner's paths or the consuming project's convention. Otherwise start 
 
 | File | What the lead agent writes |
 |---|---|
-| `.plans/<slug>-journey.notes.md` | Workshop evidence, in the order it arrives. Preserve named items, actual gestures, alternatives, constraints, uncertainty and corrections. Quote exact wording when paraphrasing could change meaning. |
-| `.plans/<slug>-journey.screens.md` | Working ASCII sketches and proposed interactions during screen design. |
+| `.plans/<slug>-journey.notes.md` | The log. Workshop evidence, in the order it arrives. Preserve named items, actual gestures, alternatives, constraints, uncertainty and corrections. Quote exact wording when paraphrasing could change meaning. |
+| `.plans/<slug>-journey.framing.md` | The framing. The account written at the end of discovery, revised when the owner corrects it. Later workshops read this, not the log, to know what they are designing for. |
+| `.plans/<slug>-journey.screens.md` | Working ASCII from screen design. Good enough when the layout and the information are clear. Journey authoring embeds the sketches and reviews the steps. |
 | `.plans/<slug>-journey.md` | The current design in visit order. Refine the same file across passes. Its final accepted version is the deliverable. |
 
-Start the notes during discovery. Link the screen sketches from the notes during screen design. Create the complete journey draft in the third workshop and link its source notes and sketches. For an existing design, keep the original version available for comparison.
+Start the notes during discovery. Write the framing when the interview supports it. Link the screen sketches from the notes during screen design. Create the complete journey draft in the third workshop and link its source notes and sketches. For an existing design, keep the original version available for comparison.
 
 ### Keep a chronological workshop log
 
@@ -44,11 +45,11 @@ The **journey** describes the whole visit. A **step** is a numbered part of that
 
 ## Workshop 1 — Understand the need in context
 
-Run [Frame the problem](frame-the-problem.md). If an earlier session already produced a framing the owner recognizes, resume from its notes. Carry the specific moment worth designing and the unresolved questions into the next workshop.
+Run [Framing](frame-the-problem.md). Resume an accepted framing from its file. Resume an unfinished interview at the point you still do not understand. Carry the framing into the next workshop.
 
 ## Workshop 2 — Design the screens
 
-Use [Design the screens together](design-the-screens.md) to sketch and revise the flow with the owner. Reuse an existing screen draft when resuming.
+Run [Design the screens together](design-the-screens.md). Start from the framing: what information they need, then a layout good enough to carry forward. Resume an existing schema when that interview is already done.
 
 ## Workshop 3 — Build the full journey and review it
 
