@@ -12,7 +12,7 @@ Walk [screenshot-rules](../references/screenshot-rules.md). A shot that hides th
 
 ## 3. Check the copy
 
-Walk [semantic-rules](../references/semantic-rules.md) against the user story, the goal, the mental model, and the beat titles. A line that adds nothing a reader would use is a finding.
+Walk [semantic-rules](../references/semantic-rules.md) against the user story, the goal, the mental model, and the beat titles. Use the [structure rules](../references/journey-structure-rules.md) to check continuity and repetition. Keep a repeated detail when seeing it again answers the person's question.
 
 ## 4. Report
 

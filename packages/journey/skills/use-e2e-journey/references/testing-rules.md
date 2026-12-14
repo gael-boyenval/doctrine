@@ -134,3 +134,23 @@ await nameField.fill('test')
 // good
 await nameField.fill('Harbor at dusk')
 ```
+
+## Owning component
+
+`testing / owning-component`
+
+For each action or effect in a spec, ask: **Which component would I inspect to understand why this particular behavior happens?** Start with the sentence in the journey, then check the implementation.
+
+1. **For an action, trace the gesture.** Find the control the person operates and follow its handler to the component that gives the gesture its product meaning. A shared button can forward a click. Its caller may decide that the click opens a project editor.
+2. **For an effect, trace the visible result.** Find the component that presents the state claimed in the effect. Identify it independently for each effect. The action and effect can have the same owner when the same component handles both.
+3. **Check the source before naming the owner.** Open the file, locate the relevant handler, state or rendering code, and set `componentFile` to its path relative to `appRoot`. Set `componentName` to its filename in words, for example `ProjectsShell.tsx` → `projects shell`. A valid path and matching name can still identify the wrong owner.
+4. **Choose the capture from the claim.** For a component shot, use the locator for the named owner. Use the viewport when the reader needs surrounding context. The metadata still names the component responsible for the behavior. See [Frame the visible claim](screenshot-rules.md#frame-the-visible-claim).
+
+Suppose `ProjectsShell.tsx` wires the New project button to open the editor, and `CreateProjectModal.tsx` renders its name field:
+
+| Journey entry | Bad attribution | Good attribution and reason |
+|---|---|---|
+| Action · I press New project. | `Button.tsx` because the locator clicks a button. | `ProjectsShell.tsx` supplies the handler that opens this editor. |
+| Effect · A dialog asks me to name the project. | `ProjectsShell.tsx` copied from the preceding action. | `CreateProjectModal.tsx` presents the name field the person can now fill in. |
+
+If the effect also says the project list remains visible behind the dialog, keep the modal as the owner of the prompt. Assert both visible details and capture the viewport so the reader can inspect their relationship.

@@ -20,11 +20,9 @@ Open the product with `journey.enter`. That is the only door.
 
 ## 4. Steps
 
-A step is one place and one intention. Give it a short id, a title, and a `mentalModel` of the lines that change a decision.
+Use the [structure rules](../references/journey-structure-rules.md) to group moments by intention and preserve continuity. Give the step a short id and its narrative fields. Within each sub-step, call `action` and `effect` in experience order. The fixture requires at least one effect per sub-step.
 
-A sub-step is one moment. Chain `action` and `effect` in the order they happen. Every sub-step ends in an effect. Merge a step that has only one sub-step into the neighbors that share the beat.
-
-On each action and effect, name the component that owns the behavior (`semantic / owning-component`). `componentName` is that file in words. `componentFile` is the path relative to `appRoot`. Pass that component's locator as `capture`, or `'page'` when the whole viewport is the evidence.
+On each action and effect, name the component that owns the behavior ([testing / owning-component](../references/testing-rules.md#owning-component)). `componentName` is that file in words. `componentFile` is the path relative to `appRoot`. Pass that component's locator as `capture`, or `'page'` when the whole viewport is the evidence.
 
 ## 5. Outcome
 

@@ -1,41 +1,25 @@
-Use this when the owner asks a question about the product, the people, or a journey, and the answer is in the capture.
+# Analyze the product from captured journeys
 
-Hold the question. Do not tour the product. Read only as far as the order below requires.
+Use this procedure to explain how a product behaves or how a person moves through it. Start with the owner's question and the artifacts already available.
 
-A capture folder is one journey, `{actor}-{device}-{slug}/`. `graph.md` sits beside those folders. A persona portrait does not. Its path is the `file` on that persona in the journey config.
+## 1. Frame the question
 
-## 1. Fresh capture
+Identify the claim the owner wants explained. “How do I know my work was saved?” could concern the feedback immediately after Save, whether the work survives a later visit, or both. Each calls for different evidence. Carry the persona, device, starting state and product version into the investigation when they affect the answer.
 
-Run every journey with capture on. A smoke run is not enough.
+## 2. Follow the relevant path
 
-Read the `generated:` line on each `journey.md`. If a journey the question needs is missing, or that line is older than the product they are asking about, say so and stop.
+Find the relevant `{actor}-{device}-{slug}/journey.md` under the capture directory. Read its goal, entry and `generated:` time to establish the scope of this run. Go to the step or sub-step that bears on the question. Follow the state before the gesture, the gesture itself, the visible result and, when relevant, the next visit.
 
-## 2. Map
+Open the linked images at the decisive moments. The entry shot shows the starting viewport. An action shot precedes the gesture; an effect shot follows the check. A component shot covers only its region. Use the paired accessibility tree to identify a control's role or accessible name when the image is ambiguous.
 
-Read `graph.md`. One section per person and device. Note which journeys continue, which branch, and which sit alone. `pays-for` is not on this diagram.
+For a question spanning journeys, use `graph.md` to locate related captures and `connections.yaml` to inspect the links. Open the target journey before describing what happens there. For a question about a persona's stated priorities, consult the portrait referenced by that persona's `file` in the journey config. Stop gathering artifacts once the question is answered. If the decisive capture is missing or predates the change being discussed, identify exactly which view or transition still needs evidence.
 
-## 3. People
+## 3. Separate observation from inference
 
-Read the portrait for every actor on that map. That file is who they are, what they are trying to get done, and what they care about.
+- **Observed in this run.** Describe the UI state visible in a capture or the transition supported by the recorded sequence. Read the narrative labels as the author's description; inspect the linked evidence for a claim about what the person could see. A cropped image leaves the area outside its frame unknown.
+- **Documented context.** The goal, portrait and mental model explain the intended perspective. A branch records an alternative the person could take; a continuation identifies a handoff. Neither link executes the target journey.
+- **Inferred or unresolved.** Name the cue behind an interpretation and qualify it. A visible “Saved” message shows that the interface confirmed the action. It may reassure someone. To establish persistence, look for the same item on a later visit. To establish how real people felt, user research would be needed.
 
-## 4. Purposes
+## 4. Answer in product language
 
-Read the header of each `journey.md` on the map. User story, goal, mental model, actor, device, where they enter, and `pays-for`. Read these against the portrait from the previous step.
-
-## 5. Edges
-
-Read `connections.yaml` for the journeys the question touches. Note the step a branch leaves from, and the step a continuation lands on.
-
-## 6. The visit
-
-Read those journeys chapter by chapter, in number order. A chapter is one place. It has a route, a mental model, then beats. An action is what they do. An effect is what they then understand. The outcome chapter is what a later visit still shows.
-
-Open a screenshot when the question is about what is on screen. `screenshot.png` is the chapter as they entered it. `screenshot--1A--….png` is one beat. A page shot is the whole place. A component shot is one region after the page was already shown.
-
-Open the matching `accessibility--….yaml` when the shot does not name the control.
-
-`state.json` is the same chapter as data. Use it to find a shot file. The story is `journey.md`.
-
-## 7. Answer
-
-Answer the question from what you read. Name the journey and the chapter. A recommendation stays inside that evidence. Say what the capture does not show.
+Lead with the answer. Describe the few moments that explain it in the person's terms, and link each consequential claim to its journey, step or screenshot. Include the relevant actor, device or capture date if the conclusion depends on it. If the evidence supports only part of the answer, give that part and identify the remaining uncertainty in one sentence.

@@ -1,221 +1,106 @@
 # Semantic rules
 
-How to write the words a reader sees in the capture. A journey, a step, and an action take different sentences. How the test finds and asserts is in [testing-rules](testing-rules.md).
+Use this reference to write a design or review the words a spec supplies to the generated journey. Judge a sentence at its location, in the person's voice, with what they could know at that time. Cite the level and field in a finding, such as “step 2 · goal”.
 
-Cite a rule by its short name, `semantic / goal`.
+## Narrative fields at a glance
 
-## The journey
+| Field | Journey | Step | Sub-step |
+|---|---|---|---|
+| `userStory` | What do I do over the whole visit? | What intermediate task am I undertaking? | What particular moment of that task am I living through? |
+| `goal` | What do I want to have achieved by the end? | What intermediate result do I need to reach? | What do I need to establish or obtain right here? |
+| `mentalModel` | Why does this visit matter to me, and what expectations do I bring? | How do I understand the situation as I enter this step? | What am I counting on, noticing or questioning just before I act? |
 
-Written once, on `setupJourney`: `userStory`, `goal`, and `mentalModel`. `userStory` is the test title. The outcome claim is the `journey.outcome` title.
+The examples use a fictional print order. Maya wants a print of her dog for an 11 × 13 cm frame. She likes a white border and worries that sizing the print might crop his ears. These details belong to this example. In an actual journey, take the person's motives, language and uncertainties from the workshop or portrait. Preserve a telling word such as “again” or “I think” when revising. An unknown motive is an open question.
 
-### User story
+## 1. Journey — the whole visit
 
-`semantic / user-story`
+### `userStory`
 
-The test title. What this person does on this visit. The same key on a step is the chapter, and on a sub-step it is one moment.
+Name the undertaking from the person's point of view. This is the test title in the spec.
 
-### Goal
+- **Bad** — “I open the print editor.” The visit continues well beyond opening it.
+- **Good** — “I prepare and save a print of my dog for the frame I bought.”
+- **Review** — Would the title still describe the visit if you read only its starting situation and outcome?
 
-`semantic / goal`
+### `goal`
 
-What is true for this person when the visit is done. Something they could still find later. Stays true even if the interface changes. It says what the screen solves or allows, not how the screen is built.
+Describe the result the person came for, in terms that would survive a redesign of the interface.
 
-### Mental model
+- **Bad** — “I use the size, border and save controls.” All three could work while producing the wrong print.
+- **Good** — “I want a saved print that fits my 11 × 13 cm frame, with a white border and both ears in the picture.”
+- **Review** — Can the reader tell what would make the visit worthwhile to this person?
 
-`semantic / mental-model`
+### `mentalModel`
 
-One string. Motivations, fears, and what they are asking themselves, tied to this journey and to what they are looking at now. Based on the persona. Include the concrete detail that shapes the use case. Use this person's words. A fear that could sit on any screen does not belong. On a step, this is what they believe in this place before they act. A question for a later step waits for that step.
+Give the personal circumstance, motivation or uncertainty that shapes the visit. Use the speaker's words when their phrasing carries meaning.
 
-### journey.outcome
+- **Bad** — “I need an intuitive print configuration experience.” This loses both the frame and the reason Maya checks the crop.
+- **Good** — “I bought this little frame for my desk. I love the white edges on gallery prints. Will there still be room for both his ears?”
+- **Review** — Can you trace these details to the person's account? Does the wording preserve what matters to them and how certain they are?
 
-`semantic / outcome`
+## 2. Step — an intermediate task
 
-The title of `journey.outcome`. The claim a later visit still shows. It can be narrower than the goal. The goal is the visit. The outcome is the proof it lasted.
+### `userStory`
 
-### One person
+Name what the person is doing across the step's moments. Use the [structure rules](journey-structure-rules.md) to decide where the step ends.
 
-`semantic / one-person`
+- **Bad** — “I prepare my print.” This repeats the whole visit and could title every step.
+- **Good** — “I fit the photograph into my frame.”
+- **Review** — Does the title tell the reader why these moments belong together?
 
-One actor for the whole journey. These sentences match that person's portrait.
+### `goal`
 
-From `MYA-D-create-print`. `test` is the one the project fixture exports. The journey sentences are the annotation descriptions and the `journey.outcome` title. The outcome body is omitted here.
+State the recognizable intermediate result that lets the person move on.
 
-```ts
-import { setupJourney, test } from ''
+- **Bad** — “I open the size menu.” The menu can be open while Maya still has no idea whether the picture fits.
+- **Good** — “I have a layout for the 11 × 13 cm frame that keeps the whole face inside the white border.”
+- **Review** — Could the person recognize when this part is done, even before saving the print?
 
-// the test name, written as a user story, describe the actual journey
-const userStory = `As Maya, I create a print based on a gallery image and saved it in a project`
+### `mentalModel`
 
-// the goal should stay true even if the interface change. It should not describe the UI, but what the UI solve, or allow.
-const goal = `I want to use a photo in my phone and choose the way it's going to be printed`
+Describe what the person brings into this step: what they already know, assume or still need to understand.
 
-// a detailed psychological profile, motivations, fears, in relation of the current journey. based on persona, and current navigation experience. give details that will inform the use case, here the frame size. Use words and style the user would.
-const motivationsAndMentalState = `
-I had uploaded a photo of me and my dog in my gallery. 
-I really really want to be able to print it. I want to display it in a small frame I bought earlier.
-The frame is 11cm by 13cm. I need this tool to guide me. I'd like beautifull white border like I saw in art gallery... it makes the photo look so good.
-Will my image be good enough ? can it be printed ? I don't know anything about printing a photo.
-This really have to be as simple as possible.
-I hope it's going to be simple enough.
-Pixels, résolution, color spaces, paper types, I have no clue what that means.
-I can feel overwelmed by complex user interfaces.
-I like to use my mouse, more than my keyboard.
-`
+- **Bad** — “I know the border fits and the print is saved.” That sentence gives Maya the answers before she has checked the layout.
+- **Good** — “I know the size of my frame. What I can’t picture is how much of the photo I’ll lose when I leave a white edge.”
+- **Review** — Could this person reasonably say this on entering the step? If it anticipates a later result, did they express it as an expectation?
 
-// overide pw config here
-const pwMergeConfig = {
-    tag: ['@journey', '@smoke', '@authed']
-}
+## 3. Sub-step — one moment within the task
 
-const setup = setupJourney((config, getJourneyName) => ({
-  userStory,
-  goal,
-  mentalModel: motivationsAndMentalState,
-  actor: config.actor.MYA,
-  id: 'create-print',
-  device: config.device.D,
-  paysFor: getJourneyName(config.actor.MYA, config.device.D, 'open-projects'),
-}))
+### `userStory`
 
-test(setup.userStory, {
-  tag: pwMergeConfig.tag,
-  annotation: setup.annotation,
-}, async ({ journey }) => {
-    /*... your tests */
-  },
-)
-```
+Name what the person is doing or deciding in this particular moment.
 
-## The step
+- **Bad** — “I fit the photograph into my frame.” This repeats the enclosing step.
+- **Good** — “I check the tips of his ears against the top border.”
+- **Review** — Could a reader use this title to find this moment among its neighbors?
 
-Written on `journey.step`. `userStory` is the chapter. `goal` is what this chapter is for. `mentalModel` is what they believe in this place before they act. The sub-step is one moment inside the chapter, with the same three keys. `action` and `effect` live inside the sub-step. A link says why another journey, in their words.
+### `goal`
 
-### Step title
+Write the immediate result the person needs here. Resolving a doubt can be enough.
 
-`semantic / step-title`
+- **Bad** — “I want my finished print.” This would still be true at almost any moment of the visit.
+- **Good** — “I want to know whether I need to move the photo down before I keep this crop.”
+- **Review** — What decision becomes possible when this moment succeeds?
 
-One place and one intention. It does not name the clicks inside it. The key is `userStory`.
+### `mentalModel`
 
-### Sub-step title
+Express the thought the person has *here*. A visible detail can prompt it. Preserve the difference between noticing something, guessing what it means and finding out.
 
-`semantic / substep-title`
+- **Bad** — “The preview confirms that the tips of both ears fit.” Maya has yet to check them.
+- **Good** — “That top edge looks awfully close. Is the tip of his left ear still in there?”
+- **Review** — Does the thought explain why this person looks again or takes the next action? Has a rewrite given them certainty they never expressed?
 
-Narrower than the step title. Wider than a single click. The key is `userStory` on `substep`.
+## Wording inside the narrative
 
-### Link
+In the design, descriptions of the intended screen can be ordinary prose. In the spec, the following words are labels or descriptions passed to calls. Capture renders the author's labels alongside evidence. The three narrative fields are listed in the table above.
 
-`semantic / link`
+| Text being written | Rule | Bad | Good | Review question |
+|---|---|---|---|---|
+| Action label | Name the gesture and its meaningful target or value. | “I fix the crop.” | “I drag the photo down a little inside the frame.” | Could a reader identify what the person actually did? |
+| Effect label | Say what changed or became clear, with the cue that supports it. | “The crop is correct.” | “There’s a strip of white above both ears now. I can keep this crop.” | Does the evidence available now support that conclusion? |
+| Observation label | Describe the visible detail the person pauses to notice. The spec's `journey.observe` records a separate checkpoint. | “The photo is print-ready.” | “The preview shows 11 × 13 cm beneath the frame.” | Could someone looking here see the detail described? |
+| Branch description | Explain the alternative at this fork and its relevance to the person. | “Other option.” | “I could try a borderless print here, but I want that white edge for my desk frame.” | Can the reader tell what choice was available and why this path continued? |
+| Continuation description | Say what this visit hands to the next journey. | “Next step.” | “My print is saved with the crop I chose. I can use it when I place the order.” | Is it clear what the next visit can pick up? |
+| Outcome title | Name the durable claim a later visit can establish. | “I click Save.” | “When I reopen the project, my 11 × 13 cm print still has its white border and the crop I chose.” | What could the person find again that would support this claim? |
 
-On `branchTo`, what they could do here and do not. On `continueTo`, what this visit hands them.
-
-From the same journey. The step title and the mental model are the `make-project` step. The link is the `branchTo` on `piece-on-print`, not on this step. The beats inside the sub-step are omitted.
-
-```ts
-await journey.step({
-    id: 'make-project',
-    // describe what the step does functionaly
-    userStory: 'I create a new project',
-    // stable goal, would exist even if UX change
-    goal: 'I need a place to choose my photo size',
-    // what user sees, ask himself, wants etc..
-    mentalModel: `I'm in my gallery, I have my fav doggy photo here. Hmmm... what should I do ? I can see my gallery, but there is also a button to create a project. I see that in order to choose my photo size and configure my print, I nedd to click on it, because in the projects bloc, I see no project yet, create one to configure your print`
-}, async ({ substep }) => {
-    // test current page to macth mental model expectations
-    expect(...)
-
-    await substep({
-        userStory: 'I see guidance and use the ',
-        goal: 'I need a place to choose my photo size',
-        mentalModel: `there is a black button on the top of the column, directly linked to the empty project space, that’s helpfull. Let’s click on it !
-The modal shows 2 fields, title and decription. And two buttons. close or save, simple enough`,
-    }, async ({ action, effect }) => {
-        await action('I click New project', {
-            componentName: 'projects shell',
-            // give a location on where to find the related file in teh code base
-            componentFile: 'src/app/projects/_components/ProjectsShell.tsx'
-        }, () => {})
-
-        await effect('I see a project modal', {
-            componentName: 'projects shell',
-            componentFile: 'src/app/projects/_components/ProjectsShell.tsx'
-        }, () => {})
-    })
-})
-```
-
-```ts
-branchTo(
-  'save-piece',
-  'save-piece',
-  'I could save this piece to the project instead of printing it.',
-)
-```
-
-## The action and the effect
-
-Written inside the sub-step. The action is what they do. The effect is what they now see and understand. The result does not go on the action. The component name does not go on the effect.
-
-### Action
-
-`semantic / action`
-
-What they do. The control they use can be named.
-
-### Effect
-
-`semantic / effect`
-
-What they now understand. Not the name of the component that appeared.
-
-### Owning component
-
-`semantic / owning-component`
-
-`componentFile` is the component that owns the behavior this beat describes. `componentName` is that file in words (`ProjectsShell.tsx` is `projects shell`).
-
-An action's owner is the component whose job this gesture is. A click on New project belongs to the projects shell. A shared button does not own that behavior. An effect's owner is the component that now holds what they understand. The dialog they see belongs to the create-project modal. The dialog chrome does not.
-
-```ts
-// bad: the leaf that was clicked
-await action(
-  'I click New project',
-  { componentName: 'button', componentFile: 'src/components/ui/Button.tsx' },
-  async () => {
-    await shell.getByRole('button', { name: /new project/i }).click()
-  },
-)
-```
-
-```ts
-// good: the component that owns creating a project
-await action(
-  'I click New project',
-  { componentName: 'projects shell', componentFile: 'src/app/projects/_components/ProjectsShell.tsx' },
-  async () => {
-    await shell.getByRole('button', { name: /new project/i }).click()
-  },
-)
-```
-
-```ts
-await substep('I open the new project dialog', async ({ action, effect }) => {
-  const projectsShell = page.getByTestId('projects-shell')
-  await action(
-    'I click New project',
-    { componentName: 'projects shell', componentFile: 'src/app/projects/_components/ProjectsShell.tsx' },
-    async () => {
-      await projectsShell.getByRole('button', { name: /new project/i }).click()
-    },
-    { capture: projectsShell },
-  )
-  const dialog = page.getByRole('dialog')
-  await effect(
-    'I see the new project dialog',
-    { componentName: 'create project modal', componentFile: 'src/app/projects/_components/CreateProjectModal.tsx' },
-    async () => {
-      // ... make your assertions here
-    },
-    { capture: dialog },
-  )
-})
-```
+For executable assertions and component ownership, use the [testing rules](testing-rules.md). For what belongs in a shot, use the [screenshot rules](screenshot-rules.md).

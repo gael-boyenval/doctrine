@@ -1,6 +1,16 @@
 # Screenshot rules
 
-Rules for editing a journey spec. Cite one by its short name, `screenshot / entry-viewport`.
+Use these rules to choose a capture in a journey spec and to review the resulting image.
+
+## Frame the visible claim
+
+`screenshot / frame-the-claim`
+
+Read the narrative line beside the shot. Keep every detail the reader needs to check its visible claim in frame, at a scale where each detail can be recognized.
+
+- **Bad** — “The new project dialog opens over my project list.” The shot shows the dialog title and its fields. The crop hides the list, so the reader cannot tell where the dialog opened.
+- **Good** — The viewport shows the dialog in front and recognizable project rows behind it. The reader can identify both the new surface and the place they came from.
+- **Review** — Point to the visible evidence for each part of the sentence. If a tight crop hides the context, widen it. If a local change is hard to see, frame the region that contains it.
 
 ## Entry is the viewport
 
@@ -37,17 +47,19 @@ await action(
 When the place changes, shoot the whole page. A dialog, a drawer, and a new route are layout changes.
 
 ```ts
-// bad: the dialog is cropped out of the page it opened over
+// bad: cropping to the dialog hides the project list behind it
 { capture: dialog }
 ```
 
 ```ts
 // good: the page shows the dialog in place
 await effect(
-  'I see the new project dialog',
+  'The new project dialog is open over my project list',
   { componentName: 'create project modal', componentFile: 'src/app/projects/_components/CreateProjectModal.tsx' },
   async () => {
     await expect(dialog).toBeVisible()
+    const list = page.getByTestId('projects-shell')
+    await expect(list.getByText('Harbor at dusk', { exact: true })).toBeVisible()
   },
   { capture: 'page' },
 )
@@ -97,7 +109,7 @@ The shot has to show where the change sits. A row of choices needs the block tha
 
 `screenshot / named-component`
 
-The locator you shoot is the component you named on that beat.
+For a component shot, use the locator of the component named on that beat. Use the viewport when the claim depends on its relationship to the surrounding page.
 
 ```ts
 // bad: the name says placement, the shot is the whole page
